@@ -83,7 +83,7 @@ export default function Home() {
         <nav className="container flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="min-w-0 flex-1 whitespace-nowrap font-display text-sm font-bold leading-none tracking-[-0.02em] text-primary sm:text-base md:flex-none md:text-xl"
+            className="min-w-0 flex-1 whitespace-nowrap font-display text-[15px] font-bold leading-none tracking-[-0.02em] text-primary sm:text-base md:flex-none md:text-xl"
           >
             Jorge Dias{" "}
             <span className="font-normal opacity-70">
