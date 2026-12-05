@@ -1,5 +1,5 @@
 /* Google Fonts Import */
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap");
 
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -30,22 +30,22 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-display: "Playfair Display", serif;
-  --font-serif: "Lora", serif;
-  --font-body: "Inter", sans-serif;
+  --font-display: "Cormorant Garamond", serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-body: "DM Sans", sans-serif;
 }
 
 :root {
   /* Acolhimento clínico: tons quentes, sóbrios e de baixo contraste */
   --background: #f8f5f0;
   --foreground: #3e3a36;
-  --primary: #344b4a;
+  --primary: #203c3d;
   --primary-foreground: #fbfaf7;
   --secondary: #eee8df;
   --secondary-foreground: #5c554e;
   --muted: #e5ddd2;
   --muted-foreground: #746c64;
-  --accent: #a96f58;
+  --accent: #b06e52;
   --accent-foreground: #fbfaf7;
   --card: #ffffff;
   --card-foreground: #3e3a36;
@@ -53,8 +53,8 @@
   --popover-foreground: #3e3a36;
   --border: #ded5ca;
   --input: #ffffff;
-  --ring: #a96f58;
-  --radius: 0.75rem;
+  --ring: #b06e52;
+  --radius: 0.5rem;
 }
 
 @layer base {
@@ -89,10 +89,10 @@
     color: var(--primary);
   }
   h1 {
-    @apply text-4xl md:text-5xl leading-[1.1] mb-6;
+    @apply text-5xl md:text-6xl leading-[0.95] mb-6;
   }
   h2 {
-    @apply text-2xl md:text-3xl leading-tight mb-5 mt-8;
+    @apply text-3xl md:text-4xl leading-[1.05] mb-5 mt-8;
   }
   h3 {
     @apply text-lg md:text-xl leading-tight mb-3 mt-6;
@@ -122,7 +122,7 @@
   }
 
   .btn-high-ticket {
-    @apply inline-flex items-center justify-center rounded-lg px-7 py-4 bg-primary text-primary-foreground font-semibold tracking-[0.12em] transition-all duration-300 hover:bg-accent hover:shadow-lg active:scale-[0.98] uppercase text-[10px];
+    @apply inline-flex items-center justify-center rounded-sm px-8 py-4 bg-primary text-primary-foreground font-semibold tracking-[0.14em] transition-all duration-300 hover:bg-accent hover:shadow-lg active:scale-[0.98] uppercase text-[10px];
   }
 
   .nav-link {

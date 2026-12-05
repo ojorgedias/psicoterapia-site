@@ -153,48 +153,53 @@ export default function Home() {
 
       <main>
         {/* HERO */}
-        <section className="overflow-hidden bg-background pt-24 lg:pt-28">
-          <div className="container grid grid-cols-1 items-center gap-8 pb-12 lg:grid-cols-2 lg:gap-14 lg:pb-16">
-            <div className="-mx-5 mb-2 lg:order-2 lg:mx-0 lg:mb-0">
-              <div className="relative aspect-[4/3] overflow-hidden bg-secondary lg:aspect-[4/5] lg:rounded-2xl lg:shadow-lg">
+        <section className="overflow-hidden bg-primary pt-24 text-primary-foreground lg:pt-28">
+          <div className="container grid grid-cols-1 items-center gap-8 pb-10 lg:grid-cols-2 lg:gap-14 lg:pb-14">
+            <div className="relative order-1 -mx-5 h-[360px] overflow-hidden bg-secondary/10 sm:h-[430px] lg:order-2 lg:-mx-10 lg:h-[560px]">
+              <div className="absolute left-1/2 top-1/2 h-[85%] w-[78%] -translate-x-1/2 -translate-y-1/2 rotate-[-5deg] rounded-[48%_52%_42%_58%/45%_42%_58%_55%] bg-secondary/90" />
+
+              <div className="absolute bottom-[-5%] left-1/2 z-10 h-[108%] w-[92%] -translate-x-1/2 sm:w-[78%] lg:w-[92%]">
                 <img
-                  src="jorge-background.webp"
+                  src="jorge-cutout.png"
                   alt="Jorge Dias, psicólogo"
                   fetchPriority="high"
-                  decoding="sync"
-                  className="h-full w-full object-cover object-top"
+                  decoding="async"
+                  className="h-full w-full object-contain object-bottom"
                 />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-white/5" />
               </div>
+
+              <span className="absolute bottom-5 left-5 z-20 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/60 lg:left-10">
+                Psicoterapia clínica
+              </span>
             </div>
 
-            <div className="relative z-10 lg:order-1">
+            <div className="relative z-10 order-2 py-5 lg:order-1 lg:py-12">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
               >
-                <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-secondary/75">
+                  <span className="h-px w-8 bg-accent" />
                   Atendimento psicológico online
                 </span>
 
-                <h1 className="mb-5 max-w-xl font-display text-primary">
+                <h1 className="mb-5 max-w-xl font-display text-primary-foreground">
                   Um espaço para falar sobre o que você vive.
                 </h1>
 
-                <p className="mb-4 max-w-xl font-serif text-lg leading-relaxed text-accent md:text-xl">
+                <p className="mb-4 max-w-xl font-serif text-xl leading-tight text-secondary md:text-2xl">
                   Psicoterapia de base psicanalítica para compreender relações,
                   conflitos e padrões que se repetem.
                 </p>
 
-                <p className="mb-6 max-w-xl text-base leading-relaxed text-foreground/75">
+                <p className="mb-6 max-w-xl text-base leading-relaxed text-primary-foreground/70">
                   Atendimento individual e para casais, com escuta clínica e
                   respeito ao tempo de cada processo.
                 </p>
 
-                <p className="mb-7 text-sm text-foreground/70">
+                <p className="mb-7 text-sm text-primary-foreground/60">
                   Jorge Dias — Psicólogo | CRP 08/31462
                 </p>
 
@@ -202,7 +207,7 @@ export default function Home() {
                   <a
                     href="#clinica"
                     onClick={e => handleScrollTo(e, "clinica")}
-                    className="btn-high-ticket"
+                    className="btn-high-ticket !bg-accent !text-primary-foreground hover:!bg-secondary hover:!text-primary"
                   >
                     Consultar disponibilidade
                   </a>
@@ -210,7 +215,7 @@ export default function Home() {
                   <a
                     href="#trabalho"
                     onClick={e => handleScrollTo(e, "trabalho")}
-                    className="inline-flex items-center justify-center rounded-lg border border-primary/25 px-6 py-4 text-center text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-secondary"
+                    className="inline-flex items-center justify-center rounded-sm border border-primary-foreground/30 px-6 py-4 text-center text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary-foreground/10"
                   >
                     Conhecer o trabalho
                   </a>
