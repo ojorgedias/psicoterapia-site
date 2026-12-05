@@ -838,10 +838,13 @@ export default function Home() {
         </section>
 
         {/* ATENDIMENTO */}
-        <section className="bg-primary py-8 text-primary-foreground md:py-16">
+        <section
+          id="clinica"
+          className="scroll-mt-20 bg-primary py-12 text-primary-foreground md:py-16"
+        >
           <div className="container">
             <div className="mx-auto max-w-4xl">
-              <div className="mb-5 text-center md:mb-8">
+              <div className="mb-8 text-center">
                 <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                   Atendimento psicológico online
                 </span>
@@ -854,12 +857,9 @@ export default function Home() {
                 </p>
               </div>
 
-              <div
-                id="clinica"
-                className="scroll-mt-16 grid gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 shadow-2xl md:gap-6 md:p-8 lg:grid-cols-2 lg:gap-10"
-              >
+              <div className="grid gap-6 rounded-2xl border border-white/10 bg-white/5 p-5 shadow-2xl md:p-8 lg:grid-cols-2 lg:gap-10">
                 <div className="flex flex-col justify-center">
-                  <ul className="space-y-3 text-base">
+                  <ul className="space-y-4 text-base">
                     <li className="flex items-start gap-3">
                       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
                         ✓
@@ -904,22 +904,22 @@ export default function Home() {
 
                 <div
                   id="valor-agendamento"
-                  className="flex flex-col items-center justify-center rounded-xl bg-white p-5 text-center shadow-xl md:p-8"
+                  className="flex flex-col items-center justify-center rounded-xl bg-white p-6 text-center shadow-xl md:p-8"
                 >
-                  <span className="mb-3 inline-flex rounded-full border border-accent/25 bg-accent/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-accent">
+                  <span className="mb-4 inline-flex rounded-full border border-accent/25 bg-accent/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-accent">
                     Atendimento online
                   </span>
 
-                  <h3 className="mb-2 font-display text-xl font-semibold text-primary">
+                  <h3 className="mb-3 font-display text-xl font-semibold text-primary">
                     Consulte a disponibilidade
                   </h3>
 
-                  <p className="mb-4 max-w-xs text-sm leading-relaxed text-foreground/65">
+                  <p className="mb-5 max-w-xs text-sm leading-relaxed text-foreground/65">
                     O primeiro contato ajuda a compreender a demanda e
                     esclarecer dúvidas.
                   </p>
 
-                  <p className="mb-4 text-sm text-foreground/80">
+                  <p className="mb-6 text-sm text-foreground/80">
                     Valor da sessão: <strong>R$ 130</strong>
                   </p>
 
