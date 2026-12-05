@@ -154,9 +154,9 @@ export default function Home() {
       <main>
         {/* HERO */}
         <section className="relative overflow-hidden bg-primary text-primary-foreground">
-          <div className="container relative min-h-[650px] pb-10 pt-24 lg:min-h-[650px] lg:pb-14 lg:pt-32">
-            <div className="pointer-events-none absolute bottom-0 right-[-18%] z-0 h-[68%] w-[78%] sm:right-[-8%] sm:h-[76%] sm:w-[64%] lg:right-[-5%] lg:h-[92%] lg:w-[52%]">
-              <div className="absolute inset-[5%_8%_0] rotate-[-5deg] rounded-[48%_52%_42%_58%/45%_42%_58%_55%] bg-secondary/90" />
+          <div className="container relative min-h-[650px] pb-10 pt-14 sm:pt-16 lg:min-h-[650px] lg:pb-14 lg:pt-32">
+            <div className="pointer-events-none absolute bottom-0 right-[-18%] z-0 h-[68%] w-[78%] overflow-hidden sm:right-[-8%] sm:h-[76%] sm:w-[64%] lg:right-[-5%] lg:h-[92%] lg:w-[52%]">
+              <div className="absolute inset-[5%_8%_0] rotate-[-5deg] rounded-[48%_52%_42%_58%/45%_42%_58%_55%] bg-accent/35" />
 
               <img
                 src="jorge-cutout-cropped.webp"
@@ -165,6 +165,8 @@ export default function Home() {
                 decoding="async"
                 className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 origin-bottom scale-x-[1.07] scale-y-[0.92] object-contain object-bottom"
               />
+
+              <div className="absolute inset-0 z-10 bg-gradient-to-r from-primary via-primary/55 to-transparent lg:via-primary/30" />
             </div>
 
             <div className="relative z-10 max-w-xl py-5 lg:max-w-2xl lg:py-12">
@@ -174,7 +176,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
               >
-                <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-secondary/75">
+                <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-secondary">
                   <span className="h-px w-8 bg-accent" />
                   Atendimento psicológico online
                 </span>
