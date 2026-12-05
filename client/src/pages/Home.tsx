@@ -76,14 +76,14 @@ export default function Home() {
       <header
         className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? "bg-background/95 py-3 shadow-sm backdrop-blur-md"
+            ? "bg-background/95 py-4 shadow-sm backdrop-blur-md"
             : "bg-transparent py-5"
         }`}
       >
         <nav className="container flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="min-w-0 flex-1 whitespace-nowrap font-display text-[13px] font-bold leading-none tracking-[-0.02em] text-primary sm:text-sm md:flex-none md:text-xl"
+            className="min-w-0 flex-1 whitespace-nowrap font-display text-sm font-bold leading-none tracking-[-0.02em] text-primary sm:text-base md:flex-none md:text-xl"
           >
             Jorge Dias{" "}
             <span className="font-normal opacity-70">
@@ -100,11 +100,11 @@ export default function Home() {
           </div>
 
           <button
-            className="shrink-0 text-primary md:hidden"
+            className="shrink-0 p-1 text-primary md:hidden"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Abrir menu"
           >
-            <Menu size={24} />
+            <Menu size={28} />
           </button>
         </nav>
       </header>
@@ -153,14 +153,14 @@ export default function Home() {
 
       <main>
         {/* HERO */}
-        <section className="overflow-hidden bg-primary pt-16 text-primary-foreground lg:pt-28">
+        <section className="overflow-hidden bg-primary pt-8 text-primary-foreground lg:pt-28">
           <div className="container grid grid-cols-1 items-center gap-8 pb-10 lg:grid-cols-2 lg:gap-14 lg:pb-14">
             <div className="relative order-1 -mx-5 h-[300px] overflow-hidden bg-secondary/10 sm:h-[390px] lg:order-2 lg:-mx-10 lg:h-[560px]">
               <div className="absolute left-1/2 top-1/2 h-[85%] w-[78%] -translate-x-1/2 -translate-y-1/2 rotate-[-5deg] rounded-[48%_52%_42%_58%/45%_42%_58%_55%] bg-secondary/90" />
 
               <div className="absolute inset-x-0 bottom-0 top-0 z-10 flex items-end justify-center overflow-hidden">
                 <img
-                  src="jorge-cutout.webp"
+                  src="jorge-cutout-cropped.webp"
                   alt="Jorge Dias, psicólogo"
                   fetchPriority="high"
                   decoding="async"
@@ -981,8 +981,8 @@ export default function Home() {
           e.preventDefault();
 
           document
-            .getElementById("valor-agendamento")
-            ?.scrollIntoView({ behavior: "smooth", block: "center" });
+            .getElementById("clinica")
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
         }}
         className="group fixed bottom-5 right-5 z-[100] rounded-full bg-primary p-4 text-primary-foreground shadow-2xl transition-transform hover:scale-110 md:bottom-8 md:right-8"
         aria-label="Ver valor e agendar"
