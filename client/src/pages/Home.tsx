@@ -80,10 +80,10 @@ export default function Home() {
             : "bg-transparent py-5"
         }`}
       >
-        <nav className="container flex items-center justify-between gap-5">
+        <nav className="container flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="max-w-[245px] font-display text-base font-bold leading-tight tracking-tight text-primary md:max-w-none md:text-xl"
+            className="min-w-0 flex-1 whitespace-nowrap font-display text-[13px] font-bold leading-none tracking-[-0.02em] text-primary sm:text-sm md:flex-none md:text-xl"
           >
             Jorge Dias{" "}
             <span className="font-normal opacity-70">
@@ -155,22 +155,18 @@ export default function Home() {
         {/* HERO */}
         <section className="overflow-hidden bg-primary pt-24 text-primary-foreground lg:pt-28">
           <div className="container grid grid-cols-1 items-center gap-8 pb-10 lg:grid-cols-2 lg:gap-14 lg:pb-14">
-            <div className="relative order-1 -mx-5 h-[360px] overflow-hidden bg-secondary/10 sm:h-[430px] lg:order-2 lg:-mx-10 lg:h-[560px]">
+            <div className="relative order-1 -mx-5 h-[300px] overflow-hidden bg-secondary/10 sm:h-[390px] lg:order-2 lg:-mx-10 lg:h-[560px]">
               <div className="absolute left-1/2 top-1/2 h-[85%] w-[78%] -translate-x-1/2 -translate-y-1/2 rotate-[-5deg] rounded-[48%_52%_42%_58%/45%_42%_58%_55%] bg-secondary/90" />
 
-              <div className="absolute bottom-[-5%] left-1/2 z-10 h-[108%] w-[92%] -translate-x-1/2 sm:w-[78%] lg:w-[92%]">
+              <div className="absolute inset-x-0 bottom-0 top-0 z-10 flex items-end justify-center overflow-hidden">
                 <img
                   src="jorge-cutout.png"
                   alt="Jorge Dias, psicólogo"
                   fetchPriority="high"
                   decoding="async"
-                  className="h-full w-full object-contain object-bottom"
+                  className="h-[122%] w-auto max-w-none object-contain object-bottom sm:h-[116%] lg:h-[112%]"
                 />
               </div>
-
-              <span className="absolute bottom-5 left-5 z-20 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary/60 lg:left-10">
-                Psicoterapia clínica
-              </span>
             </div>
 
             <div className="relative z-10 order-2 py-5 lg:order-1 lg:py-12">
@@ -562,8 +558,7 @@ export default function Home() {
 
               <div className="mx-auto mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-foreground/85">
                 <p>
-                  As sessões têm aproximadamente 50 minutos e não seguem um
-                  protocolo rígido.
+                  As sessões têm 50 minutos e não seguem um protocolo rígido.
                 </p>
 
                 <p>
@@ -680,8 +675,8 @@ export default function Home() {
 
                   <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
                     <p className="mb-3">
-                      As sessões têm aproximadamente 50 minutos e são realizadas
-                      online via Google Meet.
+                      As sessões têm 50 minutos e são realizadas online via
+                      Google Meet.
                     </p>
 
                     <p className="mb-0">
@@ -843,10 +838,7 @@ export default function Home() {
         </section>
 
         {/* ATENDIMENTO */}
-        <section
-          id="clinica"
-          className="bg-primary py-12 text-primary-foreground md:py-16"
-        >
+        <section className="bg-primary py-12 text-primary-foreground md:py-16">
           <div className="container">
             <div className="mx-auto max-w-4xl">
               <div className="mb-8 text-center">
@@ -862,7 +854,10 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="grid gap-6 rounded-2xl border border-white/10 bg-white/5 p-5 shadow-2xl md:p-8 lg:grid-cols-2 lg:gap-10">
+              <div
+                id="clinica"
+                className="scroll-mt-20 grid gap-6 rounded-2xl border border-white/10 bg-white/5 p-5 shadow-2xl md:p-8 lg:grid-cols-2 lg:gap-10"
+              >
                 <div className="flex flex-col justify-center">
                   <ul className="space-y-4 text-base">
                     <li className="flex items-start gap-3">
@@ -881,7 +876,7 @@ export default function Home() {
                       </span>
 
                       <span className="text-primary-foreground/90">
-                        Sessões de aproximadamente 50 minutos
+                        Sessões de 50 minutos
                       </span>
                     </li>
 
