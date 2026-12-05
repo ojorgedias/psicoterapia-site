@@ -153,18 +153,18 @@ export default function Home() {
 
       <main>
         {/* HERO */}
-        <section className="overflow-hidden bg-primary pt-24 text-primary-foreground lg:pt-28">
+        <section className="overflow-hidden bg-primary pt-16 text-primary-foreground lg:pt-28">
           <div className="container grid grid-cols-1 items-center gap-8 pb-10 lg:grid-cols-2 lg:gap-14 lg:pb-14">
             <div className="relative order-1 -mx-5 h-[300px] overflow-hidden bg-secondary/10 sm:h-[390px] lg:order-2 lg:-mx-10 lg:h-[560px]">
               <div className="absolute left-1/2 top-1/2 h-[85%] w-[78%] -translate-x-1/2 -translate-y-1/2 rotate-[-5deg] rounded-[48%_52%_42%_58%/45%_42%_58%_55%] bg-secondary/90" />
 
               <div className="absolute inset-x-0 bottom-0 top-0 z-10 flex items-end justify-center overflow-hidden">
                 <img
-                  src="jorge-cutout.png"
+                  src="jorge-cutout.webp"
                   alt="Jorge Dias, psicólogo"
                   fetchPriority="high"
                   decoding="async"
-                  className="h-[122%] w-auto max-w-none object-contain object-bottom sm:h-[116%] lg:h-[112%]"
+                  className="h-full w-auto max-w-none object-contain object-bottom"
                 />
               </div>
             </div>
@@ -838,10 +838,10 @@ export default function Home() {
         </section>
 
         {/* ATENDIMENTO */}
-        <section className="bg-primary py-12 text-primary-foreground md:py-16">
+        <section className="bg-primary py-8 text-primary-foreground md:py-16">
           <div className="container">
             <div className="mx-auto max-w-4xl">
-              <div className="mb-8 text-center">
+              <div className="mb-5 text-center md:mb-8">
                 <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                   Atendimento psicológico online
                 </span>
@@ -856,10 +856,10 @@ export default function Home() {
 
               <div
                 id="clinica"
-                className="scroll-mt-20 grid gap-6 rounded-2xl border border-white/10 bg-white/5 p-5 shadow-2xl md:p-8 lg:grid-cols-2 lg:gap-10"
+                className="scroll-mt-16 grid gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 shadow-2xl md:gap-6 md:p-8 lg:grid-cols-2 lg:gap-10"
               >
                 <div className="flex flex-col justify-center">
-                  <ul className="space-y-4 text-base">
+                  <ul className="space-y-3 text-base">
                     <li className="flex items-start gap-3">
                       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
                         ✓
@@ -904,22 +904,22 @@ export default function Home() {
 
                 <div
                   id="valor-agendamento"
-                  className="flex flex-col items-center justify-center rounded-xl bg-white p-6 text-center shadow-xl md:p-8"
+                  className="flex flex-col items-center justify-center rounded-xl bg-white p-5 text-center shadow-xl md:p-8"
                 >
-                  <span className="mb-4 inline-flex rounded-full border border-accent/25 bg-accent/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-accent">
+                  <span className="mb-3 inline-flex rounded-full border border-accent/25 bg-accent/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-accent">
                     Atendimento online
                   </span>
 
-                  <h3 className="mb-3 font-display text-xl font-semibold text-primary">
+                  <h3 className="mb-2 font-display text-xl font-semibold text-primary">
                     Consulte a disponibilidade
                   </h3>
 
-                  <p className="mb-5 max-w-xs text-sm leading-relaxed text-foreground/65">
+                  <p className="mb-4 max-w-xs text-sm leading-relaxed text-foreground/65">
                     O primeiro contato ajuda a compreender a demanda e
                     esclarecer dúvidas.
                   </p>
 
-                  <p className="mb-6 text-sm text-foreground/80">
+                  <p className="mb-4 text-sm text-foreground/80">
                     Valor da sessão: <strong>R$ 130</strong>
                   </p>
 
