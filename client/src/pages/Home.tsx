@@ -153,23 +153,21 @@ export default function Home() {
 
       <main>
         {/* HERO */}
-        <section className="overflow-hidden bg-primary pt-8 text-primary-foreground lg:pt-28">
-          <div className="container grid grid-cols-1 items-center gap-8 pb-10 lg:grid-cols-2 lg:gap-14 lg:pb-14">
-            <div className="relative order-1 -mx-5 h-[300px] overflow-hidden bg-secondary/10 sm:h-[390px] lg:order-2 lg:-mx-10 lg:h-[560px]">
-              <div className="absolute left-1/2 top-1/2 h-[85%] w-[78%] -translate-x-1/2 -translate-y-1/2 rotate-[-5deg] rounded-[48%_52%_42%_58%/45%_42%_58%_55%] bg-secondary/90" />
+        <section className="relative overflow-hidden bg-primary text-primary-foreground">
+          <div className="container relative min-h-[650px] pb-10 pt-24 lg:min-h-[650px] lg:pb-14 lg:pt-32">
+            <div className="pointer-events-none absolute bottom-0 right-[-18%] z-0 h-[68%] w-[78%] sm:right-[-8%] sm:h-[76%] sm:w-[64%] lg:right-[-5%] lg:h-[92%] lg:w-[52%]">
+              <div className="absolute inset-[5%_8%_0] rotate-[-5deg] rounded-[48%_52%_42%_58%/45%_42%_58%_55%] bg-secondary/90" />
 
-              <div className="absolute inset-x-0 bottom-0 top-0 z-10 flex items-end justify-center overflow-hidden">
-                <img
-                  src="jorge-cutout-cropped.webp"
-                  alt="Jorge Dias, psicólogo"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="h-full w-auto max-w-none origin-bottom scale-x-[1.07] scale-y-[0.92] object-contain object-bottom"
-                />
-              </div>
+              <img
+                src="jorge-cutout-cropped.webp"
+                alt="Jorge Dias, psicólogo"
+                fetchPriority="high"
+                decoding="async"
+                className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 origin-bottom scale-x-[1.07] scale-y-[0.92] object-contain object-bottom"
+              />
             </div>
 
-            <div className="relative z-10 order-2 py-5 lg:order-1 lg:py-12">
+            <div className="relative z-10 max-w-xl py-5 lg:max-w-2xl lg:py-12">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -181,16 +179,16 @@ export default function Home() {
                   Atendimento psicológico online
                 </span>
 
-                <h1 className="mb-5 max-w-xl font-display text-primary-foreground">
+                <h1 className="mb-5 max-w-[90%] font-display text-primary-foreground lg:max-w-xl">
                   Um espaço para falar sobre o que você vive.
                 </h1>
 
-                <p className="mb-4 max-w-xl font-serif text-xl leading-tight text-secondary md:text-2xl">
+                <p className="mb-4 max-w-[78%] font-serif text-xl leading-tight text-secondary md:text-2xl lg:max-w-xl">
                   Psicoterapia de base psicanalítica para compreender relações,
                   conflitos e padrões que se repetem.
                 </p>
 
-                <p className="mb-6 max-w-xl text-base leading-relaxed text-primary-foreground/70">
+                <p className="mb-6 max-w-[72%] text-base leading-relaxed text-primary-foreground/70 lg:max-w-xl">
                   Atendimento individual e para casais, com escuta clínica e
                   respeito ao tempo de cada processo.
                 </p>
