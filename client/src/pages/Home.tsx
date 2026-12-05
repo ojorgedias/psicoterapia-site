@@ -92,7 +92,7 @@ export default function Home() {
           </Link>
 
           <div className="hidden items-center gap-7 md:flex">
-            {navLinks.map((link) => (
+            {navLinks.map(link => (
               <a key={link.name} href={link.href} className="nav-link">
                 {link.name}
               </a>
@@ -129,7 +129,7 @@ export default function Home() {
             </div>
 
             <div className="flex flex-col gap-6">
-              {navLinks.map((link) => (
+              {navLinks.map(link => (
                 <a
                   key={link.name}
                   href={link.href}
@@ -153,83 +153,70 @@ export default function Home() {
 
       <main>
         {/* HERO */}
-        <section className="relative flex min-h-[78svh] items-end overflow-hidden bg-background pb-12 pt-28 lg:min-h-[78vh] lg:items-center lg:pb-0 lg:pt-16">
-          <div className="absolute inset-0 z-0 lg:hidden">
-            <img
-              src="jorge-background.webp"
-              alt="Jorge Dias, psicólogo"
-              fetchPriority="high"
-              decoding="sync"
-              className="h-full w-full object-cover object-top"
-            />
+        <section className="overflow-hidden bg-background pt-24 lg:pt-28">
+          <div className="container grid grid-cols-1 items-center gap-8 pb-12 lg:grid-cols-2 lg:gap-14 lg:pb-16">
+            <div className="-mx-5 mb-2 lg:order-2 lg:mx-0 lg:mb-0">
+              <div className="relative aspect-[4/3] overflow-hidden bg-secondary lg:aspect-[4/5] lg:rounded-2xl lg:shadow-lg">
+                <img
+                  src="jorge-background.webp"
+                  alt="Jorge Dias, psicólogo"
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="h-full w-full object-cover object-top"
+                />
 
-            <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/60 to-black/90" />
-          </div>
-
-          <div className="container relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.16em] text-white/80 lg:text-accent">
-                Atendimento psicológico online
-              </span>
-
-              <h1 className="mb-5 max-w-xl font-display text-white lg:text-foreground">
-                Relações difíceis deixam marcas.
-              </h1>
-
-              <p className="mb-4 max-w-xl font-serif text-lg leading-relaxed text-white/90 md:text-xl lg:text-accent">
-                Psicoterapia de base psicanalítica para compreender relações,
-                conflitos e padrões que se repetem.
-              </p>
-
-              <p className="mb-6 max-w-xl text-base leading-relaxed text-white/75 lg:text-foreground/70">
-                Atendimento individual e para casais.
-              </p>
-
-              <p className="mb-7 text-sm text-white/75 lg:text-foreground/70">
-                Jorge Dias — Psicólogo | CRP 08/31462
-              </p>
-
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="#clinica"
-                  onClick={(e) => handleScrollTo(e, "clinica")}
-                  className="btn-high-ticket !bg-white !text-black shadow-2xl hover:!bg-gray-200 lg:!bg-primary lg:!text-primary-foreground lg:hover:!bg-accent lg:hover:!text-primary"
-                >
-                  Consultar disponibilidade
-                </a>
-
-                <a
-                  href="#trabalho"
-                  onClick={(e) => handleScrollTo(e, "trabalho")}
-                  className="inline-flex items-center justify-center rounded-md border border-white/40 px-6 py-4 text-center text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white/10 lg:border-primary/30 lg:text-primary"
-                >
-                  Conhecer o trabalho
-                </a>
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-white/5" />
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, delay: 0.2 }}
-              className="relative mx-auto hidden aspect-[4/5] w-full max-w-md overflow-hidden bg-secondary shadow-2xl lg:block"
-            >
-              <img
-                src="jorge-background.webp"
-                alt="Jorge Dias, psicólogo clínico"
-                fetchPriority="high"
-                decoding="sync"
-                className="h-full w-full object-cover"
-              />
+            <div className="relative z-10 lg:order-1">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+              >
+                <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                  Atendimento psicológico online
+                </span>
 
-              <div className="absolute inset-0 bg-primary/5" />
-            </motion.div>
+                <h1 className="mb-5 max-w-xl font-display text-primary">
+                  Um espaço para falar sobre o que você vive.
+                </h1>
+
+                <p className="mb-4 max-w-xl font-serif text-lg leading-relaxed text-accent md:text-xl">
+                  Psicoterapia de base psicanalítica para compreender relações,
+                  conflitos e padrões que se repetem.
+                </p>
+
+                <p className="mb-6 max-w-xl text-base leading-relaxed text-foreground/75">
+                  Atendimento individual e para casais, com escuta clínica e
+                  respeito ao tempo de cada processo.
+                </p>
+
+                <p className="mb-7 text-sm text-foreground/70">
+                  Jorge Dias — Psicólogo | CRP 08/31462
+                </p>
+
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href="#clinica"
+                    onClick={e => handleScrollTo(e, "clinica")}
+                    className="btn-high-ticket"
+                  >
+                    Consultar disponibilidade
+                  </a>
+
+                  <a
+                    href="#trabalho"
+                    onClick={e => handleScrollTo(e, "trabalho")}
+                    className="inline-flex items-center justify-center rounded-lg border border-primary/25 px-6 py-4 text-center text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-secondary"
+                  >
+                    Conhecer o trabalho
+                  </a>
+                </div>
+              </motion.div>
+            </div>
           </div>
         </section>
 
@@ -241,7 +228,7 @@ export default function Home() {
                 Um espaço para falar
               </span>
 
-              <h2 className="mb-5">O que se repete pode ser investigado.</h2>
+              <h2 className="mb-5">Você não precisa entender tudo sozinho.</h2>
 
               <p className="text-lg leading-relaxed text-foreground/80">
                 Nem sempre é fácil entender por que permanecemos em certas
@@ -250,7 +237,7 @@ export default function Home() {
 
               <p className="mt-4 text-lg leading-relaxed text-foreground/80">
                 A psicoterapia oferece um espaço para falar sobre isso com
-                cuidado e sem respostas prontas.
+                cuidado, sem pressa e sem respostas prontas.
               </p>
             </div>
           </div>
@@ -290,8 +277,7 @@ export default function Home() {
                 <div className="border-l-4 border-primary bg-white/70 p-5 shadow-sm md:p-6">
                   <p className="mb-0 text-center font-display text-xl font-semibold leading-snug text-primary">
                     Compreender não é justificar.
-                    <br />
-                    É reconhecer o que acontece.
+                    <br />É reconhecer o que acontece.
                   </p>
                 </div>
 
@@ -426,8 +412,7 @@ export default function Home() {
                 <div className="border-l-4 border-accent bg-white/70 p-5 shadow-sm md:p-6">
                   <p className="mb-0 text-center font-display text-xl font-semibold leading-snug text-primary">
                     O objetivo não é impor uma decisão.
-                    <br />
-                    É ampliar as possibilidades de escolha.
+                    <br />É ampliar as possibilidades de escolha.
                   </p>
                 </div>
               </div>
@@ -460,19 +445,18 @@ export default function Home() {
                 </p>
 
                 <p>
-                  Isso não permite concluir, por si só, que existe um
-                  transtorno de personalidade.
+                  Isso não permite concluir, por si só, que existe um transtorno
+                  de personalidade.
                 </p>
 
                 <p>
-                  O trabalho pode olhar para os comportamentos, seus efeitos e
-                  a posição ocupada por cada pessoa na relação.
+                  O trabalho pode olhar para os comportamentos, seus efeitos e a
+                  posição ocupada por cada pessoa na relação.
                 </p>
 
                 <p>
-                  Não realizo diagnóstico de alguém que não está em
-                  atendimento. O foco é compreender a experiência de quem busca
-                  ajuda.
+                  Não realizo diagnóstico de alguém que não está em atendimento.
+                  O foco é compreender a experiência de quem busca ajuda.
                 </p>
               </div>
             </div>
@@ -498,14 +482,12 @@ export default function Home() {
                 </p>
 
                 <p>
-                  Quem procura um{" "}
-                  <strong>psicólogo online para trauma</strong> pode encontrar
-                  na psicoterapia um espaço para falar sobre essas experiências.
+                  Quem procura um <strong>psicólogo online para trauma</strong>{" "}
+                  pode encontrar na psicoterapia um espaço para falar sobre
+                  essas experiências.
                 </p>
 
-                <p>
-                  O processo respeita os limites e o tempo de cada pessoa.
-                </p>
+                <p>O processo respeita os limites e o tempo de cada pessoa.</p>
               </div>
             </div>
           </div>
@@ -595,13 +577,13 @@ export default function Home() {
               <h2 className="mb-4">Talvez o próximo passo seja falar.</h2>
 
               <p className="mb-7 text-lg leading-relaxed text-foreground/75">
-                Se algo aqui se aproxima do que você vive, entre em contato
-                para conhecer o atendimento.
+                Se algo aqui se aproxima do que você vive, entre em contato para
+                conhecer o atendimento.
               </p>
 
               <a
                 href="#clinica"
-                onClick={(e) => handleScrollTo(e, "clinica")}
+                onClick={e => handleScrollTo(e, "clinica")}
                 className="inline-flex w-full items-center justify-center rounded-md bg-primary px-7 py-4 text-sm font-semibold uppercase tracking-wider text-primary-foreground shadow-lg transition-colors hover:bg-accent hover:text-primary sm:w-auto"
               >
                 Conhecer o atendimento
@@ -634,9 +616,9 @@ export default function Home() {
 
                   <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
                     <p className="mb-0">
-                      O atendimento é realizado com base psicanalítica. A
-                      escuta investiga conflitos, desejos, repetições e os
-                      sentidos presentes na história de cada pessoa.
+                      O atendimento é realizado com base psicanalítica. A escuta
+                      investiga conflitos, desejos, repetições e os sentidos
+                      presentes na história de cada pessoa.
                     </p>
                   </div>
                 </details>
@@ -676,8 +658,8 @@ export default function Home() {
                   <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
                     <p className="mb-0">
                       Sim. O atendimento pode ser individual ou para casais. No
-                      trabalho com casais, é importante que os envolvidos
-                      tenham interesse em participar.
+                      trabalho com casais, é importante que os envolvidos tenham
+                      interesse em participar.
                     </p>
                   </div>
                 </details>
@@ -693,8 +675,8 @@ export default function Home() {
 
                   <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
                     <p className="mb-3">
-                      As sessões têm aproximadamente 50 minutos e são
-                      realizadas online via Google Meet.
+                      As sessões têm aproximadamente 50 minutos e são realizadas
+                      online via Google Meet.
                     </p>
 
                     <p className="mb-0">
@@ -995,7 +977,7 @@ export default function Home() {
 
       {/* BOTÃO FLUTUANTE */}
       <button
-        onClick={(e) => {
+        onClick={e => {
           e.preventDefault();
 
           document
