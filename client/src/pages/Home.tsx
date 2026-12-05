@@ -164,7 +164,7 @@ export default function Home() {
                   alt="Jorge Dias, psicólogo"
                   fetchPriority="high"
                   decoding="async"
-                  className="h-full w-auto max-w-none object-contain object-bottom"
+                  className="h-full w-auto max-w-none origin-bottom scale-x-[1.04] scale-y-[0.96] object-contain object-bottom"
                 />
               </div>
             </div>
