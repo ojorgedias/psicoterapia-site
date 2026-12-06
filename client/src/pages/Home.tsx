@@ -570,6 +570,54 @@ export default function Home() {
           </div>
         </section>
 
+        {/* O ESPAÇO DA ESCUTA */}
+        <section className="overflow-hidden bg-background py-12 md:py-16">
+          <div className="container">
+            <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-5">
+                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                  O espaço da escuta
+                </span>
+
+                <h2>Um ambiente pensado para acolher.</h2>
+
+                <p className="max-w-md text-lg leading-relaxed text-foreground/80">
+                  Estas imagens registram o consultório onde realizei
+                  atendimentos presenciais.
+                </p>
+
+                <p className="max-w-md text-base leading-relaxed text-foreground/70">
+                  Hoje, o atendimento é online. Mas a atenção aos detalhes, à
+                  presença e ao tempo de cada processo continua fazendo parte do
+                  trabalho.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 items-start gap-3 lg:col-span-7 lg:gap-5">
+                <figure className="overflow-hidden rounded-[1.75rem] bg-secondary shadow-xl">
+                  <img
+                    src="ImagemJorge1-profissional.webp"
+                    alt="Jorge Dias em uma poltrona no consultório"
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/5] h-full w-full object-cover object-center"
+                  />
+                </figure>
+
+                <figure className="mt-10 overflow-hidden rounded-[1.75rem] bg-secondary shadow-xl lg:mt-16">
+                  <img
+                    src="ImagemJorge2-profissional.webp"
+                    alt="Jorge Dias em um divã no consultório"
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[3/5] h-full w-full object-cover object-center"
+                  />
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* CTA */}
         <section className="bg-secondary/25 py-12 md:py-14">
           <div className="container">
