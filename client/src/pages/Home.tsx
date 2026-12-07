@@ -574,6 +574,22 @@ export default function Home() {
           </div>
         </section>
 
+        {/* IMAGEM EDITORIAL */}
+        <section className="bg-background py-8 md:py-12">
+          <div className="container">
+            <figure className="relative mx-auto aspect-[16/7] max-w-5xl overflow-hidden rounded-2xl bg-secondary shadow-lg md:rounded-3xl">
+              <img
+                src="ImagemJorge2-profissional.webp"
+                alt="Jorge Dias em um divã no consultório"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-[70%_54%]"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/35 via-transparent to-transparent" />
+            </figure>
+          </div>
+        </section>
+
         {/* CTA */}
         <section className="bg-secondary/25 py-12 md:py-14">
           <div className="container">
@@ -745,26 +761,14 @@ export default function Home() {
 
               <div className="grid items-center gap-7 rounded-2xl border border-border/40 bg-secondary/20 p-5 shadow-sm md:grid-cols-12 md:gap-9 md:p-9">
                 <div className="flex justify-center md:col-span-4">
-                  <div className="relative w-full max-w-sm pb-6 pr-6">
-                    <div className="relative h-72 overflow-hidden rounded-2xl border-4 border-white bg-secondary shadow-lg md:h-[22rem]">
-                      <img
-                        src="jorge-hero-clinic.webp"
-                        alt="Jorge Dias, psicólogo clínico, sentado em uma poltrona"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover object-[68%_center]"
-                      />
-                    </div>
-
-                    <div className="absolute bottom-0 right-0 h-28 w-24 overflow-hidden rounded-xl border-4 border-white bg-secondary shadow-lg md:h-32 md:w-28">
-                      <img
-                        src="ImagemJorge2-profissional.webp"
-                        alt="Jorge Dias em atendimento clínico"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover object-[72%_center]"
-                      />
-                    </div>
+                  <div className="relative h-48 w-48 overflow-hidden rounded-full border-4 border-white shadow-lg md:h-60 md:w-full md:rounded-xl">
+                    <img
+                      src="jorge-hero-clinic.webp"
+                      alt="Jorge Dias, psicólogo clínico, sentado em uma poltrona"
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-[68%_center]"
+                    />
                   </div>
                 </div>
 
