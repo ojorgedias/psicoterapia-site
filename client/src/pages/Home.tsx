@@ -155,18 +155,22 @@ export default function Home() {
         {/* HERO */}
         <section className="relative overflow-hidden bg-primary text-primary-foreground">
           <div className="container relative min-h-[650px] pb-10 pt-14 sm:pt-16 lg:min-h-[650px] lg:pb-14 lg:pt-32">
-            <div className="pointer-events-none absolute bottom-0 right-[-18%] z-0 h-[68%] w-[78%] overflow-hidden sm:right-[-8%] sm:h-[76%] sm:w-[64%] lg:right-[-5%] lg:h-[92%] lg:w-[52%]">
-              <div className="absolute inset-[5%_8%_0] rotate-[-5deg] rounded-[48%_52%_42%_58%/45%_42%_58%_55%] bg-accent/35" />
+            <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcSet="jorge-exato-04.webp"
+                />
+                <img
+                  src="jorge-exato-08.webp"
+                  alt="Jorge Dias, psicólogo"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
+                />
+              </picture>
 
-              <img
-                src="jorge-cutout-cropped.webp"
-                alt="Jorge Dias, psicólogo"
-                fetchPriority="high"
-                decoding="async"
-                className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 origin-bottom scale-x-[1.07] scale-y-[0.92] object-contain object-bottom"
-              />
-
-              <div className="absolute inset-0 z-10 bg-gradient-to-r from-primary via-primary/55 to-transparent lg:via-primary/30" />
+              <div className="absolute inset-0 z-10 bg-gradient-to-r from-primary via-primary/80 to-primary/15" />
             </div>
 
             <div className="relative z-10 max-w-xl py-5 lg:max-w-2xl lg:py-12">
@@ -565,54 +569,6 @@ export default function Home() {
                   O primeiro contato ajuda a compreender a demanda e verificar
                   se o atendimento é adequado para o momento.
                 </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* O ESPAÇO DA ESCUTA */}
-        <section className="overflow-hidden bg-background py-12 md:py-16">
-          <div className="container">
-            <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-              <div className="lg:col-span-5">
-                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                  O espaço da escuta
-                </span>
-
-                <h2>Um ambiente pensado para acolher.</h2>
-
-                <p className="max-w-md text-lg leading-relaxed text-foreground/80">
-                  Estas imagens registram o consultório onde realizei
-                  atendimentos presenciais.
-                </p>
-
-                <p className="max-w-md text-base leading-relaxed text-foreground/70">
-                  Hoje, o atendimento é online. Mas a atenção aos detalhes, à
-                  presença e ao tempo de cada processo continua fazendo parte do
-                  trabalho.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 items-start gap-3 lg:col-span-7 lg:gap-5">
-                <figure className="overflow-hidden rounded-[1.75rem] bg-secondary shadow-xl">
-                  <img
-                    src="ImagemJorge1-profissional.webp"
-                    alt="Jorge Dias em uma poltrona no consultório"
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/5] h-full w-full object-cover object-center"
-                  />
-                </figure>
-
-                <figure className="mt-10 overflow-hidden rounded-[1.75rem] bg-secondary shadow-xl lg:mt-16">
-                  <img
-                    src="ImagemJorge2-profissional.webp"
-                    alt="Jorge Dias em um divã no consultório"
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[3/5] h-full w-full object-cover object-center"
-                  />
-                </figure>
               </div>
             </div>
           </div>
