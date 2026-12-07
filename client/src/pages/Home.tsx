@@ -575,15 +575,15 @@ export default function Home() {
         </section>
 
         {/* IMAGEM EDITORIAL */}
-        <section className="bg-background py-8 md:py-12">
+        <section className="overflow-hidden bg-background py-8 md:py-12">
           <div className="container">
-            <figure className="relative mx-auto aspect-[16/7] max-w-5xl overflow-hidden rounded-2xl bg-secondary shadow-lg md:rounded-3xl">
+            <figure className="relative -mx-4 aspect-[16/9] w-[calc(100%+2rem)] overflow-hidden bg-secondary shadow-lg sm:mx-auto sm:aspect-[16/7] sm:w-auto sm:max-w-5xl sm:rounded-2xl md:rounded-3xl">
               <img
-                src="ImagemJorge2-profissional.webp"
+                src="jorge-divan-banner-clean.webp"
                 alt="Jorge Dias em um divã no consultório"
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-[70%_54%]"
+                className="h-full w-full object-cover object-center"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/35 via-transparent to-transparent" />
             </figure>
@@ -767,7 +767,7 @@ export default function Home() {
                       alt="Jorge Dias, psicólogo clínico, sentado em uma poltrona"
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-[68%_center]"
+                      className="h-full w-full object-cover object-center"
                     />
                   </div>
                 </div>
