@@ -159,14 +159,14 @@ export default function Home() {
               <picture>
                 <source
                   media="(max-width: 767px)"
-                  srcSet="jorge-exato-04.webp"
+                  srcSet="jorge-banner-frontal-mobile.webp"
                 />
                 <img
-                  src="jorge-exato-08.webp"
+                  src="jorge-banner-frontal.webp"
                   alt="Jorge Dias, psicólogo"
                   fetchPriority="high"
                   decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover object-[68%_center]"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                 />
               </picture>
 
