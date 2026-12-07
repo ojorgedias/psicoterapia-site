@@ -236,13 +236,9 @@ export default function Home() {
               <h2 className="mb-5">Você não precisa entender tudo sozinho.</h2>
 
               <p className="text-lg leading-relaxed text-foreground/80">
-                Nem sempre é fácil entender por que permanecemos em certas
-                relações ou repetimos os mesmos conflitos.
-              </p>
-
-              <p className="mt-4 text-lg leading-relaxed text-foreground/80">
-                A psicoterapia oferece um espaço para falar sobre isso com
-                cuidado, sem pressa e sem respostas prontas.
+                A psicoterapia oferece um espaço para compreender relações,
+                conflitos e padrões que se repetem — com cuidado e sem respostas
+                prontas.
               </p>
             </div>
           </div>
@@ -262,21 +258,11 @@ export default function Home() {
 
               <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
                 <p>
-                  Muitas pessoas procuram um{" "}
+                  Muitas pessoas chegam buscando um{" "}
                   <strong>psicólogo online para relacionamento tóxico</strong>{" "}
-                  quando uma relação se torna confusa ou desgastante.
-                </p>
-
-                <p>
-                  Outras buscam um{" "}
-                  <strong>psicólogo online para relacionamento abusivo</strong>{" "}
-                  depois de viver situações de controle, desrespeito ou
-                  violência.
-                </p>
-
-                <p>
-                  Nomear o problema pode ajudar. Mas o trabalho não se resume a
-                  definir quem está certo ou errado.
+                  ou para relacionamento abusivo, após viver controle,
+                  desvalorização e dificuldade de se afastar. Outras procuram
+                  ajuda por dependência emocional ou conflitos que se repetem.
                 </p>
 
                 <div className="border-l-4 border-primary bg-white/70 p-5 shadow-sm md:p-6">
@@ -287,8 +273,9 @@ export default function Home() {
                 </div>
 
                 <p>
-                  A escuta psicanalítica investiga a história, os desejos, os
-                  conflitos e os padrões que aparecem nas relações.
+                  A escuta psicanalítica considera a história, os desejos e os
+                  efeitos dessas experiências — sem reduzir a pessoa a um
+                  rótulo.
                 </p>
               </div>
             </div>
@@ -331,15 +318,13 @@ export default function Home() {
                   </div>
 
                   <p className="mb-4 text-base leading-relaxed text-foreground/80">
-                    Para quem vive conflitos, dependência emocional ou
-                    dificuldade de se afastar.
+                    Para quem vive relações difíceis, dependência emocional ou
+                    dificuldade de estabelecer limites.
                   </p>
 
                   <ul className="space-y-2.5 text-sm leading-relaxed text-foreground/75">
                     <li>• Relações tóxicas ou abusivas</li>
                     <li>• Dependência emocional</li>
-                    <li>• Dificuldade de estabelecer limites</li>
-                    <li>• Medo de ficar sozinho</li>
                     <li>• Repetição de padrões</li>
                   </ul>
                 </article>
@@ -363,16 +348,15 @@ export default function Home() {
                   </div>
 
                   <p className="mb-4 text-base leading-relaxed text-foreground/80">
-                    Para casais que desejam compreender melhor a dinâmica entre
-                    os dois.
+                    Para casais que desejam compreender melhor a relação e
+                    construir novas formas de diálogo.
                   </p>
 
                   <ul className="space-y-2.5 text-sm leading-relaxed text-foreground/75">
                     <li>• Conflitos persistentes</li>
                     <li>• Dificuldade de comunicação</li>
                     <li>• Ciúmes e inseguranças</li>
-                    <li>• Distanciamento emocional</li>
-                    <li>• Decisões sobre a relação</li>
+                    <li>• Distanciamento e decisões sobre a relação</li>
                   </ul>
                 </article>
               </div>
@@ -394,24 +378,12 @@ export default function Home() {
 
               <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
                 <p>
-                  A dependência emocional pode aparecer como medo de perder o
-                  outro, necessidade de aprovação ou dificuldade de dizer não.
-                </p>
-
-                <p>
-                  Também pode existir a sensação de que a própria vida depende
-                  da relação.
-                </p>
-
-                <p>
-                  Quem procura um{" "}
+                  Quem busca um{" "}
                   <strong>psicólogo online para dependência emocional</strong>{" "}
-                  nem sempre busca apenas uma técnica para se afastar.
-                </p>
-
-                <p>
-                  Muitas vezes, é preciso compreender o que esse vínculo
-                  representa e por que determinados padrões continuam.
+                  pode estar lidando com medo de perder o outro, necessidade de
+                  aprovação ou dificuldade de dizer não. A psicoterapia
+                  investiga o que esse vínculo representa e por que certos
+                  padrões continuam.
                 </p>
 
                 <div className="border-l-4 border-accent bg-white/70 p-5 shadow-sm md:p-6">
@@ -440,28 +412,16 @@ export default function Home() {
               <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
                 <p>
                   Algumas pessoas procuram um{" "}
-                  <strong>psicólogo online para narcisismo</strong> após uma
-                  relação marcada por controle, desvalorização ou instabilidade.
+                  <strong>psicólogo online para narcisismo</strong> após
+                  relações marcadas por controle, desvalorização ou
+                  instabilidade.
                 </p>
 
                 <p>
                   Comportamentos narcisistas podem aparecer em diferentes
-                  relações.
-                </p>
-
-                <p>
-                  Isso não permite concluir, por si só, que existe um transtorno
-                  de personalidade.
-                </p>
-
-                <p>
-                  O trabalho pode olhar para os comportamentos, seus efeitos e a
-                  posição ocupada por cada pessoa na relação.
-                </p>
-
-                <p>
-                  Não realizo diagnóstico de alguém que não está em atendimento.
-                  O foco é compreender a experiência de quem busca ajuda.
+                  relações e não permitem concluir, sozinhos, que exista um
+                  transtorno de personalidade. O foco é compreender a
+                  experiência de quem busca ajuda — não diagnosticar terceiros.
                 </p>
               </div>
             </div>
@@ -482,17 +442,15 @@ export default function Home() {
 
               <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
                 <p>
-                  Violência, abuso, abandono e relações desorganizadoras podem
-                  continuar influenciando a forma de se relacionar.
+                  Violência, abuso, abandono e outras experiências difíceis
+                  podem continuar influenciando a forma de se relacionar.
                 </p>
 
                 <p>
                   Quem procura um <strong>psicólogo online para trauma</strong>{" "}
-                  pode encontrar na psicoterapia um espaço para falar sobre
-                  essas experiências.
+                  encontra um espaço para falar sobre isso com respeito aos
+                  próprios limites e ao tempo de cada processo.
                 </p>
-
-                <p>O processo respeita os limites e o tempo de cada pessoa.</p>
               </div>
             </div>
           </div>
@@ -560,14 +518,11 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="mx-auto mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-foreground/85">
+              <div className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-foreground/85">
                 <p>
-                  As sessões têm 50 minutos e não seguem um protocolo rígido.
-                </p>
-
-                <p>
-                  O primeiro contato ajuda a compreender a demanda e verificar
-                  se o atendimento é adequado para o momento.
+                  Sessões de 50 minutos, sem protocolo rígido. No primeiro
+                  contato, compreendemos a demanda e verificamos se o
+                  atendimento é adequado para o momento.
                 </p>
               </div>
             </div>
@@ -635,9 +590,8 @@ export default function Home() {
 
                   <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
                     <p className="mb-0">
-                      O atendimento é realizado com base psicanalítica. A escuta
-                      investiga conflitos, desejos, repetições e os sentidos
-                      presentes na história de cada pessoa.
+                      A escuta é baseada na psicanálise e considera a história,
+                      os conflitos e os padrões de cada pessoa.
                     </p>
                   </div>
                 </details>
@@ -652,15 +606,10 @@ export default function Home() {
                   </summary>
 
                   <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
-                    <p className="mb-3">
-                      A psicoterapia não é utilizada para diagnosticar alguém
-                      que não está em atendimento.
-                    </p>
-
                     <p className="mb-0">
-                      Comportamentos narcisistas podem aparecer em diferentes
-                      relações e não permitem concluir, sozinhos, que exista um
-                      transtorno de personalidade.
+                      Não diagnostico terceiros. Comportamentos narcisistas
+                      podem aparecer em diferentes relações e não confirmam,
+                      sozinhos, um transtorno de personalidade.
                     </p>
                   </div>
                 </details>
@@ -676,9 +625,9 @@ export default function Home() {
 
                   <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
                     <p className="mb-0">
-                      Sim. O atendimento pode ser individual ou para casais. No
-                      trabalho com casais, é importante que os envolvidos tenham
-                      interesse em participar.
+                      Sim. O atendimento pode ser individual ou para casais; no
+                      trabalho conjunto, é importante que todos desejem
+                      participar.
                     </p>
                   </div>
                 </details>
@@ -693,14 +642,9 @@ export default function Home() {
                   </summary>
 
                   <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
-                    <p className="mb-3">
-                      As sessões têm 50 minutos e são realizadas online via
-                      Google Meet.
-                    </p>
-
                     <p className="mb-0">
-                      A frequência e o enquadre são combinados de acordo com a
-                      demanda e com as possibilidades do processo.
+                      As sessões têm 50 minutos e acontecem online via Google
+                      Meet. A frequência é combinada conforme a demanda.
                     </p>
                   </div>
                 </details>
@@ -716,9 +660,8 @@ export default function Home() {
 
                   <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
                     <p className="mb-0">
-                      Cada processo possui um tempo próprio. A psicoterapia não
-                      promete uma transformação imediata. O trabalho se
-                      desenvolve ao longo do tempo.
+                      Cada processo tem seu tempo. A psicoterapia não promete
+                      transformação imediata.
                     </p>
                   </div>
                 </details>
@@ -734,10 +677,9 @@ export default function Home() {
 
                   <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
                     <p className="mb-0">
-                      Podem ser avaliadas possibilidades de atendimento pontual
-                      conforme a necessidade e a disponibilidade. Em situações
-                      de risco imediato, procure os serviços de emergência da
-                      sua região.
+                      Podemos avaliar atendimentos pontuais conforme a demanda e
+                      a disponibilidade. Em risco imediato, procure a emergência
+                      da sua região.
                     </p>
                   </div>
                 </details>
@@ -784,14 +726,13 @@ export default function Home() {
 
                   <div className="space-y-3 text-base leading-relaxed text-foreground/80 md:text-lg">
                     <p>
-                      Atendimento psicológico online para adultos e casais, com
-                      base psicanalítica.
+                      Atendimento psicológico online, individual e para casais,
+                      com base psicanalítica.
                     </p>
 
                     <p>
-                      O trabalho contempla relações tóxicas, relações abusivas,
-                      dependência emocional, conflitos conjugais e repetição de
-                      padrões.
+                      Psicólogo formado pela UEL, com pós-graduações clínicas e
+                      mais de 3.000 horas de atendimento.
                     </p>
                   </div>
 
@@ -814,7 +755,7 @@ export default function Home() {
                       />
 
                       <span className="text-xs font-semibold leading-relaxed text-foreground/85">
-                        Pós-graduação em Transtornos de Personalidade
+                        Pós-graduação em Transtornos da Personalidade
                       </span>
                     </div>
 
@@ -907,16 +848,6 @@ export default function Home() {
 
                       <span className="text-primary-foreground/90">
                         Atendimento online via Google Meet
-                      </span>
-                    </li>
-
-                    <li className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
-                        ✓
-                      </span>
-
-                      <span className="text-primary-foreground/90">
-                        Valor: <strong>R$ 130 por sessão</strong>
                       </span>
                     </li>
                   </ul>
