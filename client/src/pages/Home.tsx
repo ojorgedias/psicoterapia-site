@@ -577,15 +577,14 @@ export default function Home() {
         {/* IMAGEM EDITORIAL */}
         <section className="overflow-hidden bg-background py-8 md:py-12">
           <div className="container">
-            <figure className="relative -mx-4 aspect-[16/9] w-[calc(100%+2rem)] overflow-hidden bg-secondary shadow-lg sm:mx-auto sm:aspect-[16/7] sm:w-auto sm:max-w-5xl sm:rounded-2xl md:rounded-3xl">
+            <figure className="relative -mx-4 aspect-[16/9] w-[calc(100%+2rem)] overflow-hidden sm:mx-auto sm:aspect-[16/7] sm:w-auto sm:max-w-5xl">
               <img
                 src="jorge-divan-banner-clean.webp"
                 alt="Jorge Dias em um divã no consultório"
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-center"
+                className="h-full w-full scale-[1.1] object-cover object-center"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/35 via-transparent to-transparent" />
             </figure>
           </div>
         </section>
@@ -761,13 +760,13 @@ export default function Home() {
 
               <div className="grid items-center gap-7 rounded-2xl border border-border/40 bg-secondary/20 p-5 shadow-sm md:grid-cols-12 md:gap-9 md:p-9">
                 <div className="flex justify-center md:col-span-4">
-                  <div className="relative h-48 w-48 overflow-hidden rounded-full border-4 border-white shadow-lg md:h-60 md:w-full md:rounded-xl">
+                  <div className="relative h-48 w-48 overflow-hidden rounded-full border-4 border-white shadow-lg md:h-60 md:w-60">
                     <img
                       src="jorge-hero-clinic.webp"
                       alt="Jorge Dias, psicólogo clínico, sentado em uma poltrona"
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-center"
+                      className="h-full w-full object-cover object-[68%_center]"
                     />
                   </div>
                 </div>
