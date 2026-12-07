@@ -36,24 +36,24 @@
 }
 
 :root {
-  /* Acolhimento clínico: tons quentes, sóbrios e de baixo contraste */
-  --background: #f8f5f0;
-  --foreground: #3e3a36;
+  /* Acolhimento clínico: verde profundo, vinho sóbrio e neutros rosados */
+  --background: #faf7f5;
+  --foreground: #40373a;
   --primary: #203c3d;
   --primary-foreground: #fbfaf7;
-  --secondary: #eee8df;
-  --secondary-foreground: #5c554e;
-  --muted: #e5ddd2;
-  --muted-foreground: #746c64;
-  --accent: #b06e52;
-  --accent-foreground: #fbfaf7;
+  --secondary: #f0e7e8;
+  --secondary-foreground: #5d5053;
+  --muted: #e6dadd;
+  --muted-foreground: #76686b;
+  --accent: #8c3f4f;
+  --accent-foreground: #fff9f8;
   --card: #ffffff;
-  --card-foreground: #3e3a36;
+  --card-foreground: #40373a;
   --popover: #ffffff;
-  --popover-foreground: #3e3a36;
-  --border: #ded5ca;
+  --popover-foreground: #40373a;
+  --border: #ded1d4;
   --input: #ffffff;
-  --ring: #b06e52;
+  --ring: #8c3f4f;
   --radius: 0.5rem;
 }
 
