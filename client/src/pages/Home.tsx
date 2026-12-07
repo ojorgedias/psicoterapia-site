@@ -575,7 +575,7 @@ export default function Home() {
         </section>
 
         {/* IMAGEM EDITORIAL */}
-        <section className="overflow-hidden bg-background py-8 md:py-12">
+        <section className="overflow-hidden bg-background pb-8 pt-0 md:py-12">
           <div className="container">
             <figure className="relative -mx-4 aspect-[16/9] w-[calc(100%+2rem)] overflow-hidden sm:mx-auto sm:aspect-[16/7] sm:w-auto sm:max-w-5xl">
               <img
@@ -583,7 +583,7 @@ export default function Home() {
                 alt="Jorge Dias em um divã no consultório"
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full scale-[1.1] object-cover object-center"
+                className="h-full w-full scale-[1.18] object-cover object-center"
               />
             </figure>
           </div>
@@ -762,11 +762,11 @@ export default function Home() {
                 <div className="flex justify-center md:col-span-4">
                   <div className="relative h-48 w-48 overflow-hidden rounded-full border-4 border-white shadow-lg md:h-60 md:w-60">
                     <img
-                      src="jorge-hero-clinic.webp"
+                      src="jorge-hero-clinic-circle.webp"
                       alt="Jorge Dias, psicólogo clínico, sentado em uma poltrona"
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-[68%_center]"
+                      className="h-full w-full object-cover object-center"
                     />
                   </div>
                 </div>
