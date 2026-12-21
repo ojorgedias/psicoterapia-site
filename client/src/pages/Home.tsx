@@ -13,7 +13,6 @@ import {
   ShieldCheck,
   Video,
   Star,
-  Quote,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -44,7 +43,6 @@ export default function Home() {
     };
 
     window.addEventListener("scroll", handleScroll);
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -65,7 +63,6 @@ export default function Home() {
     id: string
   ) => {
     e.preventDefault();
-
     document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -156,7 +153,7 @@ export default function Home() {
       <main>
         {/* HERO */}
         <section className="relative overflow-hidden bg-primary text-primary-foreground">
-          <div className="container relative min-h-[650px] pb-10 pt-14 sm:pt-16 lg:min-h-[650px] lg:pb-14 lg:pt-32">
+          <div className="container relative min-h-[620px] pb-10 pt-14 sm:pt-16 lg:min-h-[620px] lg:pb-14 lg:pt-28">
             <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
               <picture>
                 <source
@@ -171,37 +168,32 @@ export default function Home() {
                   className="absolute inset-0 h-full w-full object-cover object-center"
                 />
               </picture>
-
               <div className="absolute inset-0 z-10 bg-gradient-to-r from-primary via-primary/80 to-primary/15" />
             </div>
 
-            <div className="relative z-10 max-w-xl py-5 lg:max-w-2xl lg:py-12">
+            <div className="relative z-10 max-w-xl py-5 lg:max-w-2xl lg:py-10">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
               >
-                <span className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-secondary">
+                <span className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-secondary">
                   <span className="h-px w-8 bg-accent" />
                   Atendimento psicológico online
                 </span>
 
-                <h1 className="mb-5 max-w-[90%] font-display text-primary-foreground lg:max-w-xl">
-                  Um espaço para falar sobre o que você vive.
+                <h1 className="mb-4 max-w-[92%] font-display text-[1.85rem] leading-[1.15] text-primary-foreground sm:text-4xl lg:max-w-xl lg:text-[2.6rem]">
+                  Quando a relação dói, mas você não consegue sair.
                 </h1>
 
-                <p className="mb-4 max-w-[78%] font-serif text-xl leading-tight text-secondary md:text-2xl lg:max-w-xl">
-                  Psicoterapia de base psicanalítica para compreender relações,
-                  conflitos e padrões que se repetem.
+                <p className="mb-5 max-w-[80%] text-base leading-relaxed text-primary-foreground/80 md:text-lg lg:max-w-xl">
+                  Psicoterapia online para quem vive dependência emocional,
+                  relações tóxicas ou padrões que se repetem — individual e
+                  para casais.
                 </p>
 
-                <p className="mb-6 max-w-[72%] text-base leading-relaxed text-primary-foreground/70 lg:max-w-xl">
-                  Atendimento individual e para casais, com escuta clínica e
-                  respeito ao tempo de cada processo.
-                </p>
-
-                <p className="mb-7 text-sm text-primary-foreground/60">
+                <p className="mb-7 text-sm text-primary-foreground/55">
                   Jorge Dias — Psicólogo | CRP 08/31462
                 </p>
 
@@ -226,100 +218,77 @@ export default function Home() {
           </div>
         </section>
 
-        {/* INTRODUÇÃO */}
-        <section className="bg-white py-12 md:py-16">
+        {/* INTRODUÇÃO CURTA */}
+        <section className="bg-white py-10 md:py-14">
           <div className="container">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                Um espaço para falar
-              </span>
-
-              <h2 className="mb-5">Você não precisa entender tudo sozinho.</h2>
-
-              <p className="text-lg leading-relaxed text-foreground/80">
-                A psicoterapia oferece um espaço para compreender relações,
-                conflitos e padrões que se repetem — com cuidado e sem respostas
-                prontas.
+              <h2 className="mb-4 text-2xl md:text-3xl">
+                Você não precisa entender tudo sozinho.
+              </h2>
+              <p className="text-base leading-relaxed text-foreground/75 md:text-lg">
+                Muitas pessoas chegam exaustas de tentar mudar a relação — ou a
+                si mesmas — sem conseguir. A psicoterapia oferece um espaço para
+                compreender o que se repete, sem pressa e sem respostas prontas.
               </p>
             </div>
           </div>
         </section>
 
         {/* PARA QUEM É */}
-        <section id="para-quem" className="bg-white py-12 md:py-16">
+        <section id="para-quem" className="bg-background py-12 md:py-16">
           <div className="container">
             <div className="mx-auto max-w-4xl">
-              <div className="mb-9 text-center">
-                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+              <div className="mb-8 text-center">
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                   Para quem é
                 </span>
-
-                <h2>Atendimento individual e para casais</h2>
-
-                <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-foreground/75">
-                  O formato depende da demanda e do que precisa ser trabalhado.
-                </p>
+                <h2 className="text-2xl md:text-3xl">
+                  Atendimento individual e para casais
+                </h2>
               </div>
 
               <div className="grid gap-5 md:grid-cols-2">
-                {/* CARD INDIVIDUAL */}
-                <article className="rounded-2xl border border-border/50 bg-secondary/20 p-5 shadow-sm md:p-6">
-                  <div className="mb-5 flex items-center gap-3">
+                <article className="rounded-2xl border border-border/50 bg-white p-5 shadow-sm md:p-6">
+                  <div className="mb-4 flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                      <Users size={20} />
+                      <Users size={18} />
                     </div>
-
                     <div>
-                      <span className="mb-1 inline-block rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                        Sessões individuais
+                      <span className="mb-1 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                        Individual
                       </span>
-
-                      <h3 className="font-display text-xl font-semibold leading-tight text-primary">
-                        Para olhar para si
+                      <h3 className="font-display text-lg font-semibold text-primary">
+                        Para quem se perde na relação
                       </h3>
                     </div>
                   </div>
-
-                  <p className="mb-4 text-base leading-relaxed text-foreground/80">
-                    Para quem vive relações difíceis, dependência emocional ou
-                    dificuldade de estabelecer limites.
-                  </p>
-
-                  <ul className="space-y-2.5 text-sm leading-relaxed text-foreground/75">
+                  <ul className="space-y-2 text-sm leading-relaxed text-foreground/75">
+                    <li>• Dependência emocional e medo de ficar sozinho</li>
                     <li>• Relações tóxicas ou abusivas</li>
-                    <li>• Dependência emocional</li>
-                    <li>• Repetição de padrões</li>
+                    <li>• Dificuldade de estabelecer limites</li>
+                    <li>• Padrões que se repetem em diferentes relações</li>
                   </ul>
                 </article>
 
-                {/* CARD CASAIS */}
-                <article className="rounded-2xl border border-border/50 bg-secondary/20 p-5 shadow-sm md:p-6">
-                  <div className="mb-5 flex items-center gap-3">
+                <article className="rounded-2xl border border-border/50 bg-white p-5 shadow-sm md:p-6">
+                  <div className="mb-4 flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
-                      <Users size={20} />
+                      <Users size={18} />
                     </div>
-
                     <div>
-                      <span className="mb-1 inline-block rounded-full bg-accent/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                        Sessões para casais
+                      <span className="mb-1 inline-block rounded-full bg-accent/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                        Casais
                       </span>
-
-                      <h3 className="font-display text-xl font-semibold leading-tight text-primary">
-                        Para cuidar da relação
+                      <h3 className="font-display text-lg font-semibold text-primary">
+                        Para quem quer entender a relação
                       </h3>
                     </div>
                   </div>
-
-                  <p className="mb-4 text-base leading-relaxed text-foreground/80">
-                    Para casais que desejam compreender melhor a relação e
-                    construir novas formas de diálogo.
-                  </p>
-
-                  <ul className="space-y-2.5 text-sm leading-relaxed text-foreground/75">
-                    <li>• Conflitos persistentes</li>
-                    <li>• Dificuldade de comunicação</li>
-                    <li>• Ciúmes e inseguranças</li>
-                    <li>• Distanciamento e decisões sobre a relação</li>
+                  <ul className="space-y-2 text-sm leading-relaxed text-foreground/75">
+                    <li>• Conflitos que se repetem sem solução</li>
+                    <li>• Dificuldade de diálogo e escuta</li>
+                    <li>• Ciúmes, insegurança e distanciamento</li>
+                    <li>• Decisões sobre continuar ou terminar</li>
                   </ul>
                 </article>
               </div>
@@ -328,86 +297,70 @@ export default function Home() {
         </section>
 
         {/* COMO FUNCIONA */}
-        <section className="bg-background py-12 md:py-16">
+        <section className="bg-white py-12 md:py-14">
           <div className="container">
             <div className="mx-auto max-w-4xl">
               <div className="mb-8 text-center">
-                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                   Como funciona
                 </span>
-
-                <h2>Uma escuta com direção clínica</h2>
+                <h2 className="text-2xl md:text-3xl">
+                  Escuta clínica, sem protocolo rígido
+                </h2>
               </div>
 
               <div className="grid gap-4 md:grid-cols-3">
-                <div className="flex items-start gap-3 rounded-xl border border-border/50 bg-secondary/20 p-4">
-                  <ShieldCheck
-                    className="mt-0.5 shrink-0 text-accent"
-                    size={22}
-                  />
-                  <div>
-                    <h3 className="mb-1 font-display text-base font-semibold text-primary">
-                      Escuta clínica
-                    </h3>
-                    <p className="text-sm leading-relaxed text-foreground/70">
-                      Um espaço reservado para falar sobre sua história.
-                    </p>
-                  </div>
+                <div className="rounded-xl border border-border/50 bg-secondary/15 p-4">
+                  <ShieldCheck className="mb-2 text-accent" size={22} />
+                  <h3 className="mb-1 font-display text-base font-semibold text-primary">
+                    Espaço protegido
+                  </h3>
+                  <p className="text-sm leading-relaxed text-foreground/70">
+                    Um lugar para falar do que dói sem julgamento.
+                  </p>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-xl border border-border/50 bg-secondary/20 p-4">
-                  <Video className="mt-0.5 shrink-0 text-accent" size={22} />
-                  <div>
-                    <h3 className="mb-1 font-display text-base font-semibold text-primary">
-                      Atendimento online
-                    </h3>
-                    <p className="text-sm leading-relaxed text-foreground/70">
-                      Sessões individuais ou para casais via Google Meet.
-                    </p>
-                  </div>
+                <div className="rounded-xl border border-border/50 bg-secondary/15 p-4">
+                  <Video className="mb-2 text-accent" size={22} />
+                  <h3 className="mb-1 font-display text-base font-semibold text-primary">
+                    Online via Google Meet
+                  </h3>
+                  <p className="text-sm leading-relaxed text-foreground/70">
+                    Sessões de 50 minutos, individuais ou de casal.
+                  </p>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-xl border border-border/50 bg-secondary/20 p-4">
-                  <Brain className="mt-0.5 shrink-0 text-accent" size={22} />
-                  <div>
-                    <h3 className="mb-1 font-display text-base font-semibold text-primary">
-                      Base psicanalítica
-                    </h3>
-                    <p className="text-sm leading-relaxed text-foreground/70">
-                      Investigação de conflitos, desejos e repetições.
-                    </p>
-                  </div>
+                <div className="rounded-xl border border-border/50 bg-secondary/15 p-4">
+                  <Brain className="mb-2 text-accent" size={22} />
+                  <h3 className="mb-1 font-display text-base font-semibold text-primary">
+                    Base psicanalítica
+                  </h3>
+                  <p className="text-sm leading-relaxed text-foreground/70">
+                    Investigação do que se repete e do que sustenta o sofrimento.
+                  </p>
                 </div>
-              </div>
-
-              <div className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-foreground/85">
-                <p>
-                  Sessões de 50 minutos, sem protocolo rígido. No primeiro
-                  contato, compreendemos a demanda e verificamos se o
-                  atendimento é adequado para o momento.
-                </p>
               </div>
             </div>
           </div>
         </section>
 
         {/* PROFISSIONAL */}
-        <section id="profissional" className="bg-white py-12 md:py-16">
+        <section id="profissional" className="bg-background py-12 md:py-16">
           <div className="container">
             <div className="mx-auto max-w-5xl">
               <div className="mb-8 text-center">
-                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                   Sobre o profissional
                 </span>
-                <h2>Conheça Jorge Dias</h2>
+                <h2 className="text-2xl md:text-3xl">Jorge Dias</h2>
               </div>
 
-              <div className="grid items-center gap-7 rounded-2xl border border-border/40 bg-secondary/20 p-5 shadow-sm md:grid-cols-12 md:gap-9 md:p-9">
+              <div className="grid items-center gap-7 rounded-2xl border border-border/40 bg-white p-5 shadow-sm md:grid-cols-12 md:gap-8 md:p-8">
                 <div className="flex justify-center md:col-span-4">
-                  <div className="relative h-48 w-48 overflow-hidden rounded-full border-4 border-white shadow-lg md:h-60 md:w-60">
+                  <div className="relative h-44 w-44 overflow-hidden rounded-full border-4 border-white shadow-lg md:h-56 md:w-56">
                     <img
                       src="jorge-hero-clinic-circle.webp"
-                      alt="Jorge Dias, psicólogo clínico, sentado em uma poltrona"
+                      alt="Jorge Dias, psicólogo clínico"
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover object-center"
@@ -415,75 +368,41 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="space-y-5 md:col-span-8">
-                  <div>
-                    <h3 className="mb-2 font-display text-2xl font-semibold text-primary">
-                      Jorge Dias
-                    </h3>
-                    <p className="text-sm font-semibold uppercase tracking-wider text-accent">
-                      Psicólogo — CRP 08/31462
-                    </p>
-                  </div>
+                <div className="space-y-4 md:col-span-8">
+                  <p className="text-sm font-semibold uppercase tracking-wider text-accent">
+                    Psicólogo — CRP 08/31462
+                  </p>
 
-                  <div className="space-y-3 text-base leading-relaxed text-foreground/80 md:text-lg">
-                    <p>
-                      Atendimento psicológico online, individual e para casais,
-                      com base psicanalítica.
-                    </p>
-                    <p>
-                      Psicólogo formado pela UEL, com pós-graduações clínicas e
-                      mais de 3.000 horas de atendimento.
-                    </p>
-                  </div>
+                  <p className="text-base leading-relaxed text-foreground/80">
+                    Formado pela UEL, com pós-graduações em Transtornos da
+                    Personalidade, Neuropsicologia e Existencialismo. Mais de
+                    3.000 horas de atendimento clínico e mais de 900 pessoas
+                    atendidas.
+                  </p>
 
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="flex items-start gap-3 rounded-lg border border-border/50 bg-white p-3">
-                      <GraduationCap
-                        className="mt-0.5 shrink-0 text-accent"
-                        size={20}
-                      />
-                      <span className="text-xs font-semibold leading-relaxed text-foreground/85">
-                        Graduação em Psicologia pela UEL
+                  <div className="grid gap-2.5 sm:grid-cols-2">
+                    <div className="flex items-center gap-2.5 rounded-lg border border-border/50 bg-secondary/10 px-3 py-2.5">
+                      <GraduationCap className="shrink-0 text-accent" size={18} />
+                      <span className="text-xs font-medium text-foreground/85">
+                        Graduação em Psicologia — UEL
                       </span>
                     </div>
-
-                    <div className="flex items-start gap-3 rounded-lg border border-border/50 bg-white p-3">
-                      <Award
-                        className="mt-0.5 shrink-0 text-accent"
-                        size={20}
-                      />
-                      <span className="text-xs font-semibold leading-relaxed text-foreground/85">
-                        Pós-graduação em Transtornos da Personalidade
+                    <div className="flex items-center gap-2.5 rounded-lg border border-border/50 bg-secondary/10 px-3 py-2.5">
+                      <Award className="shrink-0 text-accent" size={18} />
+                      <span className="text-xs font-medium text-foreground/85">
+                        Pós em Transtornos da Personalidade
                       </span>
                     </div>
-
-                    <div className="flex items-start gap-3 rounded-lg border border-border/50 bg-white p-3">
-                      <Brain
-                        className="mt-0.5 shrink-0 text-accent"
-                        size={20}
-                      />
-                      <span className="text-xs font-semibold leading-relaxed text-foreground/85">
-                        Pós-graduação em Neuropsicologia
+                    <div className="flex items-center gap-2.5 rounded-lg border border-border/50 bg-secondary/10 px-3 py-2.5">
+                      <Brain className="shrink-0 text-accent" size={18} />
+                      <span className="text-xs font-medium text-foreground/85">
+                        Pós em Neuropsicologia
                       </span>
                     </div>
-
-                    <div className="flex items-start gap-3 rounded-lg border border-border/50 bg-white p-3">
-                      <BookOpen
-                        className="mt-0.5 shrink-0 text-accent"
-                        size={20}
-                      />
-                      <span className="text-xs font-semibold leading-relaxed text-foreground/85">
-                        Pós-graduação em Existencialismo
-                      </span>
-                    </div>
-
-                    <div className="flex items-start gap-3 rounded-lg border border-border/50 bg-white p-3 sm:col-span-2">
-                      <Clock
-                        className="mt-0.5 shrink-0 text-accent"
-                        size={20}
-                      />
-                      <span className="text-xs font-semibold leading-relaxed text-foreground/85">
-                        Mais de 3.000 horas de atendimento clínico
+                    <div className="flex items-center gap-2.5 rounded-lg border border-border/50 bg-secondary/10 px-3 py-2.5">
+                      <Clock className="shrink-0 text-accent" size={18} />
+                      <span className="text-xs font-medium text-foreground/85">
+                        +3.000 horas de atendimento
                       </span>
                     </div>
                   </div>
@@ -494,87 +413,72 @@ export default function Home() {
         </section>
 
         {/* DEPOIMENTOS */}
-        <section className="bg-secondary/20 py-12 md:py-16">
+        <section className="bg-white py-12 md:py-16">
           <div className="container">
             <div className="mx-auto max-w-4xl">
-              <div className="mb-10 text-center">
-                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                  O que dizem
+              <div className="mb-9 text-center">
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                  Depoimentos
                 </span>
-                <h2 className="mb-3">Depoimentos de pacientes</h2>
-                <p className="text-foreground/70">
+                <h2 className="mb-2 text-2xl md:text-3xl">
+                  O que dizem quem já passou por aqui
+                </h2>
+                <p className="text-sm text-foreground/60">
                   Mais de 900 atendimentos realizados
                 </p>
               </div>
 
-              <div className="grid gap-5 md:grid-cols-2">
-                {/* Depoimento 1 */}
-                <article className="rounded-2xl border border-border/40 bg-white p-5 shadow-sm md:p-6">
-                  <div className="mb-3 flex items-center gap-1 text-accent">
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
+              <div className="grid gap-4 md:grid-cols-2">
+                <article className="rounded-2xl border border-border/40 bg-secondary/10 p-5">
+                  <div className="mb-2.5 flex gap-0.5 text-accent">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={13} fill="currentColor" />
+                    ))}
                   </div>
-                  <p className="mb-4 text-sm leading-relaxed text-foreground/80">
-                    “Os meus atendimentos com o Jorge tem sido ótimos! Me sinto
-                    à vontade de compartilhar as minhas questões e sempre tenho
-                    de volta uma conversa e feedbacks que agregam de verdade.
-                    Super indico.”
+                  <p className="mb-3 text-sm leading-relaxed text-foreground/80">
+                    “Os meus atendimentos com o Jorge têm sido ótimos. Me sinto
+                    à vontade para compartilhar e sempre recebo feedbacks que
+                    realmente agregam. Super indico.”
                   </p>
-                  <p className="text-xs font-semibold text-primary">
-                    Thamires
-                  </p>
+                  <p className="text-xs font-semibold text-primary">Thamires</p>
                 </article>
 
-                {/* Depoimento 2 */}
-                <article className="rounded-2xl border border-border/40 bg-white p-5 shadow-sm md:p-6">
-                  <div className="mb-3 flex items-center gap-1 text-accent">
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
+                <article className="rounded-2xl border border-border/40 bg-secondary/10 p-5">
+                  <div className="mb-2.5 flex gap-0.5 text-accent">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={13} fill="currentColor" />
+                    ))}
                   </div>
-                  <p className="mb-4 text-sm leading-relaxed text-foreground/80">
-                    “Um profissional empático, responsável e competente! Ele
-                    consegue transformar a sessão em um espaço seguro e
-                    acolhedor.”
+                  <p className="mb-3 text-sm leading-relaxed text-foreground/80">
+                    “Um profissional empático, responsável e competente. Ele
+                    transforma a sessão em um espaço seguro e acolhedor.”
                   </p>
                   <p className="text-xs font-semibold text-primary">Renato</p>
                 </article>
 
-                {/* Depoimento 3 */}
-                <article className="rounded-2xl border border-border/40 bg-white p-5 shadow-sm md:p-6">
-                  <div className="mb-3 flex items-center gap-1 text-accent">
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
+                <article className="rounded-2xl border border-border/40 bg-secondary/10 p-5">
+                  <div className="mb-2.5 flex gap-0.5 text-accent">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={13} fill="currentColor" />
+                    ))}
                   </div>
-                  <p className="mb-4 text-sm leading-relaxed text-foreground/80">
-                    “Gostaria de expressar minha gratidão pelo excelente trabalho
-                    do Jorge. Desde que comecei a terapia com ele, tenho
-                    experimentado um progresso significativo. Sua empatia e
-                    compreensão têm sido fundamentais.”
+                  <p className="mb-3 text-sm leading-relaxed text-foreground/80">
+                    “Desde que comecei a terapia, tenho experimentado um
+                    progresso significativo. Sua empatia e compreensão foram
+                    fundamentais para eu me sentir confortável.”
                   </p>
                   <p className="text-xs font-semibold text-primary">Alberto</p>
                 </article>
 
-                {/* Depoimento 4 */}
-                <article className="rounded-2xl border border-border/40 bg-white p-5 shadow-sm md:p-6">
-                  <div className="mb-3 flex items-center gap-1 text-accent">
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
-                    <Star size={14} fill="currentColor" />
+                <article className="rounded-2xl border border-border/40 bg-secondary/10 p-5">
+                  <div className="mb-2.5 flex gap-0.5 text-accent">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={13} fill="currentColor" />
+                    ))}
                   </div>
-                  <p className="mb-4 text-sm leading-relaxed text-foreground/80">
-                    “Já faço acompanhamento com Jorge tem algum tempo e é
-                    realmente perceptível e gratificante a evolução.”
+                  <p className="mb-3 text-sm leading-relaxed text-foreground/80">
+                    “Já faço acompanhamento há algum tempo e a evolução é
+                    realmente perceptível e gratificante.”
                   </p>
                   <p className="text-xs font-semibold text-primary">Ronaldo</p>
                 </article>
@@ -584,16 +488,15 @@ export default function Home() {
         </section>
 
         {/* CTA INTERMEDIÁRIO */}
-        <section className="bg-white py-12 md:py-14">
+        <section className="bg-secondary/25 py-11 md:py-14">
           <div className="container">
-            <div className="mx-auto max-w-xl text-center">
-              <h2 className="mb-4">Talvez o próximo passo seja falar.</h2>
-
-              <p className="mb-7 text-lg leading-relaxed text-foreground/75">
-                Se algo aqui se aproxima do que você vive, entre em contato para
-                conhecer o atendimento e consultar a disponibilidade.
+            <div className="mx-auto max-w-lg text-center">
+              <h2 className="mb-3 text-2xl md:text-3xl">
+                Talvez o próximo passo seja falar.
+              </h2>
+              <p className="mb-6 text-base text-foreground/70">
+                Se algo aqui se aproxima do que você vive, podemos conversar.
               </p>
-
               <button
                 onClick={e => handleScrollTo(e, "clinica")}
                 className="inline-flex w-full items-center justify-center rounded-md bg-primary px-7 py-4 text-sm font-semibold uppercase tracking-wider text-primary-foreground shadow-lg transition-colors hover:bg-accent hover:text-primary sm:w-auto"
@@ -605,27 +508,30 @@ export default function Home() {
         </section>
 
         {/* O TRABALHO */}
-        <section id="trabalho" className="bg-background py-12 md:py-16">
+        <section id="trabalho" className="bg-white py-12 md:py-16">
           <div className="container">
             <div className="mx-auto max-w-3xl">
-              <div className="mb-9 text-center">
-                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                  O trabalho terapêutico
+              <div className="mb-8 text-center">
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                  O trabalho
                 </span>
-                <h2>Mais do que encontrar um rótulo</h2>
+                <h2 className="text-2xl md:text-3xl">
+                  Mais do que encontrar um rótulo
+                </h2>
               </div>
 
-              <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
+              <div className="space-y-5 text-base leading-relaxed text-foreground/85 md:text-lg">
                 <p>
                   Muitas pessoas chegam buscando um{" "}
                   <strong>psicólogo online para relacionamento tóxico</strong>{" "}
-                  ou para relacionamento abusivo, após viver controle,
-                  desvalorização e dificuldade de se afastar. Outras procuram
-                  ajuda por dependência emocional ou conflitos que se repetem.
+                  ou abusivo depois de viver controle, desvalorização e a
+                  dificuldade de se afastar. Outras procuram ajuda por
+                  dependência emocional ou por perceber que os mesmos padrões se
+                  repetem.
                 </p>
 
-                <div className="border-l-4 border-primary bg-white/70 p-5 shadow-sm md:p-6">
-                  <p className="mb-0 text-center font-display text-xl font-semibold leading-snug text-primary">
+                <div className="border-l-4 border-primary bg-secondary/20 px-5 py-4">
+                  <p className="mb-0 text-center font-display text-lg font-semibold leading-snug text-primary md:text-xl">
                     Compreender não é justificar.
                     <br />É reconhecer o que acontece.
                   </p>
@@ -634,7 +540,7 @@ export default function Home() {
                 <p>
                   A escuta psicanalítica considera a história, os desejos e os
                   efeitos dessas experiências — sem reduzir a pessoa a um
-                  rótulo.
+                  diagnóstico.
                 </p>
               </div>
             </div>
@@ -642,28 +548,30 @@ export default function Home() {
         </section>
 
         {/* DEPENDÊNCIA EMOCIONAL */}
-        <section className="bg-secondary/25 py-12 md:py-16">
+        <section className="bg-background py-12 md:py-14">
           <div className="container">
             <div className="mx-auto max-w-3xl">
-              <div className="mb-8 text-center">
-                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+              <div className="mb-7 text-center">
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                   Dependência emocional
                 </span>
-                <h2>Quando a relação ocupa espaço demais</h2>
+                <h2 className="text-2xl md:text-3xl">
+                  Quando a relação ocupa espaço demais
+                </h2>
               </div>
 
-              <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
+              <div className="space-y-5 text-base leading-relaxed text-foreground/85 md:text-lg">
                 <p>
                   Quem busca um{" "}
                   <strong>psicólogo online para dependência emocional</strong>{" "}
-                  pode estar lidando com medo de perder o outro, necessidade de
-                  aprovação ou dificuldade de dizer não. A psicoterapia
-                  investiga o que esse vínculo representa e por que certos
-                  padrões continuam.
+                  costuma lidar com medo de perder o outro, necessidade constante
+                  de aprovação ou dificuldade de dizer não. A psicoterapia
+                  investiga o que esse vínculo sustenta e por que certos padrões
+                  continuam.
                 </p>
 
-                <div className="border-l-4 border-accent bg-white/70 p-5 shadow-sm md:p-6">
-                  <p className="mb-0 text-center font-display text-xl font-semibold leading-snug text-primary">
+                <div className="border-l-4 border-accent bg-white px-5 py-4 shadow-sm">
+                  <p className="mb-0 text-center font-display text-lg font-semibold leading-snug text-primary md:text-xl">
                     O objetivo não é impor uma decisão.
                     <br />É ampliar as possibilidades de escolha.
                   </p>
@@ -673,55 +581,43 @@ export default function Home() {
           </div>
         </section>
 
-        {/* NARCISISMO */}
-        <section className="bg-white py-12 md:py-16">
+        {/* NARCISISMO + TRAUMA (mais enxuto) */}
+        <section className="bg-white py-12 md:py-14">
           <div className="container">
-            <div className="mx-auto max-w-3xl">
-              <div className="mb-8 text-center">
-                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                  Relações e narcisismo
-                </span>
-                <h2>Comportamentos não são diagnósticos</h2>
-              </div>
-
-              <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
-                <p>
+            <div className="mx-auto max-w-3xl space-y-10">
+              <div>
+                <div className="mb-5 text-center">
+                  <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                    Relações e narcisismo
+                  </span>
+                  <h2 className="text-2xl md:text-3xl">
+                    Comportamentos não são diagnósticos
+                  </h2>
+                </div>
+                <p className="text-base leading-relaxed text-foreground/85 md:text-lg">
                   Algumas pessoas procuram um{" "}
                   <strong>psicólogo online para narcisismo</strong> após
                   relações marcadas por controle, desvalorização ou
-                  instabilidade.
-                </p>
-
-                <p>
-                  Comportamentos narcisistas podem aparecer em diferentes
-                  relações e não permitem concluir, sozinhos, que exista um
-                  transtorno de personalidade. O foco é compreender a
-                  experiência de quem busca ajuda — não diagnosticar terceiros.
+                  instabilidade. Comportamentos narcisistas podem aparecer em
+                  diferentes contextos e, sozinhos, não permitem concluir a
+                  existência de um transtorno. O foco é a experiência de quem
+                  busca ajuda — não diagnosticar terceiros.
                 </p>
               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* TRAUMA */}
-        <section className="bg-background py-12 md:py-16">
-          <div className="container">
-            <div className="mx-auto max-w-3xl">
-              <div className="mb-8 text-center">
-                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                  Experiências difíceis
-                </span>
-                <h2>Algumas marcas continuam presentes</h2>
-              </div>
-
-              <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
-                <p>
+              <div>
+                <div className="mb-5 text-center">
+                  <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                    Experiências difíceis
+                  </span>
+                  <h2 className="text-2xl md:text-3xl">
+                    Algumas marcas continuam presentes
+                  </h2>
+                </div>
+                <p className="text-base leading-relaxed text-foreground/85 md:text-lg">
                   Violência, abuso, abandono e outras experiências difíceis
-                  podem continuar influenciando a forma de se relacionar.
-                </p>
-
-                <p>
-                  Quem procura um <strong>psicólogo online para trauma</strong>{" "}
+                  podem continuar influenciando a forma de se relacionar. Quem
+                  procura um <strong>psicólogo online para trauma</strong>{" "}
                   encontra um espaço para falar sobre isso com respeito aos
                   próprios limites e ao tempo de cada processo.
                 </p>
@@ -730,157 +626,63 @@ export default function Home() {
           </div>
         </section>
 
-        {/* IMAGEM EDITORIAL */}
-        <section className="overflow-hidden bg-background pb-8 pt-0 md:py-12">
-          <div className="container">
-            <figure className="relative -mx-4 aspect-[16/9] w-[calc(100%+2rem)] overflow-hidden sm:mx-auto sm:aspect-[16/7] sm:w-auto sm:max-w-5xl">
-              <img
-                src="jorge-divan-banner-clean.webp"
-                alt="Jorge Dias em um divã no consultório"
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full scale-[1.18] object-cover object-center"
-              />
-            </figure>
-          </div>
-        </section>
-
         {/* FAQ */}
-        <section id="faq" className="bg-white py-12 md:py-16">
+        <section id="faq" className="bg-background py-12 md:py-16">
           <div className="container">
             <div className="mx-auto max-w-3xl">
               <div className="mb-8 text-center">
-                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                   Perguntas frequentes
                 </span>
-                <h2>Antes de agendar</h2>
+                <h2 className="text-2xl md:text-3xl">Antes de agendar</h2>
               </div>
 
               <div className="space-y-3">
-                <details className="group rounded-xl border border-border/40 bg-white p-5 shadow-sm">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold leading-snug text-primary md:text-xl">
-                    <span>Qual é a abordagem utilizada?</span>
-                    <span className="shrink-0 text-3xl font-light text-accent transition-transform duration-300 group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
-                    <p className="mb-0">
-                      A escuta é baseada na psicanálise e considera a história,
-                      os conflitos e os padrões de cada pessoa.
-                    </p>
-                  </div>
-                </details>
-
-                <details className="group rounded-xl border border-border/40 bg-white p-5 shadow-sm">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold leading-snug text-primary md:text-xl">
-                    <span>Você faz diagnóstico de narcisismo?</span>
-                    <span className="shrink-0 text-3xl font-light text-accent transition-transform duration-300 group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
-                    <p className="mb-0">
-                      Não diagnostico terceiros. Comportamentos narcisistas
-                      podem aparecer em diferentes relações e não confirmam,
-                      sozinhos, um transtorno de personalidade.
-                    </p>
-                  </div>
-                </details>
-
-                <details className="group rounded-xl border border-border/40 bg-white p-5 shadow-sm">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold leading-snug text-primary md:text-xl">
-                    <span>Você atende casais?</span>
-                    <span className="shrink-0 text-3xl font-light text-accent transition-transform duration-300 group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
-                    <p className="mb-0">
-                      Sim. O atendimento pode ser individual ou para casais; no
-                      trabalho conjunto, é importante que todos desejem
-                      participar.
-                    </p>
-                  </div>
-                </details>
-
-                <details className="group rounded-xl border border-border/40 bg-white p-5 shadow-sm">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold leading-snug text-primary md:text-xl">
-                    <span>Como são as sessões?</span>
-                    <span className="shrink-0 text-3xl font-light text-accent transition-transform duration-300 group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
-                    <p className="mb-0">
-                      As sessões têm 50 minutos e acontecem online via Google
-                      Meet. A frequência é combinada conforme a demanda.
-                    </p>
-                  </div>
-                </details>
-
-                <details className="group rounded-xl border border-border/40 bg-white p-5 shadow-sm">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold leading-snug text-primary md:text-xl">
-                    <span>O processo é rápido?</span>
-                    <span className="shrink-0 text-3xl font-light text-accent transition-transform duration-300 group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
-                    <p className="mb-0">
-                      Cada processo tem seu tempo. A psicoterapia não promete
-                      transformação imediata.
-                    </p>
-                  </div>
-                </details>
-
-                <details className="group rounded-xl border border-border/40 bg-white p-5 shadow-sm">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold leading-snug text-primary md:text-xl">
-                    <span>As sessões são sigilosas?</span>
-                    <span className="shrink-0 text-3xl font-light text-accent transition-transform duration-300 group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
-                    <p className="mb-0">
-                      Sim. Todo o conteúdo das sessões é protegido pelo sigilo
-                      profissional. O atendimento online via Google Meet também
-                      é realizado com o mesmo cuidado de privacidade.
-                    </p>
-                  </div>
-                </details>
-
-                <details className="group rounded-xl border border-border/40 bg-white p-5 shadow-sm">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold leading-snug text-primary md:text-xl">
-                    <span>E se eu não me sentir à vontade?</span>
-                    <span className="shrink-0 text-3xl font-light text-accent transition-transform duration-300 group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
-                    <p className="mb-0">
-                      O primeiro contato serve justamente para verificarmos se o
-                      atendimento faz sentido para o seu momento. Não há
-                      obrigação de continuar.
-                    </p>
-                  </div>
-                </details>
-
-                <details className="group rounded-xl border border-border/40 bg-white p-5 shadow-sm">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold leading-snug text-primary md:text-xl">
-                    <span>Você atende situações urgentes?</span>
-                    <span className="shrink-0 text-3xl font-light text-accent transition-transform duration-300 group-open:rotate-45">
-                      +
-                    </span>
-                  </summary>
-                  <div className="mt-4 border-t border-border/20 pt-4 text-base leading-relaxed text-foreground/80">
-                    <p className="mb-0">
-                      Podemos avaliar atendimentos pontuais conforme a demanda e
-                      a disponibilidade. Em risco imediato, procure a emergência
-                      da sua região.
-                    </p>
-                  </div>
-                </details>
+                {[
+                  {
+                    q: "Qual é a abordagem utilizada?",
+                    a: "A escuta é baseada na psicanálise e considera a história, os conflitos e os padrões de cada pessoa.",
+                  },
+                  {
+                    q: "Você faz diagnóstico de narcisismo?",
+                    a: "Não diagnostico terceiros. Comportamentos narcisistas podem aparecer em diferentes relações e não confirmam, sozinhos, um transtorno de personalidade.",
+                  },
+                  {
+                    q: "Você atende casais?",
+                    a: "Sim. O atendimento pode ser individual ou para casais. No trabalho conjunto, é importante que todos desejem participar.",
+                  },
+                  {
+                    q: "Como são as sessões?",
+                    a: "As sessões têm 50 minutos e acontecem online via Google Meet. A frequência é combinada conforme a demanda.",
+                  },
+                  {
+                    q: "As sessões são sigilosas?",
+                    a: "Sim. Todo o conteúdo é protegido pelo sigilo profissional, inclusive no atendimento online.",
+                  },
+                  {
+                    q: "E se eu não me sentir à vontade?",
+                    a: "O primeiro contato serve para verificarmos se o atendimento faz sentido para o seu momento. Não há obrigação de continuar.",
+                  },
+                  {
+                    q: "Você atende situações urgentes?",
+                    a: "Podemos avaliar atendimentos pontuais conforme disponibilidade. Em risco imediato, procure a emergência da sua região.",
+                  },
+                ].map((item, i) => (
+                  <details
+                    key={i}
+                    className="group rounded-xl border border-border/40 bg-white p-5 shadow-sm"
+                  >
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-semibold leading-snug text-primary md:text-lg">
+                      <span>{item.q}</span>
+                      <span className="shrink-0 text-2xl font-light text-accent transition-transform duration-300 group-open:rotate-45">
+                        +
+                      </span>
+                    </summary>
+                    <div className="mt-3 border-t border-border/20 pt-3 text-sm leading-relaxed text-foreground/75 md:text-base">
+                      <p className="mb-0">{item.a}</p>
+                    </div>
+                  </details>
+                ))}
               </div>
             </div>
           </div>
@@ -894,45 +696,43 @@ export default function Home() {
           <div className="container">
             <div className="mx-auto max-w-4xl">
               <div className="mb-8 text-center">
-                <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                  Atendimento psicológico online
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                  Atendimento online
                 </span>
-
-                <h2 className="text-white">Vamos conversar?</h2>
-
-                <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/75 md:text-lg">
-                  Entre em contato para falar sobre sua demanda e consultar a
-                  disponibilidade.
+                <h2 className="text-2xl text-white md:text-3xl">
+                  Vamos conversar?
+                </h2>
+                <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-primary-foreground/70 md:text-base">
+                  Escolha o melhor caminho: agendar um horário, tirar dúvidas ou
+                  solicitar atendimento imediato.
                 </p>
               </div>
 
               <div className="grid gap-6 rounded-2xl border border-white/10 bg-white/5 p-5 shadow-2xl md:p-8 lg:grid-cols-2 lg:gap-10">
                 <div className="flex flex-col justify-center">
-                  <ul className="space-y-4 text-base">
+                  <ul className="space-y-3.5 text-sm md:text-base">
                     <li className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-primary">
                         ✓
                       </span>
                       <span className="text-primary-foreground/90">
                         Sessões individuais e para casais
                       </span>
                     </li>
-
                     <li className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-primary">
                         ✓
                       </span>
                       <span className="text-primary-foreground/90">
-                        Sessões de 50 minutos
+                        Sessões de 50 minutos via Google Meet
                       </span>
                     </li>
-
                     <li className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-primary">
                         ✓
                       </span>
                       <span className="text-primary-foreground/90">
-                        Atendimento online via Google Meet
+                        Base psicanalítica, sem protocolo rígido
                       </span>
                     </li>
                   </ul>
@@ -940,22 +740,22 @@ export default function Home() {
 
                 <div
                   id="valor-agendamento"
-                  className="flex flex-col items-center justify-center rounded-xl bg-white p-6 text-center shadow-xl md:p-8"
+                  className="flex flex-col items-center justify-center rounded-xl bg-white p-6 text-center shadow-xl md:p-7"
                 >
-                  <span className="mb-4 inline-flex rounded-full border border-accent/25 bg-accent/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-accent">
+                  <span className="mb-3 inline-flex rounded-full border border-accent/25 bg-accent/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-accent">
                     Atendimento online
                   </span>
 
-                  <h3 className="mb-3 font-display text-xl font-semibold text-primary">
+                  <h3 className="mb-2 font-display text-xl font-semibold text-primary">
                     Consulte a disponibilidade
                   </h3>
 
-                  <p className="mb-5 max-w-xs text-sm leading-relaxed text-foreground/65">
-                    O primeiro contato ajuda a compreender a demanda e
-                    esclarecer dúvidas. Sem compromisso.
+                  <p className="mb-4 max-w-xs text-sm leading-relaxed text-foreground/65">
+                    Sem compromisso. O primeiro contato serve para entender sua
+                    demanda.
                   </p>
 
-                  <p className="mb-6 text-sm text-foreground/80">
+                  <p className="mb-5 text-sm text-foreground/80">
                     Valor da sessão: <strong>R$ 130</strong>
                   </p>
 
@@ -965,11 +765,6 @@ export default function Home() {
                   >
                     Consultar disponibilidade
                   </button>
-
-                  <p className="mt-3 text-xs italic text-foreground/50">
-                    Você escolhe o melhor caminho: agendar horário, tirar dúvidas
-                    ou atendimento imediato.
-                  </p>
                 </div>
               </div>
             </div>
@@ -978,18 +773,16 @@ export default function Home() {
       </main>
 
       {/* FOOTER */}
-      <footer className="border-t border-border bg-background py-9">
-        <div className="container flex flex-col items-center justify-between gap-5 md:flex-row">
+      <footer className="border-t border-border bg-background py-8">
+        <div className="container flex flex-col items-center justify-between gap-4 md:flex-row">
           <div className="text-center md:text-left">
             <p className="text-xs font-semibold uppercase tracking-widest text-foreground/70">
               Jorge Dias — Psicólogo
             </p>
-
             <p className="mt-1 text-xs text-muted-foreground">
               CRP 08/31462 · Atendimento psicológico online
             </p>
-
-            <p className="mt-2 text-[10px] uppercase tracking-widest text-muted-foreground">
+            <p className="mt-1.5 text-[10px] uppercase tracking-widest text-muted-foreground">
               © {new Date().getFullYear()} Jorge Dias — Psicoterapia Clínica
             </p>
           </div>
@@ -1001,7 +794,6 @@ export default function Home() {
             >
               Privacidade
             </Link>
-
             <Link
               href="/termos-uso"
               className="transition-colors hover:text-primary"
@@ -1018,8 +810,7 @@ export default function Home() {
         className="group fixed bottom-5 right-5 z-[100] rounded-full bg-primary p-4 text-primary-foreground shadow-2xl transition-transform hover:scale-110 md:bottom-8 md:right-8"
         aria-label="Consultar disponibilidade"
       >
-        <MessageCircle size={25} fill="currentColor" />
-
+        <MessageCircle size={24} fill="currentColor" />
         <span className="absolute right-full top-1/2 mr-4 hidden -translate-y-1/2 whitespace-nowrap rounded bg-primary px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100 md:block">
           Consultar disponibilidade
         </span>
