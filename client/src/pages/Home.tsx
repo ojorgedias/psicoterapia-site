@@ -878,7 +878,7 @@ export default function Home() {
                     onClick={handleContactClick}
                     className="w-full rounded-md bg-primary px-5 py-4 text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-colors duration-300 hover:bg-accent hover:text-primary"
                   >
-                    Consultar disponibilidade
+                    Fale comigo agora
                   </button>
 
                   <p className="mt-3 text-xs italic text-foreground/50">
