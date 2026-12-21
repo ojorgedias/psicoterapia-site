@@ -184,17 +184,13 @@ export default function Home() {
                 </span>
 
                 <h1 className="mb-4 max-w-[92%] font-display text-[1.85rem] leading-[1.15] text-primary-foreground sm:text-4xl lg:max-w-xl lg:text-[2.6rem]">
-                  As vezes a relação machuca, mas você não consegue sair.
+                  Às vezes a relação termina. Mas continua acontecendo dentro da mente.
                 </h1>
 
-                <p className="mb-5 max-w-[80%] text-base leading-relaxed text-primary-foreground/80 md:text-lg lg:max-w-xl">
-                    E mesmo quando sai, a mente não consegue esquecer.
-                </p>
-                
-                <p className="mb-5 max-w-[80%] text-base leading-relaxed text-primary-foreground/80 md:text-lg lg:max-w-xl">
-                  Psicoterapia <strong>online</strong> para quem vive dependência emocional,
-                  relações tóxicas e ciclos que se repetem. Atendimento individual e
-                  para casais.
+                <p className="mb-5 max-w-[85%] text-base leading-relaxed text-primary-foreground/80 md:text-lg lg:max-w-xl">
+                  Psicoterapia online para quem vive dependência emocional,
+                  vínculos confusos e padrões que se repetem. Atendimento
+                  individual e para casais.
                 </p>
 
                 <p className="mb-7 text-sm text-primary-foreground/55">
@@ -222,7 +218,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* INTRODUÇÃO CURTA */}
+        {/* INTRODUÇÃO */}
         <section className="bg-white py-10 md:py-14">
           <div className="container">
             <div className="mx-auto max-w-2xl text-center">
@@ -230,9 +226,9 @@ export default function Home() {
                 Você não precisa entender tudo sozinho.
               </h2>
               <p className="text-base leading-relaxed text-foreground/75 md:text-lg">
-                Muitas vezes é cansativo tentar mudar uma relação (ou mudar a si mesmo) para tentar
-                resolver conflitos. A psicoterapia oferece um espaço seguro para compreender o que se repete,
-                sem respostas prontas.
+                Muitas pessoas já sabem que a relação faz mal e ainda assim
+                continuam pensando nela. A psicoterapia oferece um espaço para
+                observar o que se repete, sem pressa e sem respostas prontas.
               </p>
             </div>
           </div>
@@ -270,7 +266,7 @@ export default function Home() {
                     <li>• Dependência emocional e medo de ficar sozinho</li>
                     <li>• Relações tóxicas ou abusivas</li>
                     <li>• Dificuldade de estabelecer limites</li>
-                    <li>• Padrões que se repetem em diferentes relações</li>
+                    <li>• Padrões que se repetem em diferentes vínculos</li>
                   </ul>
                 </article>
 
@@ -300,7 +296,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* COMO FUNCIONA */}
+        {/* COMO FUNCIONA — layout corrigido (ícone à esquerda) */}
         <section className="bg-white py-12 md:py-14">
           <div className="container">
             <div className="mx-auto max-w-4xl">
@@ -309,39 +305,48 @@ export default function Home() {
                   Como funciona
                 </span>
                 <h2 className="text-2xl md:text-3xl">
-                  Escuta, acolhimento e cuidado
+                  Escuta clínica, sem protocolo rígido
                 </h2>
               </div>
 
               <div className="grid gap-4 md:grid-cols-3">
-                <div className="rounded-xl border border-border/50 bg-secondary/15 p-4">
-                  <ShieldCheck className="mb-2 text-accent" size={22} />
-                  <h3 className="mb-1 font-display text-base font-semibold text-primary">
-                    Espaço protegido
-                  </h3>
-                  <p className="text-sm leading-relaxed text-foreground/70">
-                    Um lugar para falar do que dói sem julgamento.
-                  </p>
+                <div className="flex items-start gap-3 rounded-xl border border-border/50 bg-secondary/15 p-4">
+                  <ShieldCheck
+                    className="mt-0.5 shrink-0 text-accent"
+                    size={22}
+                  />
+                  <div>
+                    <h3 className="mb-1 font-display text-base font-semibold text-primary">
+                      Espaço protegido
+                    </h3>
+                    <p className="text-sm leading-relaxed text-foreground/70">
+                      Um lugar para falar do que dói sem julgamento.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="rounded-xl border border-border/50 bg-secondary/15 p-4">
-                  <Video className="mb-2 text-accent" size={22} />
-                  <h3 className="mb-1 font-display text-base font-semibold text-primary">
-                    Online via Google Meet
-                  </h3>
-                  <p className="text-sm leading-relaxed text-foreground/70">
-                    Sessões de 50 minutos, individuais ou de casal.
-                  </p>
+                <div className="flex items-start gap-3 rounded-xl border border-border/50 bg-secondary/15 p-4">
+                  <Video className="mt-0.5 shrink-0 text-accent" size={22} />
+                  <div>
+                    <h3 className="mb-1 font-display text-base font-semibold text-primary">
+                      Online via Google Meet
+                    </h3>
+                    <p className="text-sm leading-relaxed text-foreground/70">
+                      Sessões de 50 minutos, individuais ou de casal.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="rounded-xl border border-border/50 bg-secondary/15 p-4">
-                  <Brain className="mb-2 text-accent" size={22} />
-                  <h3 className="mb-1 font-display text-base font-semibold text-primary">
-                    Base psicanalítica
-                  </h3>
-                  <p className="text-sm leading-relaxed text-foreground/70">
-                    Investigação do que se repete e do que sustenta o sofrimento.
-                  </p>
+                <div className="flex items-start gap-3 rounded-xl border border-border/50 bg-secondary/15 p-4">
+                  <Brain className="mt-0.5 shrink-0 text-accent" size={22} />
+                  <div>
+                    <h3 className="mb-1 font-display text-base font-semibold text-primary">
+                      Base psicanalítica
+                    </h3>
+                    <p className="text-sm leading-relaxed text-foreground/70">
+                      Investigação do que se repete e do que sustenta o sofrimento.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -380,13 +385,15 @@ export default function Home() {
                   <p className="text-base leading-relaxed text-foreground/80">
                     Formado pela UEL, com pós-graduações em Transtornos da
                     Personalidade, Neuropsicologia e Existencialismo. Mais de
-                    3.000 horas de atendimento clínico e mais de 100 pessoas
-                    atendidas.
+                    3.000 horas de atendimento clínico.
                   </p>
 
                   <div className="grid gap-2.5 sm:grid-cols-2">
                     <div className="flex items-center gap-2.5 rounded-lg border border-border/50 bg-secondary/10 px-3 py-2.5">
-                      <GraduationCap className="shrink-0 text-accent" size={18} />
+                      <GraduationCap
+                        className="shrink-0 text-accent"
+                        size={18}
+                      />
                       <span className="text-xs font-medium text-foreground/85">
                         Graduação em Psicologia — UEL
                       </span>
@@ -428,7 +435,7 @@ export default function Home() {
                   O que dizem quem já passou por aqui
                 </h2>
                 <p className="text-sm text-foreground/60">
-                  Mais de 3.000 atendimentos realizados
+                  Mais de 900 atendimentos realizados
                 </p>
               </div>
 
@@ -526,21 +533,24 @@ export default function Home() {
 
               <div className="space-y-5 text-base leading-relaxed text-foreground/85 md:text-lg">
                 <p>
-                Compreender e elaborar uma relação abusiva vai muito além da dinâmica vilão/vítima. É necessário compreender quais partes suas (mesmo que inconscientes) mantém e nutrem essa relação.              
-                
+                  Muitas pessoas chegam buscando um psicólogo online para
+                  relacionamento tóxico ou abusivo depois de viver controle,
+                  desvalorização e a dificuldade de se afastar. Outras procuram
+                  ajuda porque os mesmos padrões se repetem.
                 </p>
 
                 <div className="border-l-4 border-primary bg-secondary/20 px-5 py-4">
                   <p className="mb-0 text-center font-display text-lg font-semibold leading-snug text-primary md:text-xl">
-                    Compreender é o primeiro passo
-                    <br />Sair do ciclo é o objetivo
+                    Compreender não é justificar.
+                    <br />
+                    É reconhecer o que acontece.
                   </p>
                 </div>
 
                 <p>
                   A escuta psicanalítica considera a história, os desejos e os
-                  efeitos dessas experiências, sem reduzir nenhuma das pessoas a um
-                  diagnóstico.
+                  efeitos dessas experiências. Sem reduzir a pessoa a um
+                  diagnóstico e sem transformar a outra em um rótulo definitivo.
                 </p>
               </div>
             </div>
@@ -562,8 +572,7 @@ export default function Home() {
 
               <div className="space-y-5 text-base leading-relaxed text-foreground/85 md:text-lg">
                 <p>
-                  Quem busca um{" "}
-                  <strong>psicólogo online para dependência emocional</strong>{" "}
+                  Quem busca um psicólogo online para dependência emocional
                   costuma lidar com medo de perder o outro, necessidade constante
                   de aprovação ou dificuldade de dizer não. A psicoterapia
                   investiga o que esse vínculo sustenta e por que certos padrões
@@ -573,7 +582,8 @@ export default function Home() {
                 <div className="border-l-4 border-accent bg-white px-5 py-4 shadow-sm">
                   <p className="mb-0 text-center font-display text-lg font-semibold leading-snug text-primary md:text-xl">
                     O objetivo não é impor uma decisão.
-                    <br />É ampliar as possibilidades de escolha.
+                    <br />
+                    É ampliar as possibilidades de escolha.
                   </p>
                 </div>
               </div>
@@ -581,7 +591,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* NARCISISMO + TRAUMA (mais enxuto) */}
+        {/* NARCISISMO + EXPERIÊNCIAS DIFÍCEIS */}
         <section className="bg-white py-12 md:py-14">
           <div className="container">
             <div className="mx-auto max-w-3xl space-y-10">
@@ -595,13 +605,12 @@ export default function Home() {
                   </h2>
                 </div>
                 <p className="text-base leading-relaxed text-foreground/85 md:text-lg">
-                  Algumas pessoas procuram um{" "}
-                  <strong>psicólogo online para narcisismo</strong> após
-                  relações marcadas por controle, desvalorização ou
+                  Algumas pessoas procuram um psicólogo online para narcisismo
+                  após relações marcadas por controle, desvalorização ou
                   instabilidade. Comportamentos narcisistas podem aparecer em
                   diferentes contextos e, sozinhos, não permitem concluir a
                   existência de um transtorno. O foco é a experiência de quem
-                  busca ajuda — não diagnosticar terceiros.
+                  busca ajuda, não diagnosticar terceiros.
                 </p>
               </div>
 
@@ -617,9 +626,9 @@ export default function Home() {
                 <p className="text-base leading-relaxed text-foreground/85 md:text-lg">
                   Violência, abuso, abandono e outras experiências difíceis
                   podem continuar influenciando a forma de se relacionar. Quem
-                  procura um <strong>psicólogo online para trauma</strong>{" "}
-                  encontra um espaço para falar sobre isso com respeito aos
-                  próprios limites e ao tempo de cada processo.
+                  procura um psicólogo online para trauma encontra um espaço
+                  para falar sobre isso com respeito aos próprios limites e ao
+                  tempo de cada processo.
                 </p>
               </div>
             </div>
