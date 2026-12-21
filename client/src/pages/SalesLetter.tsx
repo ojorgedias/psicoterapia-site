@@ -23,13 +23,16 @@ const BODY = { fontFamily: '"Source Serif 4", Georgia, serif' };
 /* ------------------------------------------------------------------ */
 /* CONTEÚDO                                                            */
 /* ------------------------------------------------------------------ */
-const modules = [
-  ["Por que a relação continua na sua mente", "Saudade não é ordem para voltar. Descubra de que, exatamente, você sente falta."],
-  ["Quando o outro ocupa um lugar grande demais", "Como a relação virou medida do seu valor, e como recuperar a sua própria régua."],
-  ["Quando a relação fica difícil de entender", "Alternância, culpa e invalidação: um mapa para separar conflito, desgaste, controle e risco."],
-  ["Quando uma explicação ajuda (e quando limita)", "Usar o rótulo “narcisista” e a história de vítima e vilão sem ficar preso neles."],
-  ["O que essa história ainda não inclui", "Olhar a própria parte sem transformar isso em autopunição."],
-  ["Fechar não é descobrir tudo", "Elaborar sem depender de confissão, de pedido de desculpas ou de uma última explicação."],
+const facts = ["27 aulas em texto", "cerca de 6 horas de conteúdo", "mais de 20 fichas e exercícios", "acesso imediato"];
+
+const modules: [string, string, string[]][] = [
+  ["Comece aqui", "2 aulas · 15 min", ["Como usar o curso com segurança e o que ele não é", "Quando a reflexão deve esperar (e para quem procurar)"]],
+  ["Sei que essa relação me faz mal. Por que ainda penso nela?", "4 aulas · 36 min", ["Pensar na relação não é o mesmo que querer voltar", "Contato necessário (filhos, trabalho, família) não é intimidade", "A Roda da Saudade: de que exatamente você sente falta", "Rótulos como “narcisista”: quando ajudam e quando prendem"]],
+  ["Quando o outro ocupa um lugar grande demais", "4 aulas · 44 min", ["Quando a interpretação do outro toma o lugar da sua", "Quando a relação vira medida do seu valor", "O que você esperava que a relação resolvesse", "Como recuperar uma referência própria"]],
+  ["Quando a relação fica difícil de compreender", "5 aulas · 2 h", ["Carinho que vai e volta: o vai e vem entre proximidade e distância", "Quando o alívio parece amor", "Discordar não é invalidar (e o que é gaslighting de verdade)", "Sacrifícios, cobranças e limites", "Um mapa para observar sem diagnosticar ninguém"]],
+  ["Quando uma explicação ajuda e quando começa a limitar", "4 aulas · 40 min", ["Reconhecer o dano sem exigir perfeição de você", "Lembranças boas e responsabilidades diferentes", "Rótulos, comportamentos e os limites do diagnóstico", "Segurança e próximos passos"]],
+  ["O que ainda falta entrar nessa história", "4 aulas · 45 min", ["Compreender sem justificar", "O que você esperava encontrar", "Como observar os próprios comportamentos sem se condenar", "O que é responsabilidade sua hoje"]],
+  ["Encerrar não é descobrir tudo sobre o outro", "4 aulas · 54 min", ["O fim da relação não depende de confissão", "Elaborar é diferente de ruminar", "Como construir a sua própria régua", "O que fica, o que termina e o que começa"]],
 ];
 
 const forWho = [
@@ -41,16 +44,30 @@ const forWho = [
 ];
 
 const faqs = [
-  ["Isso substitui terapia?", "Não, e não pretende. É um material de leitura reflexiva. Algumas perguntas rendem mais dentro de um processo terapêutico, e o próprio material diz quais."],
-  ["Serve se eu ainda estou na relação?", "Serve, desde que não haja ameaça, violência, perseguição ou medo de retaliação. Se houver, a prioridade é segurança, e o material explica por quê."],
-  ["Foi eu quem terminou. Serve?", "Sim. Quem termina também carrega a relação na cabeça, e muitas vezes com mais culpa."],
-  ["É um teste para saber se meu ex é narcisista?", "Não. Ninguém diagnostica outra pessoa lendo um texto, nem este material. Ele ajuda a observar comportamentos e efeitos, que é mais útil do que um rótulo."],
+  ["Isso substitui terapia?", "Não, e eu não quero que substitua. É um curso de psicoeducação. Algumas perguntas rendem mais dentro de um processo terapêutico, e eu aviso quais."],
+  ["Serve se eu ainda estou na relação?", "Serve, desde que não haja ameaça, violência, perseguição ou medo de retaliação. Se houver, a prioridade é a sua segurança, e o Módulo 0 explica como agir."],
+  ["Fui eu quem terminou. Serve?", "Serve. Quem termina também carrega a relação na cabeça, muitas vezes com mais culpa."],
+  ["É um teste para saber se meu ex é narcisista?", "Não. Ninguém diagnostica outra pessoa lendo um texto, nem eu. Eu ensino a observar comportamentos e efeitos, o que costuma ajudar mais do que um rótulo."],
+  ["Serve só para relação amorosa?", "O foco é a relação amorosa, mas os conceitos também ajudam em vínculos familiares e de trabalho, e há exemplos desses contextos. Vale para qualquer pessoa, em relações com qualquer gênero."],
+  ["Quanto tempo leva?", "São 27 aulas, de 5 a 30 minutos cada, cerca de 6 horas somando leitura e exercícios. Dá para fazer aos poucos, no seu ritmo."],
+  ["Preciso fazer todos os exercícios?", "Não. São convites, e eu digo quando é melhor pular ou pausar. Você escolhe o que fazer."],
   ["Como eu acesso?", "Depois da compra aprovada, o acesso é imediato pela área de membros (Alpaclass), no celular ou no computador."],
-  ["Quanto tempo leva para ler?", "Cerca de 1 hora de leitura no total. Mas foi pensado para ser lido em partes, um módulo por vez, no seu ritmo."],
-  ["Serve só para relação amorosa?", "O foco é a relação amorosa, mas os conceitos também ajudam em vínculos familiares e de trabalho, e os exemplos incluem esses contextos. Serve para qualquer pessoa, em relações com qualquer gênero."],
   ["E se eu não gostar?", "Você tem 7 dias de garantia pela Eduzz. Se não fizer sentido para você, o valor é devolvido."],
-  ["Pode mexer com emoções difíceis?", "Pode. Vá no seu ritmo, pare quando precisar e, se algo desorganizar, leve para um profissional de confiança."],
+  ["Pode mexer com emoções difíceis?", "Pode. Vá no seu ritmo, pare quando precisar e, se algo desorganizar, procure um profissional de confiança."],
 ];
+
+function Checks({ items }: { items: ReactNode[] }) {
+  return (
+    <ul className="mb-6 space-y-3 pl-0">
+      {items.map((t, i) => (
+        <li key={i} className="flex list-none gap-3 text-[1.05rem] leading-[1.6]">
+          <span aria-hidden className="mt-0.5 font-bold text-[#2d4fe0]">✓</span>
+          <span>{t}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /* ------------------------------------------------------------------ */
 /* RASTREAMENTO (só ativa se os IDs forem preenchidos)                 */
@@ -133,7 +150,7 @@ function Cta({ where, label = "Quero ler o material", className = "" }: { where:
 }
 
 function Note() {
-  return <p className="mt-4 text-sm text-[#1b2440]/65">Leitura em texto · acesso imediato · garantia de 7 dias</p>;
+  return <p className="mt-4 text-sm text-[#1b2440]/65">Acesso imediato · garantia de 7 dias · pagamento seguro pela Eduzz</p>;
 }
 
 function Block({ children, tone = "paper", id }: { children: ReactNode; tone?: "paper" | "white" | "ink"; id?: string }) {
@@ -189,25 +206,27 @@ export default function SalesLetter() {
         <section className="px-5 pb-14 pt-10 md:pb-20 md:pt-14">
           <div className="mx-auto max-w-[680px]">
             <h1 style={HEAD} className="mb-6 mt-0 text-[2.25rem] font-extrabold leading-[1.05] tracking-tight text-[#1b2440] md:text-[3.3rem]">
-              Por que uma relação que te fez mal não sai da sua cabeça?
+              Vou te explicar por que essa relação não sai da sua cabeça.
             </h1>
-            <p className="mb-7 text-[1.15rem] leading-[1.6] text-[#1b2440]/80 md:text-[1.3rem]">
-              Não é falta de força de vontade. Neste material de leitura em 6 módulos, um psicólogo explica o que mantém a relação viva na sua mente e como elaborar isso sem depender de desculpa, explicação ou confissão de ninguém.
+            <p className="mb-6 text-[1.15rem] leading-[1.6] text-[#1b2440]/80 md:text-[1.3rem]">
+              Sou psicólogo e, em 27 aulas, mostro o que prende a gente a uma relação que fez mal (ou ainda faz) e como <strong>elaborar isso no seu ritmo</strong>, sem esperar desculpa ou explicação de ninguém.
             </p>
-
+            <ul className="mb-7 flex flex-wrap gap-2 pl-0">
+              {facts.map(f => (
+                <li key={f} className="list-none rounded-full border border-[#1b2440]/25 bg-white px-3 py-1 text-sm font-semibold">{f}</li>
+              ))}
+            </ul>
             {VIDEO_EMBED_URL && (
               <div className="mb-7 aspect-video w-full overflow-hidden rounded-xl bg-[#1b2440]">
-                <iframe src={VIDEO_EMBED_URL} title="Apresentação do material" className="h-full w-full" allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
+                <iframe src={VIDEO_EMBED_URL} title="Apresentação do curso" className="h-full w-full" allow="accelerometer; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
               </div>
             )}
-
             <Cta where="hero" label="Quero entender o que me prende" />
             <Note />
-
             <div className="mt-8 flex items-center gap-3 border-t border-[#1b2440]/15 pt-5">
               <img src={asset("jorge-hero-clinic-circle.webp")} alt="Jorge Dias, psicólogo" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
               <p className="mb-0 text-sm leading-snug">
-                <strong>Jorge Dias</strong>, psicólogo, autor do material.
+                <strong>Eu sou Jorge Dias</strong>, psicólogo (CRP 08/31462).
                 <br />
                 <span className="text-[#1b2440]/65">Mais de 4.000 atendimentos, com foco em relações tóxicas e abusivas.</span>
               </p>
@@ -225,16 +244,14 @@ export default function SalesLetter() {
               "sente raiva de manhã e saudade à noite, e às vezes as duas juntas;",
               "se pergunta se o problema era a relação ou era você.",
             ].map(t => (
-              <li key={t} className="list-none border-l-4 border-[#ffe066] pl-4 text-[1.075rem] leading-[1.65] md:text-[1.15rem]">
-                {t}
-              </li>
+              <li key={t} className="list-none border-l-4 border-[#ffe066] pl-4 text-[1.075rem] leading-[1.65] md:text-[1.15rem]">{t}</li>
             ))}
           </ul>
           <P>
-            Aí alguém, com a melhor das intenções, diz: <em>“Você precisa superar.”</em> Como se superar fosse um botão. Como se a cabeça tivesse a função “excluir contato” (spoiler: não tem).
+            Aí alguém, com a melhor das intenções, diz: <em>“Você precisa superar.”</em> Como se superar fosse apertar um botão. Como se a cabeça tivesse a função “excluir contato” (spoiler: não tem).
           </P>
           <P>
-            Se isso soa familiar, a primeira coisa que você precisa saber é esta: <Mark>nada está errado com você.</Mark> Existe uma explicação para isso, e ela é bem menos dramática do que parece.
+            Eu escuto isso quase toda semana no consultório. E a primeira coisa que digo é: <Mark>não tem nada de errado com você.</Mark> O que existe é uma explicação, e ela é bem menos dramática do que parece.
           </P>
         </Block>
 
@@ -248,91 +265,94 @@ export default function SalesLetter() {
               <span aria-hidden className="text-[#1b2440]/40">×</span>
             </div>
           </div>
+          <P>Você já fechou a janela: bloqueou, mudou a rotina, seguiu em frente. Mas ficou uma aba aberta, com aquele ícone girando.</P>
           <P>
-            Você já fechou a janela. Bloqueou o contato, mudou a rotina, seguiu a vida. Mas lá no fundo tem uma aba ainda carregando, com aquele ícone girando.
+            Na minha experiência, o que mantém essa aba aberta quase nunca é só saudade. É <strong>pergunta sem resposta</strong>: qual das duas versões era a verdadeira? Eu exagerei? Será que um dia essa pessoa vai reconhecer o que fez? Enquanto a história não fecha, a cabeça continua clicando em “recarregar”.
           </P>
           <P>
-            O que mantém essa aba aberta quase nunca é só saudade. É <strong>pergunta sem resposta</strong>: qual das duas versões era a verdadeira? Eu exagerei? Será que algum dia vai reconhecer o que fez? Enquanto a história não fecha, a mente continua clicando em “recarregar”.
-          </P>
-          <P>
-            É por isso que “esquece” não funciona: não dá para esquecer o que ainda está sendo investigado. E é por isso que este material não ensina a apagar ninguém. Ele mostra como <Mark>investigar direito</Mark> o que está dentro dessa aba, do jeito que um psicólogo faria no consultório, só que no seu ritmo.
+            Por isso “esquece” não funciona: ninguém esquece o que ainda está investigando. E por isso este curso não ensina a apagar ninguém. Eu te mostro como <Mark>investigar direito</Mark> o que está dentro dessa aba, do jeito que faço no consultório.
           </P>
         </Block>
 
-        {/* PRODUTO */}
+        {/* O QUE VOCÊ LEVA */}
         <Block tone="white">
-          <H2>A terapia por dentro, em um material para reler quando precisar</H2>
+          <H2>O que você leva deste curso</H2>
+          <Checks
+            items={[
+              <><strong>Descobrir de que você sente falta:</strong> da pessoa, da rotina, do futuro que imaginou ou de quem você era na relação.</>,
+              <><strong>Separar o que é conflito, desgaste, controle, invalidação, abuso e risco,</strong> com um mapa de observação (sem diagnosticar ninguém).</>,
+              <><strong>Reconhecer o que te machucou</strong> sem precisar ser perfeito e sem reduzir tudo a vilão e vítima.</>,
+              <><strong>Olhar a sua parte sem se culpar:</strong> a responsabilidade do outro, a sua naquela época e a sua hoje.</>,
+              <><strong>Diferenciar elaborar de ruminar,</strong> e perceber quando o pensamento avançou ou só deu mais uma volta.</>,
+              <><strong>Fechar a história sem confissão:</strong> sem esperar desculpa nem explicação, inclusive quando ainda existe contato por causa de filhos, trabalho ou família.</>,
+            ]}
+          />
+          <Cta where="levar" label="Quero tudo isso no meu ritmo" />
+          <Note />
+        </Block>
+
+        {/* CURSO POR DENTRO */}
+        <Block>
+          <H2>O curso por dentro: 7 módulos, 27 aulas</H2>
+          <P>Em todas as aulas eu faço a mesma coisa: explico o conceito de forma direta, mostro uma cena do dia a dia, proponho <strong>um exercício curto</strong> e deixo uma <strong>ficha para você preencher</strong>.</P>
+          <div className="mb-8 space-y-3">
+            {modules.map(([title, meta, items], i) => (
+              <details key={title} open={i === 1} className="group rounded-xl border border-[#1b2440]/15 bg-white p-4">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
+                  <span>
+                    <span style={HEAD} className="block text-[0.8rem] font-bold uppercase tracking-wide text-[#2d4fe0]">Módulo {i} · {meta}</span>
+                    <span style={HEAD} className="block text-[1.05rem] font-bold leading-snug">{title}</span>
+                  </span>
+                  <span aria-hidden className="text-2xl font-light text-[#2d4fe0] transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span>
+                </summary>
+                <ul className="mb-0 mt-3 space-y-1.5 border-t border-[#1b2440]/10 pt-3 pl-0 text-[0.98rem] leading-[1.55]">
+                  {items.map(t => (
+                    <li key={t} className="flex list-none gap-2"><span aria-hidden className="text-[#2d4fe0]">›</span>{t}</li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+          <Cta where="modulos" label="Quero acessar as 27 aulas" />
+          <Note />
+        </Block>
+
+        {/* AMOSTRA GRÁTIS */}
+        <Block tone="white">
+          <H2>Amostra grátis: leia um trecho da primeira aula</H2>
+          <div className="mb-6 overflow-hidden rounded-xl border-2 border-[#1b2440]">
+            <div style={HEAD} className="bg-[#1b2440] px-5 py-3 text-sm font-bold text-white">Módulo 1 · Aula 1 · 8 min — Pensar na relação não significa querer voltar</div>
+            <div className="space-y-4 p-5 text-[1.05rem] leading-[1.75]">
+              <p className="mb-0">Não conseguir esquecer não é o mesmo que querer retomar. Conselhos como “corte o contato”, “ocupe a cabeça” ou “siga em frente” podem ajudar em algumas situações. Mas talvez não respondam às dúvidas que continuam abertas: <strong>por que a pessoa mudou? Por que os momentos bons pareciam tão verdadeiros? Por que você ficou? Por que ainda sente falta?</strong></p>
+              <p className="mb-0">Pense em Ana. Numa noite depois do término, sentada à mesa da cozinha, ela abre uma conversa antiga no celular. Lê uma mensagem carinhosa do começo do relacionamento e, logo abaixo, encontra uma troca mais recente.</p>
+              <p className="mb-0">Ana sente o peito apertar. Não está planejando voltar; tenta entender como aquelas duas imagens cabem na mesma história: a pessoa carinhosa do início e a pessoa distante dos últimos meses. <em>A cabeça dela parece organizar uma reunião para a qual ninguém trouxe a pauta, mas todos têm uma opinião.</em></p>
+              <div className="rounded-lg bg-[#fff6d6] p-4 text-[1rem]">
+                <p style={HEAD} className="mb-2 font-bold">Exercício da aula (escolha uma pergunta)</p>
+                <ol className="mb-0 list-decimal space-y-1 pl-5">
+                  <li>O que exatamente continuo tentando esquecer?</li>
+                  <li>O que gostaria que a outra pessoa reconhecesse?</li>
+                  <li>Quero essa pessoa de volta ou quero compreender o que aconteceu?</li>
+                  <li>Que parte da história evito lembrar?</li>
+                  <li>O que talvez nunca consiga obter da outra pessoa?</li>
+                </ol>
+              </div>
+              <p className="mb-0 text-sm text-[#1b2440]/65">A cena de Ana é composta, criada para fins educativos. Não é uma paciente real.</p>
+            </div>
+          </div>
+          <P>É assim em todas as aulas: sem jargão, com cenas que você reconhece e exercícios que você faz quando quiser, <strong>sem cobrar uma conclusão</strong>.</P>
+        </Block>
+
+        {/* CURSO, NÃO TERAPIA */}
+        <Block>
+          <H2>Um curso, não uma terapia (e por que isso é bom)</H2>
           {PHOTO_COUCH && (
             <img src={asset(PHOTO_COUCH)} alt="Jorge Dias no divã do consultório, olhando pela janela" loading="lazy" decoding="async" className="mb-6 h-56 w-full rounded-xl object-cover md:h-72" />
           )}
           <P>
-            Quem nunca fez terapia costuma imaginar que o psicólogo entrega uma explicação secreta no final, tipo desfecho de filme de mistério. Na prática, é mais lento, mais contraditório e muito mais humano.
+            O ser humano e a psicoterapia são complexos demais para caber inteiros em um curso, e eu não vou fingir o contrário. O que fiz foi pegar <strong>um único assunto</strong>, a relação que não sai da cabeça, e abrir o caminho que costumo percorrer com quem atendo: as perguntas, os cuidados e os exercícios, na ordem em que fazem sentido.
           </P>
           <P>
-            Neste material eu abro esse processo para um único tema: a relação que não sai da cabeça. Você acompanha o raciocínio, as perguntas, as armadilhas em que quase todo mundo cai e os exercícios de observação, tudo em linguagem direta, sem jargão.
-          </P>
-          <P>
-            <strong>Um aviso de honestidade:</strong> o ser humano e a psicoterapia são complexos demais para caber em um texto. Este material é uma parte de um único assunto, entre muitos que atravessam um processo clínico. Só que é uma parte inteira, aberta do começo ao fim: o percurso que, no consultório, leva várias sessões, pelo preço de uma.
-          </P>
-          <div className="mb-8 mt-8 rounded-xl border-2 border-[#1b2440] bg-white p-5">
-            <h3 style={HEAD} className="mb-3 mt-0 text-lg font-bold text-[#1b2440]">O que você recebe, sem rodeios</h3>
-            <ul className="mb-0 space-y-2 pl-0 text-[1rem] leading-[1.6]">
-              {[
-                "6 módulos de leitura em texto, cerca de 1 hora no total, para ler em partes.",
-                "Uma forma de descobrir de que, exatamente, você sente falta: da pessoa, da rotina, do futuro imaginado ou de quem você era na relação.",
-                "Um mapa de observação para diferenciar conflito, desgaste, controle, invalidação e risco.",
-                "Critérios para distinguir elaboração de ruminação, e orientações sobre contato necessário (filhos, trabalho, família).",
-                "Exercícios de autorreflexão com perguntas guiadas em cada módulo.",
-                "Orientações de segurança e contatos de apoio, caso exista risco.",
-              ].map(t => (
-                <li key={t} className="flex list-none gap-3">
-                  <span aria-hidden className="font-bold text-[#2d4fe0]">✓</span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ol className="mb-8 mt-8 space-y-4 pl-0">
-            {modules.map(([title, text], i) => (
-              <li key={title} className="flex list-none gap-4 rounded-xl border border-[#1b2440]/15 bg-[#f4f7fb] p-4">
-                <span style={HEAD} className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1b2440] text-sm font-bold text-white">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 style={HEAD} className="mb-1 mt-0 text-[1.05rem] font-bold leading-snug text-[#1b2440]">
-                    {title}
-                  </h3>
-                  <p className="mb-0 text-[0.98rem] leading-[1.55] text-[#1b2440]/75">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <P>
-            <strong>Formato:</strong> leitura em texto, com acesso imediato pela área de membros, no celular ou no computador.
-          </P>
-          <Cta where="modulos" label="Quero o percurso completo" />
-          <Note />
-        </Block>
-
-        {/* TRECHO */}
-        <Block>
-          <H2>Conheça a Ana, cuja cabeça se recusa a arquivar o caso</H2>
-          <blockquote className="mb-6 ml-0 rounded-xl border-l-4 border-[#2d4fe0] bg-white p-6 text-[1.05rem] leading-[1.75] shadow-sm md:text-[1.12rem]">
-            <p>
-              Durante a relação, o parceiro da Ana funcionava como um interruptor com defeito: carinho intenso num dia, frieza polar no outro. Quando ela perguntava o que estava acontecendo, ouvia que estava exagerando. Quando se afastava, ele voltava dizendo que nunca tinha amado ninguém daquele jeito.
-            </p>
-            <p>
-              Aí acabou. E a Ana nem queria necessariamente voltar. Ela queria resolver uma dúvida que parecia simples: <em>qual dos dois era o verdadeiro?</em> O carinhoso do começo ou o gelado dos últimos meses?
-            </p>
-            <p className="mb-0">
-              A cabeça dela tentou resolver do único jeito que conhece: revendo as provas. De novo. E mais uma vez. Com a dedicação de quem acha que na décima revisão vai aparecer uma cena que ninguém tinha visto. O problema é que a Ana tinha dois arquivos que não cabiam na mesma pasta, e nenhuma cabeça gosta de pasta que não fecha.
-            </p>
-          </blockquote>
-          <P>
-            O Módulo 1 mostra por que isso acontece e o que fazer quando os dois arquivos não cabem na mesma pasta.
-          </P>
-          <P>
-            (Os exemplos do material são situações compostas, criadas para fins educativos. Não são pacientes reais.)
+            É uma parte de um processo clínico, mas uma parte inteira, do começo ao fim. Se você já faz terapia, pode levar as fichas para a sessão. Se não faz, vai ter um ponto de partida seguro.
           </P>
         </Block>
 
@@ -342,67 +362,53 @@ export default function SalesLetter() {
             <source media="(max-width: 767px)" srcSet={asset("jorge-banner-frontal-mobile.webp")} />
             <img src={asset("jorge-banner-frontal.webp")} alt="Jorge Dias, psicólogo, pensativo" loading="lazy" decoding="async" className="mb-6 h-60 w-full rounded-xl object-cover object-[75%_30%] md:h-72" />
           </picture>
-          <H2>Quem escreve</H2>
+          <H2>Quem está por trás do curso</H2>
           <P>
-            Sou Jorge Dias, psicólogo (CRP 08/31462), formado pela UEL em 2019. Atendo desde 2022, com foco em relações tóxicas, abusivas e narcisistas, e já passei de 4.000 atendimentos. Tenho pós-graduação em Neuropsicologia, Existencialismo fenomenológico e Transtornos de personalidade.
+            Eu sou Jorge Dias, psicólogo (CRP 08/31462), formado pela UEL em 2019. Atendo desde 2022, com foco em relações tóxicas, abusivas e narcisistas, e já passei de 4.000 atendimentos. Tenho pós-graduação em Neuropsicologia, Existencialismo fenomenológico e Transtornos de personalidade.
           </P>
           <P>
-            Quase toda semana alguém me faz a mesma pergunta: “eu sei que me fez mal, então por que não consigo parar de pensar?”. Escrevi este material para responder isso com calma, e do jeito mais honesto que consegui.
+            Quase toda semana alguém me faz a mesma pergunta: “eu sei que me fez mal, então por que não consigo parar de pensar?”. Criei este curso para responder com calma, do jeito mais honesto que eu consegui.
           </P>
         </Block>
 
         {/* PARA QUEM */}
         <Block>
-          <H2>Para quem é (e para quem não é)</H2>
-          <ul className="mb-7 space-y-3 pl-0">
-            {forWho.map(t => (
-              <li key={t} className="flex list-none gap-3 text-[1.05rem] leading-[1.6]">
-                <span aria-hidden className="font-bold text-[#2d4fe0]">✓</span>
-                {t}
-              </li>
-            ))}
-          </ul>
+          <H2>Este curso é para você se...</H2>
+          <Checks items={forWho} />
           <P>
-            <strong>Não é para quem</strong> está em crise aguda, sofrendo ameaça ou violência: nesses casos a prioridade é segurança, e você encontra os contatos no fim da página. Também não é teste de narcisismo, não faz diagnóstico de ninguém e não substitui psicoterapia.
+            <strong>Não é para quem</strong> está em crise aguda, sofrendo ameaça ou violência: nesses casos, a sua segurança vem antes (os contatos estão no fim da página). Também não é teste de narcisismo, não diagnostica ninguém e não substitui psicoterapia.
           </P>
         </Block>
 
         {/* OFERTA */}
         <Block tone="ink" id="oferta">
-          <H2 light>Seu acesso ao material</H2>
+          <H2 light>Quanto custa</H2>
           <P light>
-            Elaborar um único tema como esse, no consultório, costuma levar várias sessões. Aqui você leva o percurso inteiro desse tema pelo valor de <strong className="text-white">uma sessão</strong>, o mesmo que cobro por 50 minutos de atendimento, e ainda pode reler quando a pergunta voltar às duas da manhã.
+            Eu cobro <strong className="text-white">R$ 130</strong> por uma sessão de 50 minutos. O curso completo, com 27 aulas e cerca de 6 horas de conteúdo, custa o mesmo valor. Como um tema desses costuma levar várias sessões no consultório, é como levar o percurso inteiro pelo preço de uma.
           </P>
           <div className="mb-6 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-white/25 p-4">
               <p style={HEAD} className="mb-2 mt-0 text-sm font-bold text-[#ffe066]">No consultório</p>
-              <p className="mb-0 text-[0.98rem] leading-[1.55] text-[#f4f7fb]/85">Um tema, várias sessões de 50 minutos, R$ 130 cada.</p>
+              <p className="mb-0 text-[0.98rem] leading-[1.55] text-[#f4f7fb]/85">Uma sessão de 50 minutos, R$ 130, e um tema que costuma pedir várias.</p>
             </div>
             <div className="rounded-xl bg-[#2d4fe0] p-4">
-              <p style={HEAD} className="mb-2 mt-0 text-sm font-bold text-[#ffe066]">Neste material</p>
-              <p className="mb-0 text-[0.98rem] leading-[1.55] text-white">O percurso desse tema, R$ 130 uma única vez, para reler sempre.</p>
+              <p style={HEAD} className="mb-2 mt-0 text-sm font-bold text-[#ffe066]">Neste curso</p>
+              <p className="mb-0 text-[0.98rem] leading-[1.55] text-white">~6 horas de aulas e exercícios, R$ 130 uma vez, para reler sempre.</p>
             </div>
           </div>
           <div className="mb-6 rounded-2xl bg-white p-6 text-[#1b2440]">
-            <p style={HEAD} className="mb-1 text-5xl font-extrabold">R$ 130</p>
+            <p style={HEAD} className="mb-1 mt-0 text-5xl font-extrabold">R$ 130</p>
             <p className="mb-5 text-sm text-[#1b2440]/70">à vista ou parcelado, nas condições do checkout da Eduzz</p>
-            <ul className="mb-6 space-y-2 pl-0 text-[1rem]">
-              {["6 módulos de leitura em texto (cerca de 1 hora)", "Mapa de observação e exercícios de autorreflexão", "Acesso imediato pelo celular ou computador", "Garantia de 7 dias pela Eduzz"].map(t => (
-                <li key={t} className="flex list-none gap-3">
-                  <span aria-hidden className="font-bold text-[#2d4fe0]">✓</span>
-                  {t}
-                </li>
-              ))}
-            </ul>
+            <Checks items={["7 módulos e 27 aulas em texto", "Mais de 20 fichas, quadros e exercícios de reflexão", "Mapa para observar conflito, controle e risco", "Orientações de segurança e contatos de apoio", "Acesso imediato pelo celular ou computador", "Garantia de 7 dias pela Eduzz"]} />
             <Cta where="oferta" label="Quero meu acesso por R$ 130" />
             <Note />
           </div>
-          <P light>
-            <strong className="text-white">Garantia de 7 dias:</strong> leia com calma e, se concluir que não é para você, peça o reembolso pela Eduzz. Sem burocracia.
-          </P>
+          <div className="rounded-xl border-2 border-dashed border-[#ffe066] p-4">
+            <p style={HEAD} className="mb-1 mt-0 font-bold text-[#ffe066]">Garantia de 7 dias</p>
+            <p className="mb-0 text-[0.98rem] leading-[1.6] text-[#f4f7fb]/90">Leia com calma. Se concluir que não é para você, peça o reembolso pela Eduzz, sem burocracia.</p>
+          </div>
         </Block>
 
-        {/* DEPOIMENTOS (aparece só quando preenchido) */}
         {TESTIMONIALS.length > 0 && (
           <Block tone="white">
             <H2>O que leitores dizem</H2>
@@ -434,29 +440,23 @@ export default function SalesLetter() {
         {/* FECHAMENTO */}
         <Block tone="white">
           <H2>Lembra da aba que não para de carregar?</H2>
-          <P>
-            Você pode continuar clicando em “recarregar” e esperando que desta vez a página abra. Ou pode finalmente olhar o que está lá dentro.
-          </P>
+          <P>Eu não prometo que você vai parar de pensar nessa relação de um dia para o outro. O que eu posso fazer é te mostrar, aula por aula, o que está lá dentro e o que fazer com isso.</P>
           <P>
             Superar talvez não seja apagar uma pessoa da memória. Talvez seja <Mark>conseguir lembrar sem se abandonar no caminho.</Mark>
           </P>
           <Cta where="fechamento" label="Quero fechar essa aba" />
           <Note />
           <p className="mt-8 text-[1rem] leading-[1.65] text-[#1b2440]/80">
-            <strong>P.S.</strong> Você não precisa terminar o material dizendo “agora entendi tudo”. O objetivo é trocar as perguntas que te prendem por perguntas que te movem. E se não fizer sentido, são 7 dias de garantia.
+            <strong>P.S.</strong> Você não precisa terminar o curso dizendo “agora entendi tudo”. A ideia é trocar as perguntas que te prendem por perguntas que te movem. E se não fizer sentido, você tem 7 dias de garantia.
           </p>
         </Block>
 
         {/* SEGURANÇA */}
         <section className="bg-[#fff6d6] px-5 py-10">
           <div className="mx-auto max-w-[680px] text-[0.98rem] leading-[1.65]">
-            <h2 style={HEAD} className="mb-3 mt-0 text-lg font-bold text-[#1b2440]">Se existe risco, a prioridade é segurança</h2>
-            <p className="mb-3">
-              Se há ameaça, perseguição, violência, controle financeiro, isolamento, monitoramento ou medo de retaliação, você não precisa entender a relação inteira antes de pedir ajuda. Não use este material para confrontar alguém ameaçador.
-            </p>
-            <p className="mb-0">
-              <strong>Ligue 180</strong> (violência contra a mulher) · <strong>190</strong> (emergência) · <strong>CVV 188</strong> (apoio emocional, 24h).
-            </p>
+            <h2 style={HEAD} className="mb-3 mt-0 text-lg font-bold text-[#1b2440]">Se existe risco, a sua segurança vem primeiro</h2>
+            <p className="mb-3">Se há ameaça, perseguição, violência, controle financeiro, isolamento, monitoramento ou medo de retaliação, você não precisa entender a relação inteira antes de pedir ajuda. Não use este curso para confrontar alguém que ameaça você.</p>
+            <p className="mb-0"><strong>Ligue 180</strong> (violência contra a mulher) · <strong>190</strong> (emergência) · <strong>CVV 188</strong> (apoio emocional, 24h).</p>
           </div>
         </section>
       </main>
