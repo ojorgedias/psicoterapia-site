@@ -184,12 +184,16 @@ export default function Home() {
                 </span>
 
                 <h1 className="mb-4 max-w-[92%] font-display text-[1.85rem] leading-[1.15] text-primary-foreground sm:text-4xl lg:max-w-xl lg:text-[2.6rem]">
-                  Quando a relação dói, mas você não consegue sair.
+                  As vezes a relação machuca, mas você não consegue sair.
                 </h1>
 
                 <p className="mb-5 max-w-[80%] text-base leading-relaxed text-primary-foreground/80 md:text-lg lg:max-w-xl">
-                  Psicoterapia online para quem vive dependência emocional,
-                  relações tóxicas ou padrões que se repetem — individual e
+                    E mesmo quando sai, a mente não consegue esquecer.
+                </p>
+                
+                <p className="mb-5 max-w-[80%] text-base leading-relaxed text-primary-foreground/80 md:text-lg lg:max-w-xl">
+                  Psicoterapia <strong>online</strong> para quem vive dependência emocional,
+                  relações tóxicas e ciclos que se repetem. Atendimento individual e
                   para casais.
                 </p>
 
@@ -202,7 +206,7 @@ export default function Home() {
                     onClick={e => handleScrollTo(e, "clinica")}
                     className="btn-high-ticket !bg-accent !text-primary-foreground hover:!bg-secondary hover:!text-primary"
                   >
-                    Consultar disponibilidade
+                    Agendar atendimento
                   </button>
 
                   <a
@@ -210,7 +214,7 @@ export default function Home() {
                     onClick={e => handleScrollTo(e, "trabalho")}
                     className="inline-flex items-center justify-center rounded-sm border border-primary-foreground/30 px-6 py-4 text-center text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-colors hover:bg-primary-foreground/10"
                   >
-                    Conhecer o trabalho
+                    Quero saber mais
                   </a>
                 </div>
               </motion.div>
