@@ -6,6 +6,7 @@ import { Link } from "wouter";
 /* ------------------------------------------------------------------ */
 const CHECKOUT_URL = ""; // URL do checkout da Eduzz. Vazio = botão desativado
 const VIDEO_EMBED_URL = ""; // ex.: "https://www.youtube.com/embed/XXXX". Vazio = bloco oculto
+const PHOTO_COUCH = ""; // arquivo da foto horizontal no divã (pasta public). Ex.: "jorge-divan.webp". Vazio = oculto
 const GTM_ID = ""; // ex.: "GTM-XXXXXXX"
 const GOOGLE_ADS_ID = ""; // ex.: "AW-XXXXXXXXXX"
 
@@ -106,7 +107,7 @@ function useSetup() {
 /* ------------------------------------------------------------------ */
 /* COMPONENTES                                                         */
 /* ------------------------------------------------------------------ */
-function Cta({ where, className = "" }: { where: string; className?: string }) {
+function Cta({ where, label = "Quero ler o material", className = "" }: { where: string; label?: string; className?: string }) {
   const cls = `inline-flex w-full items-center justify-center rounded-xl px-7 py-4 text-center text-base font-bold leading-tight transition focus:outline-none focus-visible:ring-4 focus-visible:ring-[#ffe066] sm:w-auto ${className}`;
   if (!CHECKOUT_URL) {
     return (
@@ -124,9 +125,13 @@ function Cta({ where, className = "" }: { where: string; className?: string }) {
       onClick={() => track("cta_click", { where })}
       className={`${cls} bg-[#2d4fe0] text-white shadow-[0_6px_0_#16286f] hover:translate-y-[2px] hover:shadow-[0_4px_0_#16286f]`}
     >
-      Quero ler o material
+      {label}
     </a>
   );
+}
+
+function Note() {
+  return <p className="mt-4 text-sm text-[#1b2440]/65">R$ 130, o valor de uma sessão · acesso imediato · garantia de 7 dias</p>;
 }
 
 function Block({ children, tone = "paper", id }: { children: ReactNode; tone?: "paper" | "white" | "ink"; id?: string }) {
@@ -181,11 +186,11 @@ export default function SalesLetter() {
         {/* HERO */}
         <section className="px-5 pb-14 pt-10 md:pb-20 md:pt-14">
           <div className="mx-auto max-w-[680px]">
-            <h1 style={HEAD} className="mb-6 mt-0 text-[2.15rem] font-extrabold leading-[1.05] tracking-tight text-[#1b2440] md:text-[3.2rem]">
-              Você sabe que a relação te fez mal. Então por que ela ainda não sai da sua cabeça?
+            <h1 style={HEAD} className="mb-6 mt-0 text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-[#1b2440] md:text-[3.8rem]">
+              A relação acabou. Só ninguém avisou a sua cabeça.
             </h1>
             <p className="mb-7 text-[1.15rem] leading-[1.6] text-[#1b2440]/80 md:text-[1.3rem]">
-              Um material de leitura sobre o que mantém uma relação viva dentro da gente, seja ela passada ou atual. Escrito por um psicólogo que passou os últimos anos ouvindo exatamente essa pergunta.
+              Você sabe que ela te fez mal e mesmo assim não para de pensar nela. Este é o percurso que, no consultório, leva várias sessões para elaborar: em formato de leitura, pelo preço de uma só.
             </p>
 
             {VIDEO_EMBED_URL && (
@@ -194,8 +199,8 @@ export default function SalesLetter() {
               </div>
             )}
 
-            <Cta where="hero" />
-            <p className="mt-4 text-sm text-[#1b2440]/65">R$ 130 · acesso imediato · garantia de 7 dias</p>
+            <Cta where="hero" label="Quero entender por que não consigo soltar" />
+            <Note />
 
             <div className="mt-8 flex items-center gap-3 border-t border-[#1b2440]/15 pt-5">
               <img src={asset("jorge-hero-clinic-circle.webp")} alt="Jorge Dias, psicólogo" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
@@ -255,11 +260,17 @@ export default function SalesLetter() {
         {/* PRODUTO */}
         <Block tone="white">
           <H2>A terapia por dentro, em um material para reler quando precisar</H2>
+          {PHOTO_COUCH && (
+            <img src={asset(PHOTO_COUCH)} alt="Jorge Dias no divã do consultório, olhando pela janela" loading="lazy" decoding="async" className="mb-6 h-56 w-full rounded-xl object-cover md:h-72" />
+          )}
           <P>
             Quem nunca fez terapia costuma imaginar que o psicólogo entrega uma explicação secreta no final, tipo desfecho de filme de mistério. Na prática, é mais lento, mais contraditório e muito mais humano.
           </P>
           <P>
             Neste material eu abro esse processo para um único tema: a relação que não sai da cabeça. Você acompanha o raciocínio, as perguntas, as armadilhas em que quase todo mundo cai e os exercícios de observação, tudo em linguagem direta, sem jargão.
+          </P>
+          <P>
+            <strong>Um aviso de honestidade:</strong> o ser humano e a psicoterapia são complexos demais para caber em um texto. Este material é uma parte de um único assunto, entre muitos que atravessam um processo clínico. Só que é uma parte inteira, aberta do começo ao fim: o percurso que, no consultório, leva várias sessões, pelo preço de uma.
           </P>
           <ol className="mb-8 mt-8 space-y-4 pl-0">
             {modules.map(([title, text], i) => (
@@ -279,20 +290,27 @@ export default function SalesLetter() {
           <P>
             <strong>Formato:</strong> leitura em texto, com acesso imediato pela área de membros, no celular ou no computador.
           </P>
-          <Cta where="modulos" />
+          <Cta where="modulos" label="Quero o percurso completo" />
+          <Note />
         </Block>
 
         {/* TRECHO */}
         <Block>
-          <H2>Um trecho do Módulo 1, para você sentir o tom</H2>
+          <H2>Conheça a Ana, cuja cabeça se recusa a arquivar o caso</H2>
           <blockquote className="mb-6 ml-0 rounded-xl border-l-4 border-[#2d4fe0] bg-white p-6 text-[1.05rem] leading-[1.75] shadow-sm md:text-[1.12rem]">
             <p>
-              Imagine a Ana. Durante a relação, o parceiro alternava carinho intenso e frieza. Quando ela perguntava o que estava acontecendo, ouvia que exagerava. Quando se afastava, ele voltava dizendo que nunca tinha amado ninguém daquele jeito.
+              Durante a relação, o parceiro da Ana funcionava como um interruptor com defeito: carinho intenso num dia, frieza polar no outro. Quando ela perguntava o que estava acontecendo, ouvia que estava exagerando. Quando se afastava, ele voltava dizendo que nunca tinha amado ninguém daquele jeito.
+            </p>
+            <p>
+              Aí acabou. E a Ana nem queria necessariamente voltar. Ela queria resolver uma dúvida que parecia simples: <em>qual dos dois era o verdadeiro?</em> O carinhoso do começo ou o gelado dos últimos meses?
             </p>
             <p className="mb-0">
-              Depois do término, Ana não queria necessariamente voltar. Queria saber qual das duas versões era a verdadeira. A mente dela continuava revisando a história porque não conseguia juntar as duas experiências em uma narrativa só.
+              A cabeça dela tentou resolver do único jeito que conhece: revendo as provas. De novo. E mais uma vez. Com a dedicação de quem acha que na décima revisão vai aparecer uma cena que ninguém tinha visto. O problema é que a Ana tinha dois arquivos que não cabiam na mesma pasta, e nenhuma cabeça gosta de pasta que não fecha.
             </p>
           </blockquote>
+          <P>
+            O Módulo 1 mostra por que isso acontece e o que fazer quando os dois arquivos não cabem na mesma pasta.
+          </P>
           <P>
             (Os exemplos do material são situações compostas, criadas para fins educativos. Não são pacientes reais.)
           </P>
@@ -300,10 +318,11 @@ export default function SalesLetter() {
 
         {/* AUTOR */}
         <Block tone="white">
-          <div className="mb-6 flex items-center gap-4">
-            <img src={asset("jorge-hero-clinic-circle.webp")} alt="Jorge Dias, psicólogo clínico" loading="lazy" width={96} height={96} className="h-24 w-24 shrink-0 rounded-full object-cover" />
-            <H2>Quem escreve</H2>
-          </div>
+          <picture>
+            <source media="(max-width: 767px)" srcSet={asset("jorge-banner-frontal-mobile.webp")} />
+            <img src={asset("jorge-banner-frontal.webp")} alt="Jorge Dias, psicólogo, pensativo" loading="lazy" decoding="async" className="mb-6 h-60 w-full rounded-xl object-cover object-[75%_30%] md:h-72" />
+          </picture>
+          <H2>Quem escreve</H2>
           <P>
             Sou Jorge Dias, psicólogo (CRP 08/31462), formado pela UEL em 2019. Atendo desde 2022, com foco em relações tóxicas, abusivas e narcisistas, e já passei de 4.000 atendimentos. Tenho pós-graduação em Neuropsicologia, Existencialismo fenomenológico e Transtornos de personalidade.
           </P>
@@ -332,8 +351,18 @@ export default function SalesLetter() {
         <Block tone="ink" id="oferta">
           <H2 light>Seu acesso ao material</H2>
           <P light>
-            Uma sessão de terapia dura 50 minutos e termina em 50 minutos. Este material você relê quando a mesma pergunta voltar às duas da manhã.
+            Elaborar um único tema como esse, no consultório, costuma levar várias sessões. Aqui você leva o percurso inteiro desse tema pelo valor de <strong className="text-white">uma sessão</strong>, o mesmo que cobro por 50 minutos de atendimento, e ainda pode reler quando a pergunta voltar às duas da manhã.
           </P>
+          <div className="mb-6 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-xl border border-white/25 p-4">
+              <p style={HEAD} className="mb-2 mt-0 text-sm font-bold text-[#ffe066]">No consultório</p>
+              <p className="mb-0 text-[0.98rem] leading-[1.55] text-[#f4f7fb]/85">Um tema, várias sessões de 50 minutos, R$ 130 cada.</p>
+            </div>
+            <div className="rounded-xl bg-[#2d4fe0] p-4">
+              <p style={HEAD} className="mb-2 mt-0 text-sm font-bold text-[#ffe066]">Neste material</p>
+              <p className="mb-0 text-[0.98rem] leading-[1.55] text-white">O percurso desse tema, R$ 130 uma única vez, para reler sempre.</p>
+            </div>
+          </div>
           <div className="mb-6 rounded-2xl bg-white p-6 text-[#1b2440]">
             <p style={HEAD} className="mb-1 text-5xl font-extrabold">R$ 130</p>
             <p className="mb-5 text-sm text-[#1b2440]/70">à vista ou parcelado, nas condições do checkout da Eduzz</p>
@@ -345,7 +374,8 @@ export default function SalesLetter() {
                 </li>
               ))}
             </ul>
-            <Cta where="oferta" />
+            <Cta where="oferta" label="Quero meu acesso por R$ 130" />
+            <Note />
           </div>
           <P light>
             <strong className="text-white">Garantia de 7 dias:</strong> leia com calma e, se concluir que não é para você, peça o reembolso pela Eduzz. Sem burocracia.
@@ -390,7 +420,8 @@ export default function SalesLetter() {
           <P>
             Superar talvez não seja apagar uma pessoa da memória. Talvez seja <Mark>conseguir lembrar sem continuar abandonando a si mesmo.</Mark>
           </P>
-          <Cta where="fechamento" />
+          <Cta where="fechamento" label="Quero fechar essa aba" />
+          <Note />
           <p className="mt-8 text-[1rem] leading-[1.65] text-[#1b2440]/80">
             <strong>P.S.</strong> Você não precisa terminar o material dizendo “agora entendi tudo”. O objetivo é trocar as perguntas que te prendem por perguntas que te movem. E se não fizer sentido, são 7 dias de garantia.
           </p>
@@ -426,7 +457,7 @@ export default function SalesLetter() {
       >
         <div className="flex items-center gap-3">
           <p style={HEAD} className="mb-0 shrink-0 text-lg font-extrabold">R$ 130</p>
-          <Cta where="barra_fixa" className="!py-3 !text-sm" />
+          <Cta where="barra_fixa" label="Quero meu acesso" className="!py-3 !text-sm" />
         </div>
       </div>
     </div>
