@@ -46,6 +46,8 @@ const faqs = [
   ["Foi eu quem terminou. Serve?", "Sim. Quem termina também carrega a relação na cabeça, e muitas vezes com mais culpa."],
   ["É um teste para saber se meu ex é narcisista?", "Não. Ninguém diagnostica outra pessoa lendo um texto, nem este material. Ele ajuda a observar comportamentos e efeitos, que é mais útil do que um rótulo."],
   ["Como eu acesso?", "Depois da compra aprovada, o acesso é imediato pela área de membros (Alpaclass), no celular ou no computador."],
+  ["Quanto tempo leva para ler?", "Cerca de 1 hora de leitura no total. Mas foi pensado para ser lido em partes, um módulo por vez, no seu ritmo."],
+  ["Serve só para relação amorosa?", "O foco é a relação amorosa, mas os conceitos também ajudam em vínculos familiares e de trabalho, e os exemplos incluem esses contextos. Serve para qualquer pessoa, em relações com qualquer gênero."],
   ["E se eu não gostar?", "Você tem 7 dias de garantia pela Eduzz. Se não fizer sentido para você, o valor é devolvido."],
   ["Pode mexer com emoções difíceis?", "Pode. Vá no seu ritmo, pare quando precisar e, se algo desorganizar, leve para um profissional de confiança."],
 ];
@@ -131,7 +133,7 @@ function Cta({ where, label = "Quero ler o material", className = "" }: { where:
 }
 
 function Note() {
-  return <p className="mt-4 text-sm text-[#1b2440]/65">R$ 130, o valor de uma sessão · acesso imediato · garantia de 7 dias</p>;
+  return <p className="mt-4 text-sm text-[#1b2440]/65">Leitura em texto · acesso imediato · garantia de 7 dias</p>;
 }
 
 function Block({ children, tone = "paper", id }: { children: ReactNode; tone?: "paper" | "white" | "ink"; id?: string }) {
@@ -186,11 +188,11 @@ export default function SalesLetter() {
         {/* HERO */}
         <section className="px-5 pb-14 pt-10 md:pb-20 md:pt-14">
           <div className="mx-auto max-w-[680px]">
-            <h1 style={HEAD} className="mb-6 mt-0 text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-[#1b2440] md:text-[3.8rem]">
-              A relação acabou. Só ninguém avisou a sua cabeça.
+            <h1 style={HEAD} className="mb-6 mt-0 text-[2.25rem] font-extrabold leading-[1.05] tracking-tight text-[#1b2440] md:text-[3.3rem]">
+              Por que uma relação que te fez mal não sai da sua cabeça?
             </h1>
             <p className="mb-7 text-[1.15rem] leading-[1.6] text-[#1b2440]/80 md:text-[1.3rem]">
-              Você sabe que ela te fez mal e mesmo assim não para de pensar nela. Este é o percurso que, no consultório, leva várias sessões para elaborar: em formato de leitura, pelo preço de uma só.
+              Não é falta de força de vontade. Neste material de leitura em 6 módulos, um psicólogo explica o que mantém a relação viva na sua mente e como elaborar isso sem depender de desculpa, explicação ou confissão de ninguém.
             </p>
 
             {VIDEO_EMBED_URL && (
@@ -199,7 +201,7 @@ export default function SalesLetter() {
               </div>
             )}
 
-            <Cta where="hero" label="Quero entender por que não consigo soltar" />
+            <Cta where="hero" label="Quero entender o que me prende" />
             <Note />
 
             <div className="mt-8 flex items-center gap-3 border-t border-[#1b2440]/15 pt-5">
@@ -220,7 +222,7 @@ export default function SalesLetter() {
             {[
               "você abre uma conversa antiga “só pra ver uma coisa”;",
               "ensaia no chuveiro a resposta perfeita que nunca vai dar;",
-              "sente raiva de manhã e saudade à noite (às vezes as duas ao mesmo tempo, um talento que ninguém pediu);",
+              "sente raiva de manhã e saudade à noite, e às vezes as duas juntas;",
               "se pergunta se o problema era a relação ou era você.",
             ].map(t => (
               <li key={t} className="list-none border-l-4 border-[#ffe066] pl-4 text-[1.075rem] leading-[1.65] md:text-[1.15rem]">
@@ -272,6 +274,24 @@ export default function SalesLetter() {
           <P>
             <strong>Um aviso de honestidade:</strong> o ser humano e a psicoterapia são complexos demais para caber em um texto. Este material é uma parte de um único assunto, entre muitos que atravessam um processo clínico. Só que é uma parte inteira, aberta do começo ao fim: o percurso que, no consultório, leva várias sessões, pelo preço de uma.
           </P>
+          <div className="mb-8 mt-8 rounded-xl border-2 border-[#1b2440] bg-white p-5">
+            <h3 style={HEAD} className="mb-3 mt-0 text-lg font-bold text-[#1b2440]">O que você recebe, sem rodeios</h3>
+            <ul className="mb-0 space-y-2 pl-0 text-[1rem] leading-[1.6]">
+              {[
+                "6 módulos de leitura em texto, cerca de 1 hora no total, para ler em partes.",
+                "Uma forma de descobrir de que, exatamente, você sente falta: da pessoa, da rotina, do futuro imaginado ou de quem você era na relação.",
+                "Um mapa de observação para diferenciar conflito, desgaste, controle, invalidação e risco.",
+                "Critérios para distinguir elaboração de ruminação, e orientações sobre contato necessário (filhos, trabalho, família).",
+                "Exercícios de autorreflexão com perguntas guiadas em cada módulo.",
+                "Orientações de segurança e contatos de apoio, caso exista risco.",
+              ].map(t => (
+                <li key={t} className="flex list-none gap-3">
+                  <span aria-hidden className="font-bold text-[#2d4fe0]">✓</span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
           <ol className="mb-8 mt-8 space-y-4 pl-0">
             {modules.map(([title, text], i) => (
               <li key={title} className="flex list-none gap-4 rounded-xl border border-[#1b2440]/15 bg-[#f4f7fb] p-4">
@@ -367,7 +387,7 @@ export default function SalesLetter() {
             <p style={HEAD} className="mb-1 text-5xl font-extrabold">R$ 130</p>
             <p className="mb-5 text-sm text-[#1b2440]/70">à vista ou parcelado, nas condições do checkout da Eduzz</p>
             <ul className="mb-6 space-y-2 pl-0 text-[1rem]">
-              {["6 módulos de leitura reflexiva", "Exemplos e exercícios de observação", "Acesso imediato, no celular ou computador", "Garantia de 7 dias pela Eduzz"].map(t => (
+              {["6 módulos de leitura em texto (cerca de 1 hora)", "Mapa de observação e exercícios de autorreflexão", "Acesso imediato pelo celular ou computador", "Garantia de 7 dias pela Eduzz"].map(t => (
                 <li key={t} className="flex list-none gap-3">
                   <span aria-hidden className="font-bold text-[#2d4fe0]">✓</span>
                   {t}
@@ -418,7 +438,7 @@ export default function SalesLetter() {
             Você pode continuar clicando em “recarregar” e esperando que desta vez a página abra. Ou pode finalmente olhar o que está lá dentro.
           </P>
           <P>
-            Superar talvez não seja apagar uma pessoa da memória. Talvez seja <Mark>conseguir lembrar sem continuar abandonando a si mesmo.</Mark>
+            Superar talvez não seja apagar uma pessoa da memória. Talvez seja <Mark>conseguir lembrar sem se abandonar no caminho.</Mark>
           </P>
           <Cta where="fechamento" label="Quero fechar essa aba" />
           <Note />
