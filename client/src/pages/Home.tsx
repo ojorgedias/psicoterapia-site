@@ -230,9 +230,9 @@ export default function Home() {
                 Você não precisa entender tudo sozinho.
               </h2>
               <p className="text-base leading-relaxed text-foreground/75 md:text-lg">
-                Muitas pessoas chegam exaustas de tentar mudar a relação — ou a
-                si mesmas — sem conseguir. A psicoterapia oferece um espaço para
-                compreender o que se repete, sem pressa e sem respostas prontas.
+                Muitas vezes é cansativo tentar mudar uma relação (ou mudar a si mesmo) para tentar
+                resolver conflitos. A psicoterapia oferece um espaço seguro para compreender o que se repete,
+                sem respostas prontas.
               </p>
             </div>
           </div>
@@ -309,7 +309,7 @@ export default function Home() {
                   Como funciona
                 </span>
                 <h2 className="text-2xl md:text-3xl">
-                  Escuta clínica, sem protocolo rígido
+                  Escuta, acolhimento e cuidado
                 </h2>
               </div>
 
@@ -380,7 +380,7 @@ export default function Home() {
                   <p className="text-base leading-relaxed text-foreground/80">
                     Formado pela UEL, com pós-graduações em Transtornos da
                     Personalidade, Neuropsicologia e Existencialismo. Mais de
-                    3.000 horas de atendimento clínico e mais de 900 pessoas
+                    3.000 horas de atendimento clínico e mais de 100 pessoas
                     atendidas.
                   </p>
 
@@ -428,7 +428,7 @@ export default function Home() {
                   O que dizem quem já passou por aqui
                 </h2>
                 <p className="text-sm text-foreground/60">
-                  Mais de 900 atendimentos realizados
+                  Mais de 3.000 atendimentos realizados
                 </p>
               </div>
 
@@ -526,24 +526,20 @@ export default function Home() {
 
               <div className="space-y-5 text-base leading-relaxed text-foreground/85 md:text-lg">
                 <p>
-                  Muitas pessoas chegam buscando um{" "}
-                  <strong>psicólogo online para relacionamento tóxico</strong>{" "}
-                  ou abusivo depois de viver controle, desvalorização e a
-                  dificuldade de se afastar. Outras procuram ajuda por
-                  dependência emocional ou por perceber que os mesmos padrões se
-                  repetem.
+                Compreender e elaborar uma relação abusiva vai muito além da dinâmica vilão/vítima. É necessário compreender quais partes suas (mesmo que inconscientes) mantém e nutrem essa relação.              
+                
                 </p>
 
                 <div className="border-l-4 border-primary bg-secondary/20 px-5 py-4">
                   <p className="mb-0 text-center font-display text-lg font-semibold leading-snug text-primary md:text-xl">
-                    Compreender não é justificar.
-                    <br />É reconhecer o que acontece.
+                    Compreender é o primeiro passo
+                    <br />Sair do ciclo é o objetivo
                   </p>
                 </div>
 
                 <p>
                   A escuta psicanalítica considera a história, os desejos e os
-                  efeitos dessas experiências — sem reduzir a pessoa a um
+                  efeitos dessas experiências, sem reduzir nenhuma das pessoas a um
                   diagnóstico.
                 </p>
               </div>
