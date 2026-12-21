@@ -8,27 +8,29 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Obrigado from "./pages/Obrigado";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import SalesLetter from "./pages/SalesLetter";
 import TermsOfUse from "./pages/TermsOfUse";
 
 function Router() {
   const [location] = useLocation();
-  
+
   useEffect(() => {
     // Only scroll to top if not an anchor link
     if (!window.location.hash) {
       window.scrollTo(0, 0);
     }
   }, [location]);
-  
+
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/superar-uma-relacao" component={SalesLetter} />
       <Route path="/obrigado" component={Obrigado} />
-      
+
       {/* Legal Pages - kept for compliance */}
       <Route path="/politica-privacidade" component={PrivacyPolicy} />
       <Route path="/termos-uso" component={TermsOfUse} />
-      
+
       {/* 404 Page */}
       <Route component={NotFound} />
     </Switch>
