@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 
-const CHECKOUT_URL = ""; // Preencher com o checkout real da Eduzz
+const CHECKOUT_URL = "https://chk.eduzz.com/R9JXK52P0X";
 const VIDEO_EMBED_URL = "";
 const GTM_ID = "";
 const GOOGLE_ADS_ID = "";
 const SITE_URL =
-  "https://www.psicoterapeutajorgedias.online/superar-uma-relacao";
+  "https://www.psicologojorgedias.online/superar-uma-relacao";
 const base = (import.meta as any).env?.BASE_URL ?? "/";
 const asset = (file: string) => `${base}${file}`;
 const sans = {
@@ -16,7 +16,7 @@ const sans = {
 const modules = [
   [
     "01",
-    "Por que ainda penso nela?",
+    "Por que ainda penso nessa relação?",
     "Pensar não é o mesmo que querer voltar.",
   ],
   [
@@ -49,6 +49,10 @@ const modules = [
 
 const faqs = [
   [
+    "O curso é em vídeo ou em texto?",
+    "100% em texto, sem player de vídeo. Foi estruturado para você ler com calma no celular ou no computador, no seu próprio ritmo, com fichas e exercícios práticos.",
+  ],
+  [
     "É terapia?",
     "Não. É um curso de psicoeducação. Ele não substitui psicoterapia, avaliação psicológica ou atendimento em situações de risco.",
   ],
@@ -62,7 +66,7 @@ const faqs = [
   ],
   [
     "Como recebo o acesso?",
-    "Após a confirmação do pagamento, você recebe as orientações para acessar a área de membros da AlpaClass pelo celular ou computador.",
+    "Após a confirmação do pagamento, você recebe por e-mail as orientações para acessar o material completo e os exercícios na área de membros da Eduzz.",
   ],
   [
     "E se eu não gostar?",
@@ -70,7 +74,7 @@ const faqs = [
   ],
   [
     "Quanto tempo leva?",
-    "São 27 aulas, com cerca de 6 horas somando leitura e exercícios. Você faz no seu ritmo.",
+    "São 7 módulos e 27 aulas, com cerca de 6 horas somando leitura e exercícios. Você faz no seu ritmo.",
   ],
 ];
 
@@ -109,7 +113,7 @@ function setupPage() {
       "Afinal, o que significa superar uma relação? | Jorge Dias";
     meta(
       "description",
-      "Um curso psicoeducativo para entender por que uma relação continua ocupando espaço na sua cabeça e começar a elaborar essa história."
+      "Um curso psicoeducativo 100% em texto para entender por que uma relação continua ocupando espaço na sua cabeça e começar a elaborar essa história."
     );
     meta("robots", "index, follow");
     let canonical = document.querySelector(
@@ -128,7 +132,7 @@ function setupPage() {
     );
     meta(
       "og:description",
-      "Um curso psicoeducativo para entender o que ainda mantém uma relação ativa dentro da sua cabeça.",
+      "Um curso psicoeducativo 100% em texto para entender o que ainda mantém uma relação ativa dentro da sua cabeça.",
       true
     );
     meta("og:type", "website", true);
@@ -166,7 +170,7 @@ function setupPage() {
       "@type": "Course",
       name: "Afinal, o que significa superar uma relação?",
       description:
-        "Curso psicoeducativo com 27 aulas e exercícios para compreender relações difíceis, ruminação, culpa, limites e elaboração.",
+        "Curso psicoeducativo com 7 módulos, 27 aulas em texto e exercícios para compreender relações difíceis, ruminação, culpa, limites e elaboração.",
       provider: { "@type": "Person", name: "Jorge Dias" },
       inLanguage: "pt-BR",
       url: SITE_URL,
@@ -308,7 +312,7 @@ export default function SalesLetter() {
           <div className="mx-auto grid max-w-[1180px] items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
             <div>
               <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#e7c66a]/40 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[#6e3b2c]">
-                Curso online · 27 aulas
+                Curso online · 7 módulos · 27 aulas
               </div>
               <h1
                 style={sans}
@@ -321,7 +325,7 @@ export default function SalesLetter() {
                 terminou por fora, mas continua aberta por dentro.
               </p>
               <div className="mb-7 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#24262b]/70">
-                <span>27 aulas em texto</span>
+                <span>100% em texto</span>
                 <span>·</span>
                 <span>cerca de 6 horas</span>
                 <span>·</span>
@@ -409,22 +413,22 @@ export default function SalesLetter() {
             </span>
             <h2
               style={sans}
-              className="mt-4 max-w-[760px] text-3xl font-extrabold leading-[1.02] tracking-[-0.04em] md:text-6xl"
+              className="mt-4 max-w-[760px] text-3xl font-extrabold leading-[1.02] tracking-[-0.04em] text-white md:text-6xl"
             >
               Você pode não estar preso à pessoa. Pode estar preso à pergunta.
             </h2>
             <div className="mt-9 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-              <div className="rounded-lg bg-white/10 p-5 text-base font-semibold">
+              <div className="rounded-lg bg-white/10 p-5 text-base font-semibold text-white">
                 Qual das duas versões era a verdadeira?
               </div>
-              <div className="rounded-lg bg-white/10 p-5 text-base font-semibold">
+              <div className="rounded-lg bg-white/10 p-5 text-base font-semibold text-white">
                 Eu exagerei?
               </div>
-              <div className="rounded-lg bg-white/10 p-5 text-base font-semibold">
+              <div className="rounded-lg bg-white/10 p-5 text-base font-semibold text-white">
                 Por que ainda sinto falta?
               </div>
             </div>
-            <p className="mt-9 max-w-[700px] text-lg leading-[1.6] text-white/75">
+            <p className="mt-9 max-w-[700px] text-lg leading-[1.6] text-white/80">
               Ninguém esquece aquilo que ainda está investigando. O curso não
               manda você apagar ninguém: ele ajuda a entender o que está
               mantendo essa história ativa.
@@ -572,8 +576,8 @@ export default function SalesLetter() {
             </h2>
             <p className="mt-4 text-base leading-[1.6] text-[#24262b]/65">
               Cada aula explica um conceito, mostra uma situação cotidiana e
-              propõe um exercício curto. Você acessa pela AlpaClass e faz no seu
-              ritmo.
+              propõe um exercício curto. O curso é 100% em texto — sem player de
+              vídeo — para você ler e revisitar no seu ritmo.
             </p>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
@@ -659,16 +663,16 @@ export default function SalesLetter() {
               </span>
               <h2
                 style={sans}
-                className="mt-3 text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] md:text-6xl"
+                className="mt-3 text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-white md:text-6xl"
               >
                 Comece a entender o que ainda te prende.
               </h2>
               <ul className="mt-8 space-y-3 pl-0 text-base text-white/80">
                 {[
-                  "7 módulos e 27 aulas em texto",
+                  "7 módulos e 27 aulas 100% em texto",
                   "Cerca de 6 horas de conteúdo",
                   "Mais de 20 fichas e exercícios",
-                  "Acesso pela AlpaClass após confirmação",
+                  "Acesso após confirmação pela Eduzz",
                   "7 dias de garantia pela Eduzz",
                 ].map(item => (
                   <li key={item} className="flex list-none gap-3">
@@ -691,7 +695,11 @@ export default function SalesLetter() {
               >
                 R$ 130
               </p>
-              <p className="mb-6 text-sm text-[#24262b]/60">
+              <p className="mb-2 text-sm font-medium text-[#24262b]/75">
+                O valor de uma sessão individual para um percurso que você
+                revisita no seu ritmo.
+              </p>
+              <p className="mb-6 text-xs text-[#24262b]/55">
                 à vista ou parcelado, conforme o checkout da Eduzz
               </p>
               <CTA where="offer" label="Quero começar minha elaboração">
@@ -797,8 +805,8 @@ export default function SalesLetter() {
               7 dias de garantia
             </p>
           </div>
-          <CTA where="sticky" label="Ver o curso">
-            Ver o curso
+          <CTA where="sticky" label="Acessar o curso">
+            Acessar o curso
           </CTA>
         </div>
       </div>
