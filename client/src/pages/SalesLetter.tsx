@@ -9,8 +9,8 @@ const SITE_URL =
   "https://www.psicologojorgedias.online/superar-uma-relacao";
 const base = (import.meta as any).env?.BASE_URL ?? "/";
 const asset = (file: string) => `${base}${file}`;
-const sans = {
-  fontFamily: '"Bricolage Grotesque", Inter, system-ui, sans-serif',
+const display = {
+  fontFamily: '"League Spartan", Inter, system-ui, sans-serif',
 };
 
 const modules = [
@@ -113,7 +113,7 @@ function setupPage() {
       "Afinal, o que significa superar uma relação? | Jorge Dias";
     meta(
       "description",
-      "Um curso psicoeducativo 100% em texto para entender por que uma relação continua ocupando espaço na sua cabeça e começar a elaborar essa história."
+      "7 módulos e 27 aulas práticas em texto para quem terminou uma relação difícil, mas continua preso às mesmas perguntas."
     );
     meta("robots", "index, follow");
     let canonical = document.querySelector(
@@ -127,12 +127,12 @@ function setupPage() {
     canonical.href = SITE_URL;
     meta(
       "og:title",
-      "Não conseguir esquecer não significa que você quer voltar",
+      "Tentar esquecer à força não funciona. Entenda o que ainda está em aberto.",
       true
     );
     meta(
       "og:description",
-      "Um curso psicoeducativo 100% em texto para entender o que ainda mantém uma relação ativa dentro da sua cabeça.",
+      "Um curso psicoeducativo 100% em texto para entender por que uma relação difícil ainda ocupa tanto espaço na sua cabeça.",
       true
     );
     meta("og:type", "website", true);
@@ -158,7 +158,7 @@ function setupPage() {
       font.id = "sales-fonts";
       font.rel = "stylesheet";
       font.href =
-        "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap";
+        "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=League+Spartan:wght@600;700;800&display=swap";
       document.head.appendChild(font);
     }
 
@@ -293,7 +293,7 @@ export default function SalesLetter() {
     >
       <header className="border-b border-[#24262b]/10 bg-[#fffdf8] px-5 py-4">
         <div className="mx-auto flex max-w-[1180px] items-center justify-between">
-          <span style={sans} className="text-sm font-bold tracking-[-0.02em]">
+          <span style={display} className="text-base font-bold tracking-tight">
             JORGE DIAS{" "}
             <span className="font-normal text-[#24262b]/50">· Psicólogo</span>
           </span>
@@ -307,22 +307,23 @@ export default function SalesLetter() {
       </header>
 
       <main>
-        {/* HERO: UMA PROMESSA, UM CAMINHO, UMA AÇÃO */}
+        {/* HERO */}
         <section className="bg-[#f4eee3] px-5 pb-14 pt-10 md:pb-20 md:pt-16">
           <div className="mx-auto grid max-w-[1180px] items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
             <div>
               <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#e7c66a]/40 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[#6e3b2c]">
-                Curso online · 7 módulos · 27 aulas
+                Curso online em texto · 7 módulos · 27 aulas
               </div>
               <h1
-                style={sans}
-                className="mb-5 max-w-[720px] text-[2.8rem] font-extrabold leading-[0.98] tracking-[-0.055em] md:text-[5.4rem]"
+                style={display}
+                className="mb-5 max-w-[720px] text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.02em] md:text-[4.4rem]"
               >
-                Não conseguir esquecer não significa que você quer voltar.
+                Tentar “esquecer à força” não funciona. Você precisa entender o
+                que ainda está em aberto.
               </h1>
-              <p className="mb-7 max-w-[650px] text-lg leading-[1.5] text-[#24262b]/75 md:text-xl">
-                Às vezes, você só está tentando entender uma história que
-                terminou por fora, mas continua aberta por dentro.
+              <p className="mb-7 max-w-[640px] text-lg leading-[1.55] text-[#24262b]/75 md:text-xl">
+                7 módulos e 27 aulas práticas em texto para quem terminou uma
+                relação difícil, mas continua preso às mesmas perguntas.
               </p>
               <div className="mb-7 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#24262b]/70">
                 <span>100% em texto</span>
@@ -331,8 +332,8 @@ export default function SalesLetter() {
                 <span>·</span>
                 <span>R$ 130</span>
               </div>
-              <CTA where="hero" label="Quero entender o que ainda me prende">
-                Quero entender o que ainda me prende
+              <CTA where="hero" label="Acessar o curso por R$ 130">
+                Acessar o curso por R$ 130
               </CTA>
               <SmallPrint />
             </div>
@@ -352,7 +353,7 @@ export default function SalesLetter() {
                   className="h-[300px] w-full object-cover object-[52%_25%] md:h-[430px]"
                 />
                 <div className="border-t border-[#24262b]/10 px-5 py-4">
-                  <p style={sans} className="mb-1 text-sm font-bold">
+                  <p style={display} className="mb-1 text-base font-bold">
                     Uma pergunta que aparece no consultório
                   </p>
                   <p className="mb-0 text-sm leading-[1.45] text-[#24262b]/65">
@@ -365,31 +366,31 @@ export default function SalesLetter() {
           </div>
         </section>
 
-        {/* IDENTIFICAÇÃO RÁPIDA */}
+        {/* IDENTIFICAÇÃO */}
         <Section>
           <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
             <div>
               <span
-                style={sans}
+                style={display}
                 className="text-xs font-bold uppercase tracking-[0.14em] text-[#b4423d]"
               >
-                Se você chegou por um anúncio e se reconheceu
+                Para quem é este curso
               </span>
               <h2
-                style={sans}
-                className="mt-4 text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] md:text-5xl"
+                style={display}
+                className="mt-4 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] md:text-5xl"
               >
-                A página é sobre esta parte estranha do pós-término.
+                Quando o término acontece na prática, mas não na sua cabeça.
               </h2>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {[
-                "Você abre uma conversa antiga “só para ver uma coisa”.",
-                "Sente raiva de manhã e saudade à noite.",
-                "Repassa a última discussão procurando a fala perfeita.",
-                "Não sabe se sente falta da pessoa, da rotina ou de quem você era.",
-                "Foi você quem terminou, mas a culpa não terminou junto.",
-                "Ainda existe contato por causa de filhos, trabalho ou família.",
+                "Você abre a conversa antiga “só para checar uma data” e sai de lá com o humor da semana estragado.",
+                "Seu cérebro abre um tribunal interno às 2h da manhã para julgar uma discussão de quatro meses atrás.",
+                "Você oscila entre raiva, saudade e culpa no intervalo de um café.",
+                "Seu cérebro edita um trailer só com os melhores momentos e corta os 80% de estresse.",
+                "Foi você quem terminou, mas a culpa continuou morando no apartamento.",
+                "Ainda precisa manter contato por filhos, trabalho ou família — e isso te esgota.",
               ].map(item => (
                 <div
                   key={item}
@@ -406,51 +407,53 @@ export default function SalesLetter() {
         <Section dark>
           <div className="mx-auto max-w-[860px]">
             <span
-              style={sans}
+              style={display}
               className="text-xs font-bold uppercase tracking-[0.14em] text-[#e7c66a]"
             >
-              A ideia central do curso
+              O problema real
             </span>
             <h2
-              style={sans}
-              className="mt-4 max-w-[760px] text-3xl font-extrabold leading-[1.02] tracking-[-0.04em] text-white md:text-6xl"
+              style={display}
+              className="mt-4 max-w-[760px] text-3xl font-extrabold leading-[1.06] tracking-[-0.02em] text-white md:text-5xl"
             >
-              Você pode não estar preso à pessoa. Pode estar preso à pergunta.
+              O problema não é falta de força de vontade. É excesso de perguntas
+              sem resposta.
             </h2>
             <div className="mt-9 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
               <div className="rounded-lg bg-white/10 p-5 text-base font-semibold text-white">
-                Qual das duas versões era a verdadeira?
+                Será que eu exagerei?
               </div>
               <div className="rounded-lg bg-white/10 p-5 text-base font-semibold text-white">
-                Eu exagerei?
+                Os momentos bons foram mentira?
               </div>
               <div className="rounded-lg bg-white/10 p-5 text-base font-semibold text-white">
                 Por que ainda sinto falta?
               </div>
             </div>
             <p className="mt-9 max-w-[700px] text-lg leading-[1.6] text-white/80">
-              Ninguém esquece aquilo que ainda está investigando. O curso não
-              manda você apagar ninguém: ele ajuda a entender o que está
-              mantendo essa história ativa.
+              Dizer “apenas esqueça” ou “corte o contato” não resolve quando sua
+              cabeça ainda está tentando fechar a conta. O curso organiza essas
+              perguntas para você entender o que aconteceu — sem precisar de uma
+              confissão da outra pessoa.
             </p>
           </div>
         </Section>
 
-        {/* PROPOSTA EM TRÊS CARTÕES */}
+        {/* PROPOSTA EM TRÊS PASSOS */}
         <Section id="metodo">
           <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
             <div>
               <span
-                style={sans}
+                style={display}
                 className="text-xs font-bold uppercase tracking-[0.14em] text-[#b4423d]"
               >
-                O que você leva
+                O que você aprende
               </span>
               <h2
-                style={sans}
-                className="mt-3 text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] md:text-5xl"
+                style={display}
+                className="mt-3 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] md:text-5xl"
               >
-                Um mapa para sair do modo confusão.
+                Um passo a passo prático para sair da confusão.
               </h2>
             </div>
             <p className="max-w-[300px] text-sm leading-[1.5] text-[#24262b]/60">
@@ -462,18 +465,18 @@ export default function SalesLetter() {
             {[
               [
                 "01",
-                "Compreender",
-                "Por que essa relação continua ocupando espaço?",
+                "Entender",
+                "Por que uma relação que te fez mal continua ocupando espaço nos seus pensamentos.",
               ],
               [
                 "02",
                 "Separar",
-                "Saudade, culpa, alívio, responsabilidade, controle e risco não são a mesma coisa.",
+                "A diferença entre saudade, culpa, alívio, invalidação e controle.",
               ],
               [
                 "03",
-                "Elaborar",
-                "Reconhecer o que aconteceu e seguir sem depender de uma confissão.",
+                "Encerrar",
+                "Como parar de ruminar e assumir o que depende de você hoje, sem esperar um pedido de desculpas.",
               ],
             ].map(([number, title, text]) => (
               <article
@@ -481,12 +484,15 @@ export default function SalesLetter() {
                 className="rounded-xl border border-[#24262b]/12 bg-[#f7f5ef] p-6"
               >
                 <span
-                  style={sans}
+                  style={display}
                   className="text-4xl font-extrabold text-[#b4423d]/35"
                 >
                   {number}
                 </span>
-                <h3 style={sans} className="mb-3 mt-6 text-2xl font-extrabold">
+                <h3
+                  style={display}
+                  className="mb-3 mt-6 text-2xl font-extrabold tracking-[-0.01em]"
+                >
                   {title}
                 </h3>
                 <p className="mb-0 text-base leading-[1.55] text-[#24262b]/70">
@@ -502,20 +508,20 @@ export default function SalesLetter() {
           <div className="grid items-start gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
             <div>
               <span
-                style={sans}
+                style={display}
                 className="text-xs font-bold uppercase tracking-[0.14em] text-[#7c3730]"
               >
                 Leia antes de decidir
               </span>
               <h2
-                style={sans}
-                className="mt-4 text-3xl font-extrabold leading-[1.03] tracking-[-0.04em] md:text-5xl"
+                style={display}
+                className="mt-4 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] md:text-5xl"
               >
-                Não conseguir esquecer não é o mesmo que querer retomar.
+                Como é o tom das aulas na prática.
               </h2>
               <p className="mt-5 text-base leading-[1.6] text-[#24262b]/70">
-                Um trecho real da primeira aula, seguido de uma pergunta que
-                você pode levar para hoje.
+                Um trecho real da primeira aula, seguido do tipo de exercício
+                que você encontra ao longo dos 7 módulos.
               </p>
             </div>
             <div className="rounded-xl bg-white p-6 shadow-[8px_8px_0_#24262b] md:p-8">
@@ -525,7 +531,7 @@ export default function SalesLetter() {
                 continuam abertas:
               </p>
               <p
-                style={sans}
+                style={display}
                 className="mb-7 text-2xl font-extrabold leading-[1.15] text-[#b4423d]"
               >
                 Por que os momentos bons pareciam tão verdadeiros? Por que você
@@ -533,7 +539,7 @@ export default function SalesLetter() {
               </p>
               <div className="rounded-lg bg-[#f4eee3] p-5">
                 <p
-                  style={sans}
+                  style={display}
                   className="mb-2 text-sm font-bold uppercase tracking-[0.08em]"
                 >
                   Uma pergunta da aula
@@ -563,21 +569,21 @@ export default function SalesLetter() {
         <Section id="curso">
           <div className="mb-9 max-w-[700px]">
             <span
-              style={sans}
+              style={display}
               className="text-xs font-bold uppercase tracking-[0.14em] text-[#b4423d]"
             >
-              O produto
+              O que você recebe
             </span>
             <h2
-              style={sans}
-              className="mt-3 text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] md:text-5xl"
+              style={display}
+              className="mt-3 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] md:text-5xl"
             >
-              27 aulas para acompanhar a pergunta até ela mudar de lugar.
+              O que você vai ler nos 7 módulos (27 aulas).
             </h2>
             <p className="mt-4 text-base leading-[1.6] text-[#24262b]/65">
-              Cada aula explica um conceito, mostra uma situação cotidiana e
-              propõe um exercício curto. O curso é 100% em texto — sem player de
-              vídeo — para você ler e revisitar no seu ritmo.
+              Cada aula explica um conceito com situações do dia a dia e traz um
+              exercício curto para aplicar no seu ritmo. Tudo 100% em texto —
+              sem player de vídeo.
             </p>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
@@ -588,14 +594,14 @@ export default function SalesLetter() {
               >
                 <summary className="flex cursor-pointer list-none items-center gap-4">
                   <span
-                    style={sans}
+                    style={display}
                     className="text-sm font-extrabold text-[#b4423d]"
                   >
                     {number}
                   </span>
                   <span
-                    style={sans}
-                    className="flex-1 text-base font-bold leading-[1.25]"
+                    style={display}
+                    className="flex-1 text-lg font-bold leading-[1.2]"
                   >
                     {title}
                   </span>
@@ -625,23 +631,23 @@ export default function SalesLetter() {
             />
             <div>
               <span
-                style={sans}
+                style={display}
                 className="text-xs font-bold uppercase tracking-[0.14em] text-[#b4423d]"
               >
-                Quem está por trás
+                Sobre o autor
               </span>
               <h2
-                style={sans}
-                className="mt-3 text-3xl font-extrabold leading-[1.05] tracking-[-0.04em] md:text-5xl"
+                style={display}
+                className="mt-3 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] md:text-5xl"
               >
-                Uma pergunta que aparece quase toda semana no consultório.
+                Jorge Dias · Psicólogo (CRP 08/31462)
               </h2>
               <p className="mt-5 max-w-[650px] text-base leading-[1.65] text-[#24262b]/75">
-                Eu sou Jorge Dias, psicólogo (CRP 08/31462), com foco em
-                relações difíceis, padrões de controle e sofrimento relacional.
-                Criei este curso para organizar, com calma e responsabilidade, a
-                pergunta: “eu sei que me fez mal. Então por que não consigo
-                parar de pensar?”
+                Atendo clinicamente pessoas que enfrentam relações difíceis,
+                padrões de controle e términos que parecem não fechar. Reuni
+                neste material o percurso que mais faz diferença quando alguém
+                diz: “eu sei que me fez mal, mas não consigo parar de pensar
+                nisso”.
               </p>
               <div className="mt-6 rounded-lg border-l-4 border-[#b4423d] bg-white/60 px-5 py-4 text-sm font-medium leading-[1.55]">
                 Curso psicoeducativo. Não substitui terapia e não diagnostica a
@@ -656,23 +662,23 @@ export default function SalesLetter() {
           <div className="mx-auto grid max-w-[1000px] items-start gap-10 md:grid-cols-[1fr_0.8fr] md:gap-16">
             <div>
               <span
-                style={sans}
+                style={display}
                 className="text-xs font-bold uppercase tracking-[0.14em] text-[#e7c66a]"
               >
                 Acesso completo
               </span>
               <h2
-                style={sans}
-                className="mt-3 text-4xl font-extrabold leading-[1.02] tracking-[-0.04em] text-white md:text-6xl"
+                style={display}
+                className="mt-3 text-4xl font-extrabold leading-[1.06] tracking-[-0.02em] text-white md:text-6xl"
               >
-                Comece a entender o que ainda te prende.
+                Comece a organizar essa história hoje.
               </h2>
               <ul className="mt-8 space-y-3 pl-0 text-base text-white/80">
                 {[
                   "7 módulos e 27 aulas 100% em texto",
                   "Cerca de 6 horas de conteúdo",
-                  "Mais de 20 fichas e exercícios",
-                  "Acesso após confirmação pela Eduzz",
+                  "Mais de 20 fichas e exercícios práticos",
+                  "Acesso imediato após confirmação pela Eduzz",
                   "7 dias de garantia pela Eduzz",
                 ].map(item => (
                   <li key={item} className="flex list-none gap-3">
@@ -684,26 +690,26 @@ export default function SalesLetter() {
             </div>
             <div className="rounded-xl bg-[#fffdf8] p-7 text-[#24262b] shadow-[8px_8px_0_#e7c66a]">
               <p
-                style={sans}
+                style={display}
                 className="mb-2 text-xs font-bold uppercase tracking-[0.1em] text-[#b4423d]"
               >
                 Curso completo
               </p>
               <p
-                style={sans}
-                className="mb-1 text-6xl font-extrabold tracking-[-0.06em]"
+                style={display}
+                className="mb-1 text-6xl font-extrabold tracking-[-0.03em]"
               >
                 R$ 130
               </p>
               <p className="mb-2 text-sm font-medium text-[#24262b]/75">
-                O valor de uma sessão individual para um percurso que você
-                revisita no seu ritmo.
+                O valor de uma sessão individual de terapia para um material
+                completo que você consulta sempre que precisar.
               </p>
               <p className="mb-6 text-xs text-[#24262b]/55">
                 à vista ou parcelado, conforme o checkout da Eduzz
               </p>
-              <CTA where="offer" label="Quero começar minha elaboração">
-                Quero começar minha elaboração
+              <CTA where="offer" label="Quero acessar o curso agora">
+                Quero acessar o curso agora
               </CTA>
               <SmallPrint />
             </div>
@@ -714,10 +720,10 @@ export default function SalesLetter() {
         <Section>
           <div className="mx-auto max-w-[900px]">
             <h2
-              style={sans}
-              className="mb-8 text-3xl font-extrabold tracking-[-0.04em] md:text-5xl"
+              style={display}
+              className="mb-8 text-3xl font-extrabold tracking-[-0.02em] md:text-5xl"
             >
-              Antes de decidir, talvez você queira saber:
+              Perguntas frequentes
             </h2>
             <div className="grid gap-3 md:grid-cols-2">
               {faqs.map(([question, answer]) => (
@@ -726,8 +732,8 @@ export default function SalesLetter() {
                   className="rounded-lg border border-[#24262b]/12 bg-[#f7f5ef] p-5"
                 >
                   <summary
-                    style={sans}
-                    className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold"
+                    style={display}
+                    className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold"
                   >
                     {question}
                     <span className="text-xl text-[#b4423d]">+</span>
@@ -745,19 +751,18 @@ export default function SalesLetter() {
         <section className="bg-[#e9d8c1] px-5 py-20 text-center">
           <div className="mx-auto max-w-[700px]">
             <h2
-              style={sans}
-              className="text-4xl font-extrabold leading-[1.02] tracking-[-0.05em] md:text-6xl"
+              style={display}
+              className="text-4xl font-extrabold leading-[1.06] tracking-[-0.02em] md:text-6xl"
             >
-              Superar talvez não seja apagar. Talvez seja lembrar sem se
-              abandonar.
+              Comece a organizar essa história hoje.
             </h2>
             <p className="mx-auto mt-5 max-w-[570px] text-base leading-[1.6] text-[#24262b]/70">
-              Comece pelo que ainda está aberto. O resto do percurso você faz no
-              seu ritmo.
+              Acesso imediato aos 7 módulos, 27 aulas em texto e mais de 20
+              exercícios práticos, com 7 dias de garantia.
             </p>
             <div className="mt-8">
-              <CTA where="final" label="Quero acessar o curso">
-                Quero acessar o curso
+              <CTA where="final" label="Quero acessar o curso agora">
+                Quero acessar o curso agora
               </CTA>
               <SmallPrint />
             </div>
@@ -766,7 +771,7 @@ export default function SalesLetter() {
 
         <section className="bg-[#ead6c8] px-5 py-9">
           <div className="mx-auto max-w-[1080px] text-sm leading-[1.6] text-[#24262b]/75">
-            <p style={sans} className="mb-2 font-bold text-[#24262b]">
+            <p style={display} className="mb-2 text-base font-bold text-[#24262b]">
               Se existe risco, a sua segurança vem primeiro
             </p>
             <p className="mb-0">
@@ -798,7 +803,7 @@ export default function SalesLetter() {
       >
         <div className="flex items-center gap-3">
           <div className="shrink-0">
-            <p style={sans} className="mb-0 text-lg font-extrabold">
+            <p style={display} className="mb-0 text-xl font-extrabold">
               R$ 130
             </p>
             <p className="mb-0 text-[10px] text-[#24262b]/55">
