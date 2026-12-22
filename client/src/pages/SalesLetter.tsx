@@ -503,20 +503,21 @@ export default function SalesLetter() {
                 style={HEAD}
                 className="mb-3 text-sm font-bold uppercase tracking-[0.14em] text-[#2d4fe0]"
               >
-                Curso psicoeducativo · 27 aulas · Jorge Dias
+                Para quem terminou, mas ainda não saiu da história
               </p>
               <h1
                 style={HEAD}
                 className="mb-6 mt-0 text-[2.45rem] font-extrabold leading-[1.03] tracking-tight text-[#1b2440] md:text-[4.35rem]"
               >
-                Entenda por que essa relação ainda ocupa espaço na sua cabeça.
+                Superar não é esquecer. É entender o que ainda te prende.
               </h1>
               <p className="mb-6 max-w-[650px] text-[1.15rem] leading-[1.6] text-[#1b2440]/80 md:text-[1.3rem]">
-                Em{" "}
+                Se você continua revisitando conversas, procurando uma
+                explicação ou se perguntando por que ainda sente falta, o curso{" "}
                 <strong>Afinal, o que significa “superar” uma relação?</strong>,
-                eu mostro o que pode prender você a uma relação que fez mal — ou
-                ainda faz — e como <strong>elaborar isso no seu ritmo</strong>,
-                sem esperar desculpa ou explicação de ninguém.
+                conduz você por um percurso psicoeducativo para compreender o
+                que aconteceu e <strong>elaborar isso no seu ritmo</strong>, sem
+                depender de uma desculpa ou explicação da outra pessoa.
               </p>
               <ul className="mb-6 flex flex-wrap gap-2 pl-0">
                 {facts.map(f => (
@@ -551,25 +552,13 @@ export default function SalesLetter() {
               )}
               <Cta where="hero" label="Quero acessar o curso" />
               <Note />
-              <div className="mt-8 flex items-center gap-3 border-t border-[#1b2440]/15 pt-5">
-                <img
-                  src={asset("jorge-hero-clinic-circle.webp")}
-                  alt="Jorge Dias, psicólogo"
-                  width={48}
-                  height={48}
-                  className="h-12 w-12 rounded-full object-cover"
-                />
-                <p className="mb-0 text-sm leading-snug">
-                  <strong>Eu sou Jorge Dias</strong>, psicólogo (CRP 08/31462).
-                  <br />
-                  <span className="text-[#1b2440]/65">
-                    Mais de 4.000 atendimentos, com foco em relações difíceis,
-                    padrões de controle e sofrimento relacional.
-                  </span>
-                </p>
-              </div>
+              <p className="mt-6 border-t border-[#1b2440]/15 pt-5 text-sm leading-[1.55] text-[#1b2440]/70">
+                Criado por{" "}
+                <strong className="text-[#1b2440]">Jorge Dias</strong>,
+                psicólogo (CRP 08/31462), com mais de 4.000 atendimentos.
+              </p>
             </div>
-            <div className="relative order-first md:order-last">
+            <figure className="relative order-last m-0 md:order-last">
               <div
                 className="absolute -inset-4 -z-10 rounded-[2rem] bg-[#ffe066]/55 blur-2xl"
                 aria-hidden
@@ -589,19 +578,10 @@ export default function SalesLetter() {
                   className="h-[360px] w-full rounded-[1.5rem] object-cover object-[52%_25%] shadow-2xl md:h-[590px]"
                 />
               </picture>
-              <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/50 bg-white/90 p-4 shadow-lg backdrop-blur md:bottom-6 md:left-6 md:right-6">
-                <p
-                  style={HEAD}
-                  className="mb-1 text-sm font-bold text-[#2d4fe0]"
-                >
-                  A proposta do curso
-                </p>
-                <p className="mb-0 text-sm leading-[1.45] text-[#1b2440]/80">
-                  Trocar a pergunta “por que ainda penso nisso?” por perguntas
-                  que ajudam você a se mover.
-                </p>
-              </div>
-            </div>
+              <figcaption className="mt-3 text-center text-sm text-[#1b2440]/65">
+                Jorge Dias · Psicólogo e autor do curso
+              </figcaption>
+            </figure>
           </div>
         </section>
 
