@@ -6,7 +6,7 @@ import { Link } from "wouter";
 /* ------------------------------------------------------------------ */
 const CHECKOUT_URL = ""; // URL do checkout da Eduzz. Vazio = CTA em modo de pré-lançamento
 const VIDEO_EMBED_URL = ""; // ex.: "https://www.youtube.com/embed/XXXX". Vazio = bloco oculto
-const PHOTO_COUCH = ""; // arquivo opcional na pasta public. Vazio = bloco oculto
+const PHOTO_COUCH = "jorge-divan-banner-clean.webp"; // imagem disponível em client/public
 const GTM_ID = ""; // ex.: "GTM-XXXXXXX" — prefira centralizar Ads/Analytics no GTM
 const GOOGLE_ADS_ID = ""; // ex.: "AW-XXXXXXXXXX" — use apenas se não for configurado pelo GTM
 const SITE_URL = ""; // URL pública canônica, ex.: "https://seusite.com/curso"
@@ -787,7 +787,9 @@ export default function SalesLetter() {
               alt="Jorge Dias no divã do consultório, olhando pela janela"
               loading="lazy"
               decoding="async"
-              className="mb-6 h-56 w-full rounded-xl object-cover md:h-72"
+              width={1800}
+              height={1012}
+              className="mb-6 aspect-video h-auto w-full rounded-xl object-cover md:h-72"
             />
           )}
           <P>
