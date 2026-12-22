@@ -9,7 +9,8 @@ const VIDEO_EMBED_URL = ""; // ex.: "https://www.youtube.com/embed/XXXX". Vazio 
 const PHOTO_COUCH = "jorge-divan-banner-clean.webp"; // imagem disponível em client/public
 const GTM_ID = ""; // ex.: "GTM-XXXXXXX" — prefira centralizar Ads/Analytics no GTM
 const GOOGLE_ADS_ID = ""; // ex.: "AW-XXXXXXXXXX" — use apenas se não for configurado pelo GTM
-const SITE_URL = ""; // URL pública canônica, ex.: "https://seusite.com/curso"
+const SITE_URL =
+  "https://www.psicoterapeutajorgedias.online/superar-uma-relacao"; // URL pública canônica
 
 // Preencha somente com depoimentos reais, autorizados e, se necessário, anonimizados.
 const TESTIMONIALS: { text: string; name: string }[] = [];
@@ -28,7 +29,7 @@ const facts = [
   "27 aulas em texto",
   "cerca de 6 horas de conteúdo",
   "mais de 20 fichas e exercícios",
-  "acesso após aprovação",
+  "acesso após confirmação",
 ];
 
 const modules: [string, string, string[]][] = [
@@ -401,7 +402,7 @@ function Block({
         : "bg-[#f4f7fb]";
   return (
     <section id={id} className={`${bg} px-5 py-14 md:py-20`}>
-      <div className="mx-auto max-w-[680px]">{children}</div>
+      <div className="mx-auto max-w-[760px]">{children}</div>
     </section>
   );
 }
@@ -467,84 +468,139 @@ export default function SalesLetter() {
       className={`min-h-screen bg-[#f4f7fb] pb-24 ${INK} selection:bg-[#ffe066]`}
     >
       {/* TOPO */}
-      <header className="bg-[#f4f7fb] px-5 pt-5">
-        <p
-          style={HEAD}
-          className="mx-auto mb-0 max-w-[680px] text-sm font-bold"
-        >
-          Jorge Dias{" "}
-          <span className="font-medium opacity-60">
-            · Psicólogo · CRP 08/31462
-          </span>
-        </p>
+      <header className="border-b border-[#1b2440]/10 bg-[#f4f7fb] px-5 py-4">
+        <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-4">
+          <p style={HEAD} className="mb-0 text-sm font-bold">
+            Jorge Dias{" "}
+            <span className="font-medium opacity-60">· Psicólogo</span>
+          </p>
+          <nav
+            aria-label="Navegação da página"
+            className="hidden items-center gap-5 text-sm font-semibold md:flex"
+          >
+            <a href="#curso" className="transition-opacity hover:opacity-65">
+              O curso
+            </a>
+            <a href="#oferta" className="transition-opacity hover:opacity-65">
+              Investimento
+            </a>
+            <a
+              href="#oferta"
+              className="rounded-lg bg-[#1b2440] px-4 py-2 text-white transition-transform hover:-translate-y-0.5"
+            >
+              Ver investimento
+            </a>
+          </nav>
+        </div>
       </header>
 
       <main>
         {/* HERO */}
-        <section className="px-5 pb-14 pt-10 md:pb-20 md:pt-14">
-          <div className="mx-auto max-w-[680px]">
-            <p
-              style={HEAD}
-              className="mb-3 text-sm font-bold uppercase tracking-[0.14em] text-[#2d4fe0]"
-            >
-              Curso psicoeducativo · 27 aulas · Jorge Dias
-            </p>
-            <h1
-              style={HEAD}
-              className="mb-6 mt-0 text-[2.25rem] font-extrabold leading-[1.05] tracking-tight text-[#1b2440] md:text-[3.3rem]"
-            >
-              Entenda por que essa relação ainda ocupa espaço na sua cabeça.
-            </h1>
-            <p className="mb-6 text-[1.15rem] leading-[1.6] text-[#1b2440]/80 md:text-[1.3rem]">
-              Em <strong>Afinal, o que significa “superar” uma relação?</strong>
-              , eu mostro o que pode prender você a uma relação que fez mal — ou
-              ainda faz — e como <strong>elaborar isso no seu ritmo</strong>,
-              sem esperar desculpa ou explicação de ninguém.
-            </p>
-            <ul className="mb-7 flex flex-wrap gap-2 pl-0">
-              {facts.map(f => (
-                <li
-                  key={f}
-                  className="list-none rounded-full border border-[#1b2440]/25 bg-white px-3 py-1 text-sm font-semibold"
-                >
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <p className="mb-7 text-sm text-[#1b2440]/70">
-              <strong>Curso completo: R$ 130</strong> · pagamento à vista ou
-              parcelado, conforme as condições do checkout da Eduzz.
-            </p>
-            {VIDEO_EMBED_URL && (
-              <div className="mb-7 aspect-video w-full overflow-hidden rounded-xl bg-[#1b2440]">
-                <iframe
-                  src={VIDEO_EMBED_URL}
-                  title="Apresentação do curso"
-                  className="h-full w-full"
-                  allow="accelerometer; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
-                />
-              </div>
-            )}
-            <Cta where="hero" label="Quero acessar o curso" />
-            <Note />
-            <div className="mt-8 flex items-center gap-3 border-t border-[#1b2440]/15 pt-5">
-              <img
-                src={asset("jorge-hero-clinic-circle.webp")}
-                alt="Jorge Dias, psicólogo"
-                width={48}
-                height={48}
-                className="h-12 w-12 rounded-full object-cover"
-              />
-              <p className="mb-0 text-sm leading-snug">
-                <strong>Eu sou Jorge Dias</strong>, psicólogo (CRP 08/31462).
-                <br />
-                <span className="text-[#1b2440]/65">
-                  Mais de 4.000 atendimentos, com foco em relações difíceis,
-                  padrões de controle e sofrimento relacional.
-                </span>
+        <section className="overflow-hidden px-5 pb-16 pt-10 md:pb-24 md:pt-16">
+          <div className="mx-auto grid max-w-[1180px] items-center gap-10 md:grid-cols-[1.02fr_0.98fr] md:gap-14">
+            <div>
+              <p
+                style={HEAD}
+                className="mb-3 text-sm font-bold uppercase tracking-[0.14em] text-[#2d4fe0]"
+              >
+                Curso psicoeducativo · 27 aulas · Jorge Dias
               </p>
+              <h1
+                style={HEAD}
+                className="mb-6 mt-0 text-[2.45rem] font-extrabold leading-[1.03] tracking-tight text-[#1b2440] md:text-[4.35rem]"
+              >
+                Entenda por que essa relação ainda ocupa espaço na sua cabeça.
+              </h1>
+              <p className="mb-6 max-w-[650px] text-[1.15rem] leading-[1.6] text-[#1b2440]/80 md:text-[1.3rem]">
+                Em{" "}
+                <strong>Afinal, o que significa “superar” uma relação?</strong>,
+                eu mostro o que pode prender você a uma relação que fez mal — ou
+                ainda faz — e como <strong>elaborar isso no seu ritmo</strong>,
+                sem esperar desculpa ou explicação de ninguém.
+              </p>
+              <ul className="mb-6 flex flex-wrap gap-2 pl-0">
+                {facts.map(f => (
+                  <li
+                    key={f}
+                    className="list-none rounded-full border border-[#1b2440]/25 bg-white px-3 py-1.5 text-sm font-semibold"
+                  >
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <div className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#1b2440]/70">
+                <strong className="text-base text-[#1b2440]">
+                  Curso completo: R$ 130
+                </strong>
+                <span>·</span>
+                <span>7 dias de garantia</span>
+                <span>·</span>
+                <span>Pagamento seguro pela Eduzz</span>
+              </div>
+              {VIDEO_EMBED_URL && (
+                <div className="mb-7 aspect-video max-w-[680px] overflow-hidden rounded-2xl bg-[#1b2440] shadow-xl">
+                  <iframe
+                    src={VIDEO_EMBED_URL}
+                    title="Apresentação do curso"
+                    className="h-full w-full"
+                    allow="accelerometer; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <Cta where="hero" label="Quero acessar o curso" />
+              <Note />
+              <div className="mt-8 flex items-center gap-3 border-t border-[#1b2440]/15 pt-5">
+                <img
+                  src={asset("jorge-hero-clinic-circle.webp")}
+                  alt="Jorge Dias, psicólogo"
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 rounded-full object-cover"
+                />
+                <p className="mb-0 text-sm leading-snug">
+                  <strong>Eu sou Jorge Dias</strong>, psicólogo (CRP 08/31462).
+                  <br />
+                  <span className="text-[#1b2440]/65">
+                    Mais de 4.000 atendimentos, com foco em relações difíceis,
+                    padrões de controle e sofrimento relacional.
+                  </span>
+                </p>
+              </div>
+            </div>
+            <div className="relative order-first md:order-last">
+              <div
+                className="absolute -inset-4 -z-10 rounded-[2rem] bg-[#ffe066]/55 blur-2xl"
+                aria-hidden
+              />
+              <picture>
+                <source
+                  media="(max-width: 767px)"
+                  srcSet={asset("jorge-banner-frontal-mobile.webp")}
+                />
+                <img
+                  src={asset("jorge-banner-frontal.webp")}
+                  alt="Jorge Dias, psicólogo, em seu consultório"
+                  width={1800}
+                  height={1012}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-[360px] w-full rounded-[1.5rem] object-cover object-[52%_25%] shadow-2xl md:h-[590px]"
+                />
+              </picture>
+              <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/50 bg-white/90 p-4 shadow-lg backdrop-blur md:bottom-6 md:left-6 md:right-6">
+                <p
+                  style={HEAD}
+                  className="mb-1 text-sm font-bold text-[#2d4fe0]"
+                >
+                  A proposta do curso
+                </p>
+                <p className="mb-0 text-sm leading-[1.45] text-[#1b2440]/80">
+                  Trocar a pergunta “por que ainda penso nisso?” por perguntas
+                  que ajudam você a se mover.
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -658,7 +714,7 @@ export default function SalesLetter() {
         </Block>
 
         {/* CURSO POR DENTRO */}
-        <Block>
+        <Block id="curso">
           <H2>O curso por dentro: 7 módulos, 27 aulas</H2>
           <P>
             Em todas as aulas eu faço a mesma coisa: explico o conceito de forma
@@ -796,32 +852,28 @@ export default function SalesLetter() {
             O ser humano e a psicoterapia são complexos demais para caber
             inteiros em um curso, e eu não vou fingir o contrário. O que fiz foi
             pegar <strong>um único assunto</strong>, a relação que não sai da
-            cabeça, e abrir o caminho que costumo percorrer com quem atendo: as
-            perguntas, os cuidados e os exercícios, na ordem em que fazem
-            sentido.
+            cabeça, e organizar perguntas, cuidados e exercícios em uma
+            sequência que faça sentido.
           </P>
           <P>
-            É uma parte de um processo clínico, mas uma parte inteira, do começo
-            ao fim. Se você já faz terapia, pode levar as fichas para a sessão.
-            Se não faz, vai ter um ponto de partida seguro.
+            Este é um percurso psicoeducativo, não uma terapia e não uma
+            promessa de resultado clínico. Se você já faz terapia, pode levar as
+            fichas para a sessão. Se não faz, terá um ponto de partida
+            estruturado para refletir com mais clareza.
           </P>
         </Block>
 
         {/* AUTOR */}
         <Block tone="white">
           <picture>
-            <source
-              media="(max-width: 767px)"
-              srcSet={asset("jorge-banner-frontal-mobile.webp")}
-            />
             <img
-              src={asset("jorge-banner-frontal.webp")}
-              alt="Jorge Dias, psicólogo, pensativo"
-              width={1800}
-              height={1012}
+              src={asset("ImagemJorge2-profissional.webp")}
+              alt="Jorge Dias, psicólogo, sentado no divã do consultório"
+              width={1100}
+              height={1650}
               loading="lazy"
               decoding="async"
-              className="mb-6 h-60 w-full rounded-xl object-cover object-[75%_30%] md:h-72"
+              className="mb-6 h-60 w-full rounded-xl object-cover object-[72%_70%] md:h-72"
             />
           </picture>
           <H2>Quem está por trás do curso</H2>
@@ -855,11 +907,10 @@ export default function SalesLetter() {
         <Block tone="ink" id="oferta">
           <H2 light>Quanto custa</H2>
           <P light>
-            Eu cobro <strong className="text-white">R$ 130</strong> por uma
-            sessão de 50 minutos. O curso completo, com 27 aulas e cerca de 6
-            horas de conteúdo, custa o mesmo valor. Como um tema desses costuma
-            levar várias sessões no consultório, é como levar o percurso inteiro
-            pelo preço de uma.
+            Uma sessão individual e este curso são experiências diferentes. A
+            sessão é adaptada à história de uma pessoa; o curso é um percurso
+            psicoeducativo estruturado, com 27 aulas, exercícios e cerca de 6
+            horas de conteúdo para acessar no seu ritmo.
           </P>
           <div className="mb-6 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border border-white/25 p-4">
