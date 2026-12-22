@@ -13,6 +13,39 @@ const display = {
   fontFamily: '"League Spartan", Inter, system-ui, sans-serif',
 };
 
+const identificationCards = [
+  {
+    tag: "01 · Revisitação",
+    title: "A checagem “inofensiva”",
+    text: "Você abre a conversa antiga “só para checar uma data” e sai de lá com o humor da semana estragado.",
+  },
+  {
+    tag: "02 · Ruminação",
+    title: "O tribunal das 2h da manhã",
+    text: "Seu cérebro abre uma audiência de madrugada para julgar uma discussão de quatro meses atrás.",
+  },
+  {
+    tag: "03 · Montanha-russa",
+    title: "Tudo ao mesmo tempo",
+    text: "Você oscila entre raiva, saudade e culpa no intervalo de um único café.",
+  },
+  {
+    tag: "04 · Memória seletiva",
+    title: "O trailer editado",
+    text: "Sua mente corta os 80% de estresse e passa um looping só com os melhores momentos.",
+  },
+  {
+    tag: "05 · Culpa",
+    title: "Saiu da relação, mas não da culpa",
+    text: "Foi você quem terminou, mas a sensação de ter falhado continuou morando no apartamento.",
+  },
+  {
+    tag: "06 · Vínculo prático",
+    title: "Quando não dá para sumir",
+    text: "Ainda precisa manter contato por filhos, trabalho ou família — e cada mensagem te esgota.",
+  },
+];
+
 const modules = [
   [
     "01",
@@ -280,7 +313,7 @@ export default function SalesLetter() {
   setupPage();
   const [showBar, setShowBar] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShowBar(window.scrollY > 720);
+    const onScroll = () => setShowBar(window.scrollY > 520);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -289,7 +322,7 @@ export default function SalesLetter() {
   return (
     <div
       style={{ fontFamily: "Inter, system-ui, sans-serif" }}
-      className="min-h-screen bg-[#fffdf8] pb-20 text-[#24262b] selection:bg-[#e7c66a]"
+      className="min-h-screen scroll-smooth bg-[#fffdf8] pb-20 text-[#24262b] selection:bg-[#e7c66a]"
     >
       <header className="border-b border-[#24262b]/10 bg-[#fffdf8] px-5 py-4">
         <div className="mx-auto flex max-w-[1180px] items-center justify-between">
@@ -311,31 +344,52 @@ export default function SalesLetter() {
         <section className="bg-[#f4eee3] px-5 pb-14 pt-10 md:pb-20 md:pt-16">
           <div className="mx-auto grid max-w-[1180px] items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
             <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#e7c66a]/40 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-[#6e3b2c]">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#e7c66a]/45 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#6e3b2c]">
                 Curso online em texto · 7 módulos · 27 aulas
               </div>
+
+              {/* TÍTULO QUEBRADO EM 2 PARTES */}
               <h1
                 style={display}
-                className="mb-5 max-w-[720px] text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.02em] md:text-[4.4rem]"
+                className="mb-3 max-w-[700px] text-[2.45rem] font-extrabold leading-[1.06] tracking-[-0.02em] text-[#24262b] md:text-[4.2rem]"
               >
-                Tentar “esquecer à força” não funciona. Você precisa entender o
-                que ainda está em aberto.
+                Tentar “esquecer à força” não funciona.
               </h1>
-              <p className="mb-7 max-w-[640px] text-lg leading-[1.55] text-[#24262b]/75 md:text-xl">
-                7 módulos e 27 aulas práticas em texto para quem terminou uma
-                relação difícil, mas continua preso às mesmas perguntas.
+              <p
+                style={display}
+                className="mb-5 max-w-[660px] text-[1.45rem] font-bold leading-[1.2] tracking-[-0.01em] text-[#b4423d] md:text-[2.1rem]"
+              >
+                Você precisa entender o que ainda está em aberto.
               </p>
-              <div className="mb-7 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#24262b]/70">
-                <span>100% em texto</span>
-                <span>·</span>
-                <span>cerca de 6 horas</span>
-                <span>·</span>
-                <span>R$ 130</span>
+
+              <p className="mb-7 max-w-[620px] text-base leading-[1.6] text-[#24262b]/75 md:text-lg">
+                Um percurso direto, em texto, para quem terminou uma relação
+                difícil — mas continua preso às mesmas perguntas.
+              </p>
+
+              <div className="mb-7 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#24262b]/65">
+                <span className="rounded bg-white/70 px-2.5 py-1">
+                  100% em texto
+                </span>
+                <span className="rounded bg-white/70 px-2.5 py-1">
+                  ~6h de leitura
+                </span>
+                <span className="rounded bg-white/70 px-2.5 py-1">
+                  +20 exercícios
+                </span>
               </div>
-              <CTA where="hero" label="Acessar o curso por R$ 130">
-                Acessar o curso por R$ 130
-              </CTA>
-              <SmallPrint />
+
+              {/* BOTÃO DO HERO ROLA PARA O TEXTO, NÃO PARA O CHECKOUT */}
+              <a
+                href="#para-quem"
+                className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-lg border-2 border-[#24262b] bg-white px-6 text-center text-base font-bold text-[#24262b] shadow-[0_4px_0_#24262b] transition hover:translate-y-[2px] hover:bg-[#f7f5ef] hover:shadow-[0_2px_0_#24262b] sm:w-auto"
+              >
+                Entender como funciona <span aria-hidden>↓</span>
+              </a>
+              <p className="mt-3 text-xs leading-[1.45] text-[#24262b]/55">
+                Leia a proposta completa e veja uma amostra da aula 1 antes de
+                decidir.
+              </p>
             </div>
             <div className="relative">
               <div
@@ -366,9 +420,9 @@ export default function SalesLetter() {
           </div>
         </section>
 
-        {/* IDENTIFICAÇÃO */}
-        <Section>
-          <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-20">
+        {/* IDENTIFICAÇÃO — CARDS COM MAIS HIERARQUIA E ELEMENTOS VISUAIS */}
+        <Section id="para-quem">
+          <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
             <div>
               <span
                 style={display}
@@ -378,26 +432,38 @@ export default function SalesLetter() {
               </span>
               <h2
                 style={display}
-                className="mt-4 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] md:text-5xl"
+                className="mt-3 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] md:text-5xl"
               >
                 Quando o término acontece na prática, mas não na sua cabeça.
               </h2>
+              <p className="mt-4 text-sm leading-[1.6] text-[#24262b]/65 md:text-base">
+                Se pelo menos duas dessas cenas parecerem com a sua rotina
+                recente, este material foi desenhado para o momento que você
+                está atravessando.
+              </p>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {[
-                "Você abre a conversa antiga “só para checar uma data” e sai de lá com o humor da semana estragado.",
-                "Seu cérebro abre um tribunal interno às 2h da manhã para julgar uma discussão de quatro meses atrás.",
-                "Você oscila entre raiva, saudade e culpa no intervalo de um café.",
-                "Seu cérebro edita um trailer só com os melhores momentos e corta os 80% de estresse.",
-                "Foi você quem terminou, mas a culpa continuou morando no apartamento.",
-                "Ainda precisa manter contato por filhos, trabalho ou família — e isso te esgota.",
-              ].map(item => (
-                <div
-                  key={item}
-                  className="rounded-lg border border-[#24262b]/12 bg-[#f7f5ef] p-4 text-sm font-medium leading-[1.45]"
+            <div className="grid gap-4 sm:grid-cols-2">
+              {identificationCards.map(card => (
+                <article
+                  key={card.tag}
+                  className="rounded-xl border border-[#24262b]/12 border-l-4 border-l-[#b4423d] bg-[#f7f5ef] p-5 shadow-[4px_4px_0_rgba(36,38,43,0.06)]"
                 >
-                  {item}
-                </div>
+                  <span
+                    style={display}
+                    className="inline-block rounded bg-[#b4423d]/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#b4423d]"
+                  >
+                    {card.tag}
+                  </span>
+                  <h3
+                    style={display}
+                    className="mb-1.5 mt-2.5 text-lg font-bold leading-[1.2] text-[#24262b]"
+                  >
+                    {card.title}
+                  </h3>
+                  <p className="mb-0 text-sm leading-[1.55] text-[#24262b]/75">
+                    {card.text}
+                  </p>
+                </article>
               ))}
             </div>
           </div>
@@ -420,13 +486,13 @@ export default function SalesLetter() {
               sem resposta.
             </h2>
             <div className="mt-9 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-              <div className="rounded-lg bg-white/10 p-5 text-base font-semibold text-white">
+              <div className="rounded-lg border border-white/10 bg-white/10 p-5 text-base font-semibold text-white">
                 Será que eu exagerei?
               </div>
-              <div className="rounded-lg bg-white/10 p-5 text-base font-semibold text-white">
+              <div className="rounded-lg border border-white/10 bg-white/10 p-5 text-base font-semibold text-white">
                 Os momentos bons foram mentira?
               </div>
-              <div className="rounded-lg bg-white/10 p-5 text-base font-semibold text-white">
+              <div className="rounded-lg border border-white/10 bg-white/10 p-5 text-base font-semibold text-white">
                 Por que ainda sinto falta?
               </div>
             </div>
@@ -481,17 +547,17 @@ export default function SalesLetter() {
             ].map(([number, title, text]) => (
               <article
                 key={number}
-                className="rounded-xl border border-[#24262b]/12 bg-[#f7f5ef] p-6"
+                className="rounded-xl border border-[#24262b]/12 bg-[#f7f5ef] p-6 shadow-[4px_4px_0_rgba(36,38,43,0.06)]"
               >
                 <span
                   style={display}
-                  className="text-4xl font-extrabold text-[#b4423d]/35"
+                  className="text-4xl font-extrabold text-[#b4423d]/40"
                 >
                   {number}
                 </span>
                 <h3
                   style={display}
-                  className="mb-3 mt-6 text-2xl font-extrabold tracking-[-0.01em]"
+                  className="mb-3 mt-5 text-2xl font-extrabold tracking-[-0.01em]"
                 >
                   {title}
                 </h3>
@@ -537,10 +603,10 @@ export default function SalesLetter() {
                 Por que os momentos bons pareciam tão verdadeiros? Por que você
                 ficou? Por que ainda sente falta?
               </p>
-              <div className="rounded-lg bg-[#f4eee3] p-5">
+              <div className="rounded-lg border-l-4 border-[#b4423d] bg-[#f4eee3] p-5">
                 <p
                   style={display}
-                  className="mb-2 text-sm font-bold uppercase tracking-[0.08em]"
+                  className="mb-2 text-xs font-bold uppercase tracking-[0.08em] text-[#6e3b2c]"
                 >
                   Uma pergunta da aula
                 </p>
@@ -595,7 +661,7 @@ export default function SalesLetter() {
                 <summary className="flex cursor-pointer list-none items-center gap-4">
                   <span
                     style={display}
-                    className="text-sm font-extrabold text-[#b4423d]"
+                    className="rounded bg-[#b4423d]/10 px-2 py-0.5 text-sm font-extrabold text-[#b4423d]"
                   >
                     {number}
                   </span>
@@ -609,7 +675,7 @@ export default function SalesLetter() {
                     +
                   </span>
                 </summary>
-                <p className="mb-0 ml-9 mt-4 border-t border-[#24262b]/10 pt-4 text-sm leading-[1.5] text-[#24262b]/65">
+                <p className="mb-0 ml-11 mt-4 border-t border-[#24262b]/10 pt-4 text-sm leading-[1.5] text-[#24262b]/65">
                   {description}
                 </p>
               </details>
@@ -627,7 +693,7 @@ export default function SalesLetter() {
               height={1875}
               loading="lazy"
               decoding="async"
-              className="h-[360px] w-full rounded-xl object-cover object-top md:h-[430px]"
+              className="h-[360px] w-full rounded-xl object-cover object-top shadow-[8px_8px_0_#24262b] md:h-[430px]"
             />
             <div>
               <span
@@ -649,7 +715,7 @@ export default function SalesLetter() {
                 diz: “eu sei que me fez mal, mas não consigo parar de pensar
                 nisso”.
               </p>
-              <div className="mt-6 rounded-lg border-l-4 border-[#b4423d] bg-white/60 px-5 py-4 text-sm font-medium leading-[1.55]">
+              <div className="mt-6 rounded-lg border-l-4 border-[#b4423d] bg-white/70 px-5 py-4 text-sm font-medium leading-[1.55]">
                 Curso psicoeducativo. Não substitui terapia e não diagnostica a
                 outra pessoa.
               </div>
@@ -771,7 +837,10 @@ export default function SalesLetter() {
 
         <section className="bg-[#ead6c8] px-5 py-9">
           <div className="mx-auto max-w-[1080px] text-sm leading-[1.6] text-[#24262b]/75">
-            <p style={display} className="mb-2 text-base font-bold text-[#24262b]">
+            <p
+              style={display}
+              className="mb-2 text-base font-bold text-[#24262b]"
+            >
               Se existe risco, a sua segurança vem primeiro
             </p>
             <p className="mb-0">
