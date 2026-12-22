@@ -2,34 +2,30 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "wouter";
 
 /* ------------------------------------------------------------------ */
-/* CONFIGURAÇÃO — preencha quando tiver os dados                       */
+/* CONFIGURAÇÃO                                                        */
 /* ------------------------------------------------------------------ */
-const CHECKOUT_URL = ""; // URL do checkout da Eduzz. Vazio = CTA em modo de pré-lançamento
-const VIDEO_EMBED_URL = ""; // ex.: "https://www.youtube.com/embed/XXXX". Vazio = bloco oculto
-const PHOTO_COUCH = "jorge-divan-banner-clean.webp"; // imagem disponível em client/public
-const GTM_ID = ""; // ex.: "GTM-XXXXXXX" — prefira centralizar Ads/Analytics no GTM
-const GOOGLE_ADS_ID = ""; // ex.: "AW-XXXXXXXXXX" — use apenas se não for configurado pelo GTM
+const CHECKOUT_URL = ""; // URL do checkout da Eduzz
+const VIDEO_EMBED_URL = ""; // Vídeo opcional da campanha
+const GTM_ID = ""; // Ex.: GTM-XXXXXXX
+const GOOGLE_ADS_ID = ""; // Ex.: AW-XXXXXXXXXX
 const SITE_URL =
-  "https://www.psicoterapeutajorgedias.online/superar-uma-relacao"; // URL pública canônica
-
-// Preencha somente com depoimentos reais, autorizados e, se necessário, anonimizados.
-const TESTIMONIALS: { text: string; name: string }[] = [];
+  "https://www.psicoterapeutajorgedias.online/superar-uma-relacao";
 
 const base = (import.meta as any).env?.BASE_URL ?? "/";
 const asset = (file: string) => `${base}${file}`;
 
-const INK = "text-[#1b2440]";
+const INK = "text-[#242321]";
 const HEAD = { fontFamily: '"Bricolage Grotesque", system-ui, sans-serif' };
 const BODY = { fontFamily: '"Source Serif 4", Georgia, serif' };
 
 /* ------------------------------------------------------------------ */
-/* CONTEÚDO                                                            */
+/* CONTEÚDO DO PRODUTO                                                 */
 /* ------------------------------------------------------------------ */
 const facts = [
   "27 aulas em texto",
-  "cerca de 6 horas de conteúdo",
-  "mais de 20 fichas e exercícios",
-  "acesso após confirmação",
+  "cerca de 6 horas",
+  "mais de 20 exercícios",
+  "acesso pela AlpaClass",
 ];
 
 const modules: [string, string, string[]][] = [
@@ -38,7 +34,7 @@ const modules: [string, string, string[]][] = [
     "2 aulas · 15 min",
     [
       "Como usar o curso com segurança e o que ele não é",
-      "Quando a reflexão deve esperar (e para quem procurar)",
+      "Quando a reflexão deve esperar e quem procurar",
     ],
   ],
   [
@@ -46,7 +42,7 @@ const modules: [string, string, string[]][] = [
     "4 aulas · 36 min",
     [
       "Pensar na relação não é o mesmo que querer voltar",
-      "Contato necessário (filhos, trabalho, família) não é intimidade",
+      "Contato necessário não é intimidade",
       "A Roda da Saudade: de que exatamente você sente falta",
       "Rótulos como “narcisista”: quando ajudam e quando prendem",
     ],
@@ -65,9 +61,9 @@ const modules: [string, string, string[]][] = [
     "Quando a relação fica difícil de compreender",
     "5 aulas · 2 h",
     [
-      "Carinho que vai e volta: o vai e vem entre proximidade e distância",
+      "Carinho que vai e volta",
       "Quando o alívio parece amor",
-      "Discordar não é invalidar: como reconhecer um padrão de invalidação",
+      "Discordar não é invalidar",
       "Sacrifícios, cobranças e limites",
       "Um mapa para observar sem diagnosticar ninguém",
     ],
@@ -78,7 +74,7 @@ const modules: [string, string, string[]][] = [
     [
       "Reconhecer o dano sem exigir perfeição de você",
       "Lembranças boas e responsabilidades diferentes",
-      "Rótulos, comportamentos e os limites do diagnóstico",
+      "Rótulos, comportamentos e limites do diagnóstico",
       "Segurança e próximos passos",
     ],
   ],
@@ -88,7 +84,7 @@ const modules: [string, string, string[]][] = [
     [
       "Compreender sem justificar",
       "O que você esperava encontrar",
-      "Como observar os próprios comportamentos sem se condenar",
+      "Observar seus comportamentos sem se condenar",
       "O que é responsabilidade sua hoje",
     ],
   ],
@@ -96,9 +92,9 @@ const modules: [string, string, string[]][] = [
     "Encerrar não é descobrir tudo sobre o outro",
     "4 aulas · 54 min",
     [
-      "O fim da relação não depende de confissão",
+      "O fim não depende de uma confissão",
       "Elaborar é diferente de ruminar",
-      "Como construir a sua própria régua",
+      "Construir a sua própria régua",
       "O que fica, o que termina e o que começa",
     ],
   ],
@@ -115,66 +111,40 @@ const forWho = [
 const faqs = [
   [
     "Isso substitui terapia?",
-    "Não, e eu não quero que substitua. É um curso de psicoeducação. Algumas perguntas rendem mais dentro de um processo terapêutico, e eu aviso quais.",
+    "Não. É um curso de psicoeducação. Algumas perguntas rendem mais dentro de um processo terapêutico, e o material indica seus próprios limites.",
   ],
   [
     "Serve se eu ainda estou na relação?",
-    "Serve, desde que não haja ameaça, violência, perseguição ou medo de retaliação. Se houver, a prioridade é a sua segurança, e o Módulo 0 explica como agir.",
+    "Pode servir, desde que não haja ameaça, violência, perseguição ou medo de retaliação. Se houver risco, a prioridade é a sua segurança e a busca de apoio adequado.",
   ],
   [
     "Fui eu quem terminou. Serve?",
-    "Serve. Quem termina também carrega a relação na cabeça, muitas vezes com mais culpa.",
+    "Serve. Quem termina também pode carregar culpa, dúvida e a relação na cabeça — às vezes justamente por ter tomado a decisão.",
   ],
   [
     "É um teste para saber se meu ex é narcisista?",
-    "Não. Ninguém diagnostica outra pessoa lendo um texto, nem eu. Eu ensino a observar comportamentos e efeitos, o que costuma ajudar mais do que um rótulo.",
-  ],
-  [
-    "Serve só para relação amorosa?",
-    "O foco é a relação amorosa, mas os conceitos também ajudam em vínculos familiares e de trabalho, e há exemplos desses contextos. Vale para qualquer pessoa, em relações com qualquer gênero.",
+    "Não. O curso não diagnostica ninguém. Ele ensina a observar comportamentos, efeitos e padrões, o que costuma ser mais útil do que procurar um rótulo.",
   ],
   [
     "Quanto tempo leva?",
-    "São 27 aulas, de 5 a 30 minutos cada, cerca de 6 horas somando leitura e exercícios. Dá para fazer aos poucos, no seu ritmo.",
+    "São 27 aulas, de 5 a 30 minutos, com cerca de 6 horas somando leitura e exercícios. Você pode fazer aos poucos, no seu ritmo.",
   ],
   [
-    "Preciso fazer todos os exercícios?",
-    "Não. São convites, e eu digo quando é melhor pular ou pausar. Você escolhe o que fazer.",
-  ],
-  [
-    "Como eu acesso?",
-    "Depois da confirmação do pagamento, você recebe as orientações de acesso à área de membros da AlpaClass, pelo celular ou computador. O prazo pode variar conforme o meio de pagamento.",
+    "Como recebo o acesso?",
+    "Depois da confirmação do pagamento, você recebe as orientações para acessar a área de membros da AlpaClass pelo celular ou computador. O prazo pode variar conforme o meio de pagamento.",
   ],
   [
     "E se eu não gostar?",
-    "Você tem 7 dias para conhecer o material. Se decidir que ele não é adequado para você, solicite o reembolso pelos canais e dentro das condições informadas pela Eduzz.",
+    "Você tem 7 dias para conhecer o material. Se ele não for adequado para você, solicite o reembolso pelos canais e dentro das condições informadas pela Eduzz.",
   ],
   [
     "Pode mexer com emoções difíceis?",
-    "Pode. Vá no seu ritmo, pare quando precisar e, se algo desorganizar, procure um profissional de confiança.",
+    "Pode. Vá no seu ritmo, pare quando precisar e procure um profissional de confiança se o conteúdo desorganizar você.",
   ],
 ];
 
-function Checks({ items }: { items: ReactNode[] }) {
-  return (
-    <ul className="mb-6 space-y-3 pl-0">
-      {items.map((t, i) => (
-        <li
-          key={i}
-          className="flex list-none gap-3 text-[1.05rem] leading-[1.6]"
-        >
-          <span aria-hidden className="mt-0.5 font-bold text-[#2d4fe0]">
-            ✓
-          </span>
-          <span>{t}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /* ------------------------------------------------------------------ */
-/* RASTREAMENTO (só ativa se os IDs forem preenchidos)                 */
+/* METADADOS, SCHEMA E RASTREAMENTO                                    */
 /* ------------------------------------------------------------------ */
 function track(event: string, params: Record<string, unknown> = {}) {
   const w = window as any;
@@ -229,33 +199,30 @@ function useSetup() {
       "Afinal, o que significa “superar” uma relação? | Curso com Jorge Dias";
     setMeta(
       "description",
-      "Curso psicoeducativo com 27 aulas e exercícios para compreender saudade, culpa, ruminação, controle, responsabilidade e encerramento após uma relação difícil."
+      "Um curso psicoeducativo para entender por que uma relação continua ocupando espaço na sua cabeça e começar a elaborar essa história no seu ritmo."
     );
-    // Se esta for uma página exclusiva de campanha e não quiser indexação, altere para noindex.
     setMeta("robots", "index, follow");
 
-    if (SITE_URL) {
-      let canonical = document.querySelector(
-        'link[rel="canonical"]'
-      ) as HTMLLinkElement | null;
-      if (!canonical) {
-        canonical = document.createElement("link");
-        canonical.rel = "canonical";
-        document.head.appendChild(canonical);
-      }
-      canonical.href = SITE_URL;
+    let canonical = document.querySelector(
+      'link[rel="canonical"]'
+    ) as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
     }
+    canonical.href = SITE_URL;
 
     setPropertyMeta(
       "og:title",
-      "Afinal, o que significa “superar” uma relação?"
+      "Não conseguir esquecer não significa que você quer voltar"
     );
     setPropertyMeta(
       "og:description",
-      "Um curso psicoeducativo para compreender por que uma relação continua ocupando espaço na mente."
+      "Um curso psicoeducativo para entender o que ainda mantém uma relação ativa dentro da sua cabeça."
     );
     setPropertyMeta("og:type", "website");
-    if (SITE_URL) setPropertyMeta("og:url", SITE_URL);
+    setPropertyMeta("og:url", SITE_URL);
     setPropertyMeta("og:image", `${base}jorge-banner-frontal.webp`);
     setMeta("twitter:card", "summary_large_image");
 
@@ -272,6 +239,7 @@ function useSetup() {
         document.head.appendChild(link);
       }
     });
+
     if (!document.getElementById("sales-letter-fonts")) {
       const font = document.createElement("link");
       font.id = "sales-letter-fonts";
@@ -289,13 +257,13 @@ function useSetup() {
         "Curso psicoeducativo com 27 aulas e exercícios para compreender relações difíceis, ruminação, culpa, limites e elaboração.",
       provider: { "@type": "Person", name: "Jorge Dias" },
       inLanguage: "pt-BR",
+      url: SITE_URL,
       offers: {
         "@type": "Offer",
         price: "130",
         priceCurrency: "BRL",
         availability: "https://schema.org/InStock",
       },
-      ...(SITE_URL ? { url: SITE_URL } : {}),
     });
     addJsonLd("sales-letter-faq-schema", {
       "@context": "https://schema.org",
@@ -342,17 +310,18 @@ function Cta({
   label?: string;
   className?: string;
 }) {
-  const cls = `inline-flex w-full items-center justify-center rounded-xl px-7 py-4 text-center text-base font-bold leading-tight transition focus:outline-none focus-visible:ring-4 focus-visible:ring-[#ffe066] sm:w-auto ${className}`;
+  const cls = `inline-flex w-full items-center justify-center rounded-lg px-7 py-4 text-center text-base font-bold leading-tight transition focus:outline-none focus-visible:ring-4 focus-visible:ring-[#e9c46a] sm:w-auto ${className}`;
   if (!CHECKOUT_URL) {
     return (
       <button
         type="button"
         disabled
         aria-disabled="true"
+        title="O checkout ainda está sendo configurado"
         style={HEAD}
-        className={`${cls} cursor-not-allowed bg-[#1b2440]/15 text-[#1b2440]/55`}
+        className={`${cls} cursor-not-allowed bg-[#242321]/15 text-[#242321]/55`}
       >
-        Disponível em breve
+        Checkout em configuração
       </button>
     );
   }
@@ -369,40 +338,44 @@ function Cta({
           currency: "BRL",
         });
       }}
-      className={`${cls} bg-[#2d4fe0] text-white shadow-[0_6px_0_#16286f] hover:translate-y-[2px] hover:shadow-[0_4px_0_#16286f]`}
+      className={`${cls} bg-[#9b3d3d] text-white shadow-[0_4px_0_#682929] hover:translate-y-[2px] hover:shadow-[0_2px_0_#682929]`}
     >
       {label}
     </a>
   );
 }
 
-function Note() {
+function TrustNote() {
   return (
-    <p className="mt-4 text-sm text-[#1b2440]/65">
-      Acesso após a confirmação do pagamento · garantia de 7 dias · pagamento
+    <p className="mt-3 text-sm leading-[1.5] text-[#242321]/65">
+      Acesso após confirmação do pagamento · garantia de 7 dias · pagamento
       seguro pela Eduzz
     </p>
   );
 }
 
-function Block({
+function Section({
   children,
   tone = "paper",
   id,
+  className = "",
 }: {
   children: ReactNode;
-  tone?: "paper" | "white" | "ink";
+  tone?: "paper" | "white" | "dark" | "sand";
   id?: string;
+  className?: string;
 }) {
   const bg =
-    tone === "ink"
-      ? "bg-[#1b2440] text-[#f4f7fb]"
+    tone === "dark"
+      ? "bg-[#242321] text-[#fffaf2]"
       : tone === "white"
         ? "bg-white"
-        : "bg-[#f4f7fb]";
+        : tone === "sand"
+          ? "bg-[#f1e6d3]"
+          : "bg-[#fffaf2]";
   return (
-    <section id={id} className={`${bg} px-5 py-14 md:py-20`}>
-      <div className="mx-auto max-w-[760px]">{children}</div>
+    <section id={id} className={`${bg} px-5 py-16 md:py-24 ${className}`}>
+      <div className="mx-auto max-w-[980px]">{children}</div>
     </section>
   );
 }
@@ -410,30 +383,44 @@ function Block({
 function H2({
   children,
   light = false,
+  eyebrow,
 }: {
   children: ReactNode;
   light?: boolean;
+  eyebrow?: string;
 }) {
   return (
-    <h2
-      style={HEAD}
-      className={`mb-6 mt-0 text-[1.8rem] font-extrabold leading-[1.1] tracking-tight md:text-[2.4rem] ${light ? "text-white" : INK}`}
-    >
-      {children}
-    </h2>
+    <>
+      {eyebrow && (
+        <p
+          style={HEAD}
+          className={`mb-3 text-xs font-extrabold uppercase tracking-[0.16em] ${light ? "text-[#e9c46a]" : "text-[#9b3d3d]"}`}
+        >
+          {eyebrow}
+        </p>
+      )}
+      <h2
+        style={HEAD}
+        className={`mb-7 mt-0 max-w-[780px] text-[2rem] font-extrabold leading-[1.05] tracking-tight md:text-[3.25rem] ${light ? "text-white" : INK}`}
+      >
+        {children}
+      </h2>
+    </>
   );
 }
 
 function P({
   children,
   light = false,
+  className = "",
 }: {
   children: ReactNode;
   light?: boolean;
+  className?: string;
 }) {
   return (
     <p
-      className={`mb-5 text-[1.075rem] leading-[1.75] md:text-[1.15rem] ${light ? "text-[#f4f7fb]/90" : "text-[#1b2440]/90"}`}
+      className={`mb-5 max-w-[720px] text-[1.08rem] leading-[1.7] md:text-[1.18rem] ${light ? "text-[#fffaf2]/90" : "text-[#242321]/90"} ${className}`}
     >
       {children}
     </p>
@@ -442,9 +429,30 @@ function P({
 
 function Mark({ children }: { children: ReactNode }) {
   return (
-    <mark className="bg-[linear-gradient(transparent_58%,#ffe066_58%)] px-0.5 text-inherit">
+    <mark className="bg-[linear-gradient(transparent_58%,#e9c46a_58%)] px-0.5 text-inherit">
       {children}
     </mark>
+  );
+}
+
+function CheckList({ items }: { items: ReactNode[] }) {
+  return (
+    <ul className="mb-7 space-y-3 pl-0">
+      {items.map((item, index) => (
+        <li
+          key={index}
+          className="flex list-none gap-3 text-[1.04rem] leading-[1.55] md:text-[1.1rem]"
+        >
+          <span
+            aria-hidden
+            className="mt-0.5 shrink-0 font-bold text-[#9b3d3d]"
+          >
+            ✓
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -456,7 +464,7 @@ export default function SalesLetter() {
   const [showBar, setShowBar] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShowBar(window.scrollY > 700);
+    const onScroll = () => setShowBar(window.scrollY > 760);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -465,104 +473,81 @@ export default function SalesLetter() {
   return (
     <div
       style={BODY}
-      className={`min-h-screen bg-[#f4f7fb] pb-24 ${INK} selection:bg-[#ffe066]`}
+      className={`min-h-screen bg-[#fffaf2] pb-20 ${INK} selection:bg-[#e9c46a]`}
     >
-      {/* TOPO */}
-      <header className="border-b border-[#1b2440]/10 bg-[#f4f7fb] px-5 py-4">
-        <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-4">
-          <p style={HEAD} className="mb-0 text-sm font-bold">
-            Jorge Dias{" "}
-            <span className="font-medium opacity-60">· Psicólogo</span>
-          </p>
-          <nav
-            aria-label="Navegação da página"
-            className="hidden items-center gap-5 text-sm font-semibold md:flex"
+      {/* BARRA DE CONTEXTO */}
+      <header className="border-b border-[#242321]/10 bg-[#fffaf2] px-5 py-4">
+        <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-5">
+          <p
+            style={HEAD}
+            className="mb-0 text-sm font-extrabold tracking-tight"
           >
-            <a href="#curso" className="transition-opacity hover:opacity-65">
-              O curso
-            </a>
-            <a href="#oferta" className="transition-opacity hover:opacity-65">
-              Investimento
-            </a>
-            <a
-              href="#oferta"
-              className="rounded-lg bg-[#1b2440] px-4 py-2 text-white transition-transform hover:-translate-y-0.5"
-            >
-              Ver investimento
-            </a>
-          </nav>
+            Afinal, o que significa “superar” uma relação?
+          </p>
+          <a
+            href="#amostra"
+            className="hidden text-sm font-bold text-[#9b3d3d] underline decoration-[#e9c46a] decoration-2 underline-offset-4 md:inline"
+          >
+            Leia um trecho do curso
+          </a>
         </div>
       </header>
 
       <main>
-        {/* HERO */}
-        <section className="overflow-hidden px-5 pb-16 pt-10 md:pb-24 md:pt-16">
-          <div className="mx-auto grid max-w-[1180px] items-center gap-10 md:grid-cols-[1.02fr_0.98fr] md:gap-14">
+        {/* HERO: A PROMESSA VEM ANTES DA FOTO */}
+        <section className="overflow-hidden border-b border-[#242321]/10 bg-[#fffaf2] px-5 pb-16 pt-12 md:pb-24 md:pt-20">
+          <div className="mx-auto grid max-w-[1180px] items-center gap-12 md:grid-cols-[1.12fr_0.88fr] md:gap-16">
             <div>
               <p
                 style={HEAD}
-                className="mb-3 text-sm font-bold uppercase tracking-[0.14em] text-[#2d4fe0]"
+                className="mb-4 text-xs font-extrabold uppercase tracking-[0.16em] text-[#9b3d3d] md:text-sm"
               >
-                Para quem terminou, mas ainda não saiu da história
+                Para quem terminou — mas a cabeça abriu uma investigação
               </p>
               <h1
                 style={HEAD}
-                className="mb-6 mt-0 text-[2.45rem] font-extrabold leading-[1.03] tracking-tight text-[#1b2440] md:text-[4.35rem]"
+                className="mb-6 mt-0 max-w-[720px] text-[2.7rem] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#242321] md:text-[5rem]"
               >
-                Superar não é esquecer. É entender o que ainda te prende.
+                Não conseguir esquecer não significa que você quer voltar.
               </h1>
-              <p className="mb-6 max-w-[650px] text-[1.15rem] leading-[1.6] text-[#1b2440]/80 md:text-[1.3rem]">
-                Se você continua revisitando conversas, procurando uma
-                explicação ou se perguntando por que ainda sente falta, o curso{" "}
-                <strong>Afinal, o que significa “superar” uma relação?</strong>,
-                conduz você por um percurso psicoeducativo para compreender o
-                que aconteceu e <strong>elaborar isso no seu ritmo</strong>, sem
-                depender de uma desculpa ou explicação da outra pessoa.
+              <p className="mb-7 max-w-[680px] text-[1.22rem] leading-[1.55] text-[#242321]/80 md:text-[1.42rem]">
+                Talvez você só esteja tentando entender uma história que
+                terminou por fora, mas ainda está aberta por dentro.
               </p>
-              <ul className="mb-6 flex flex-wrap gap-2 pl-0">
-                {facts.map(f => (
-                  <li
-                    key={f}
-                    className="list-none rounded-full border border-[#1b2440]/25 bg-white px-3 py-1.5 text-sm font-semibold"
-                  >
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <div className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#1b2440]/70">
-                <strong className="text-base text-[#1b2440]">
-                  Curso completo: R$ 130
-                </strong>
-                <span>·</span>
-                <span>7 dias de garantia</span>
-                <span>·</span>
-                <span>Pagamento seguro pela Eduzz</span>
+              <div className="mb-8 max-w-[680px] rounded-r-xl border-l-4 border-[#e9c46a] bg-[#f1e6d3]/65 px-5 py-4">
+                <p className="mb-0 text-[1.03rem] leading-[1.6] text-[#242321]/85 md:text-[1.1rem]">
+                  Em{" "}
+                  <strong>
+                    Afinal, o que significa “superar” uma relação?
+                  </strong>
+                  , você vai investigar o que ainda mantém essa relação ativa na
+                  sua cabeça — sem depender de uma explicação da outra pessoa e
+                  sem transformar o curso em terapia.
+                </p>
               </div>
-              {VIDEO_EMBED_URL && (
-                <div className="mb-7 aspect-video max-w-[680px] overflow-hidden rounded-2xl bg-[#1b2440] shadow-xl">
-                  <iframe
-                    src={VIDEO_EMBED_URL}
-                    title="Apresentação do curso"
-                    className="h-full w-full"
-                    allow="accelerometer; encrypted-media; picture-in-picture"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                </div>
-              )}
-              <Cta where="hero" label="Quero acessar o curso" />
-              <Note />
-              <p className="mt-6 border-t border-[#1b2440]/15 pt-5 text-sm leading-[1.55] text-[#1b2440]/70">
-                Criado por{" "}
-                <strong className="text-[#1b2440]">Jorge Dias</strong>,
-                psicólogo (CRP 08/31462), com mais de 4.000 atendimentos.
-              </p>
+              <div className="mb-7 flex flex-wrap gap-2">
+                {facts.map(fact => (
+                  <span
+                    key={fact}
+                    className="rounded-full border border-[#242321]/20 bg-white px-3 py-1.5 text-sm font-semibold"
+                  >
+                    {fact}
+                  </span>
+                ))}
+              </div>
+              <div className="mb-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <strong style={HEAD} className="text-2xl font-extrabold">
+                  R$ 130
+                </strong>
+                <span className="text-sm text-[#242321]/65">
+                  à vista ou parcelado no checkout da Eduzz
+                </span>
+              </div>
+              <Cta where="hero" label="Quero entender o que ainda me prende" />
+              <TrustNote />
             </div>
-            <figure className="relative order-last m-0 md:order-last">
-              <div
-                className="absolute -inset-4 -z-10 rounded-[2rem] bg-[#ffe066]/55 blur-2xl"
-                aria-hidden
-              />
+
+            <figure className="order-last m-0 md:order-last">
               <picture>
                 <source
                   media="(max-width: 767px)"
@@ -570,472 +555,475 @@ export default function SalesLetter() {
                 />
                 <img
                   src={asset("jorge-banner-frontal.webp")}
-                  alt="Jorge Dias, psicólogo, em seu consultório"
+                  alt="Jorge Dias, psicólogo e autor do curso"
                   width={1800}
                   height={1012}
                   fetchPriority="high"
                   decoding="async"
-                  className="h-[360px] w-full rounded-[1.5rem] object-cover object-[52%_25%] shadow-2xl md:h-[590px]"
+                  className="h-[330px] w-full rounded-2xl object-cover object-[52%_25%] shadow-[12px_12px_0_#e9c46a] md:h-[520px]"
                 />
               </picture>
-              <figcaption className="mt-3 text-center text-sm text-[#1b2440]/65">
-                Jorge Dias · Psicólogo e autor do curso
+              <figcaption className="mt-4 flex items-start gap-3 text-sm leading-[1.45] text-[#242321]/65">
+                <span className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-[#9b3d3d]" />
+                <span>
+                  <strong className="text-[#242321]">Jorge Dias</strong> ·
+                  psicólogo (CRP 08/31462), com mais de 4.000 atendimentos.
+                </span>
               </figcaption>
             </figure>
           </div>
         </section>
 
         {/* IDENTIFICAÇÃO */}
-        <Block tone="white">
-          <H2>Já faz um tempo. E mesmo assim:</H2>
-          <ul className="mb-7 space-y-3 pl-0">
+        <Section tone="white">
+          <H2 eyebrow="Talvez você reconheça esta cena">
+            Você não quer necessariamente a pessoa de volta. Talvez queira uma
+            resposta.
+          </H2>
+          <div className="grid gap-3 md:grid-cols-2">
             {[
-              "você abre uma conversa antiga “só pra ver uma coisa”;",
-              "ensaia no chuveiro a resposta perfeita que nunca vai dar;",
-              "sente raiva de manhã e saudade à noite, e às vezes as duas juntas;",
-              "se pergunta se o problema era a relação ou era você.",
-            ].map(t => (
-              <li
-                key={t}
-                className="list-none border-l-4 border-[#ffe066] pl-4 text-[1.075rem] leading-[1.65] md:text-[1.15rem]"
+              "Você abre uma conversa antiga “só para ver uma coisa”.",
+              "Sente raiva de manhã e saudade à noite — às vezes as duas juntas.",
+              "Repassa a última discussão como se, desta vez, fosse encontrar a fala perfeita.",
+              "Não sabe se sente falta da pessoa, da rotina, do futuro ou de quem você era.",
+              "Foi você quem terminou, mas a culpa não terminou junto.",
+              "Ainda existe contato por causa de filhos, trabalho ou família.",
+            ].map(item => (
+              <div
+                key={item}
+                className="rounded-lg border border-[#242321]/12 bg-[#fffaf2] p-4 text-[1.04rem] leading-[1.5]"
               >
-                {t}
-              </li>
+                {item}
+              </div>
             ))}
-          </ul>
-          <P>
-            Aí alguém, com a melhor das intenções, diz:{" "}
-            <em>“Você precisa superar.”</em> Como se superar fosse apertar um
-            botão. Como se a cabeça tivesse a função “excluir contato” (spoiler:
-            não tem).
+          </div>
+          <P className="mt-8">
+            Aí alguém diz, com a melhor das intenções:{" "}
+            <em>“você precisa superar”.</em> Como se superar fosse apertar um
+            botão. Como se a cabeça tivesse a função{" "}
+            <strong>“excluir contato”</strong>. Não tem.
           </P>
           <P>
-            Eu escuto isso quase toda semana no consultório. E a primeira coisa
-            que digo é: <Mark>não tem nada de errado com você.</Mark> O que
-            existe é uma explicação, e ela é bem menos dramática do que parece.
+            Isso não significa que há algo errado com você. Pode significar
+            apenas que existe uma pergunta importante ainda tentando ser
+            respondida.
           </P>
-        </Block>
+        </Section>
 
-        {/* MECANISMO */}
-        <Block>
-          <H2>A relação virou uma aba que não termina de carregar</H2>
-          <div className="mb-8 border-b border-[#1b2440]/25">
-            <div className="flex w-fit max-w-full items-center gap-3 rounded-t-xl border border-b-0 border-[#1b2440]/25 bg-white px-4 py-3">
-              <span
-                aria-hidden
-                className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-[#2d4fe0] border-t-transparent motion-reduce:animate-none"
-              />
-              <span className="truncate text-sm">
-                o_que_aconteceu_de_verdade — carregando…
+        {/* MECANISMO ÚNICO */}
+        <Section tone="paper">
+          <H2 eyebrow="O mecanismo por trás da ruminação">
+            Você pode não estar preso à pessoa. Pode estar preso à pergunta.
+          </H2>
+          <div className="mb-8 max-w-[720px] overflow-hidden rounded-xl border border-[#242321]/15 bg-white shadow-sm">
+            <div className="flex items-center gap-3 border-b border-[#242321]/10 bg-[#242321] px-5 py-4 text-white">
+              <span className="h-3 w-3 rounded-full bg-[#e9c46a]" aria-hidden />
+              <span className="h-3 w-3 rounded-full bg-[#c86b55]" aria-hidden />
+              <span className="h-3 w-3 rounded-full bg-[#8aa48a]" aria-hidden />
+              <span className="ml-2 truncate text-sm text-white/75">
+                o_que_aconteceu_de_verdade — ainda aberto
               </span>
-              <span aria-hidden className="text-[#1b2440]/40">
-                ×
-              </span>
+            </div>
+            <div className="space-y-3 p-5 text-[1.05rem] leading-[1.55] md:p-7 md:text-[1.15rem]">
+              <p className="mb-0">Qual das duas versões era a verdadeira?</p>
+              <p className="mb-0">Eu exagerei?</p>
+              <p className="mb-0">
+                Por que os momentos bons pareciam tão reais?
+              </p>
+              <p className="mb-0">Por que eu fiquei?</p>
+              <p className="mb-0">
+                Será que essa pessoa algum dia vai reconhecer o que fez?
+              </p>
             </div>
           </div>
           <P>
-            Você já fechou a janela: bloqueou, mudou a rotina, seguiu em frente.
-            Mas ficou uma aba aberta, com aquele ícone girando.
+            Ninguém esquece aquilo que ainda está investigando. Por isso, dizer
+            apenas <em>“corta o contato e segue em frente”</em> pode não
+            responder ao que a sua cabeça está tentando organizar.
           </P>
           <P>
-            Na minha experiência clínica, o que mantém essa aba aberta quase
-            nunca é só saudade. É <strong>pergunta sem resposta</strong>: qual
-            das duas versões era a verdadeira? Eu exagerei? Será que um dia essa
-            pessoa vai reconhecer o que fez? Enquanto a história não fecha, a
-            cabeça continua clicando em “recarregar”.
+            O curso não ensina a apagar ninguém. Ele ensina a investigar direito
+            o que está dentro dessa aba — e o que fazer com isso.
           </P>
-          <P>
-            Por isso “esquece” não funciona: ninguém esquece o que ainda está
-            investigando. E por isso este curso não ensina a apagar ninguém. Eu
-            te mostro como <Mark>investigar direito</Mark> o que está dentro
-            dessa aba, a partir de perguntas que também aparecem no consultório,
-            sem transformar o curso em terapia.
-          </P>
-        </Block>
+        </Section>
 
-        {/* O QUE VOCÊ LEVA */}
-        <Block tone="white">
-          <H2>O que você leva deste curso</H2>
-          <Checks
-            items={[
-              <>
-                <strong>Descobrir de que você sente falta:</strong> da pessoa,
-                da rotina, do futuro que imaginou ou de quem você era na
-                relação.
-              </>,
-              <>
-                <strong>
-                  Separar o que é conflito, desgaste, controle, invalidação,
-                  abuso e risco,
-                </strong>{" "}
-                com um mapa de observação (sem diagnosticar ninguém).
-              </>,
-              <>
-                <strong>Reconhecer o que te machucou</strong> sem precisar ser
-                perfeito e sem reduzir tudo a vilão e vítima.
-              </>,
-              <>
-                <strong>Olhar a sua parte sem se culpar:</strong> a
-                responsabilidade do outro, a sua naquela época e a sua hoje.
-              </>,
-              <>
-                <strong>Diferenciar elaborar de ruminar,</strong> e perceber
-                quando o pensamento avançou ou só deu mais uma volta.
-              </>,
-              <>
-                <strong>Fechar a história sem confissão:</strong> sem esperar
-                desculpa nem explicação, inclusive quando ainda existe contato
-                por causa de filhos, trabalho ou família.
-              </>,
-            ]}
-          />
-          <Cta where="levar" label="Quero começar no meu ritmo" />
-          <Note />
-        </Block>
+        {/* CONTRASTE */}
+        <Section tone="dark">
+          <H2 light eyebrow="O curso não manda você esquecer">
+            Ele troca conselhos genéricos por perguntas melhores.
+          </H2>
+          <div className="grid gap-3 md:grid-cols-2">
+            {[
+              [
+                "“Você precisa esquecer.”",
+                "Diferenciar lembrar, elaborar e ruminar.",
+              ],
+              [
+                "“Corta o contato e segue.”",
+                "Entender o que o contato ainda representa — quando ele é necessário ou inevitável.",
+              ],
+              [
+                "“Seu ex é narcisista.”",
+                "Observar comportamentos e efeitos sem transformar um rótulo em explicação total.",
+              ],
+              [
+                "“A culpa foi toda sua.”",
+                "Separar responsabilidade, culpa e contexto sem criar uma nova versão simplista da história.",
+              ],
+            ].map(([common, course]) => (
+              <div
+                key={common}
+                className="rounded-xl border border-white/15 bg-white/[0.06] p-5"
+              >
+                <p className="mb-3 text-sm font-semibold text-white/55">
+                  Conselho comum
+                </p>
+                <p style={HEAD} className="mb-5 text-xl font-bold text-white">
+                  {common}
+                </p>
+                <div className="border-t border-[#e9c46a]/50 pt-4">
+                  <p className="mb-2 text-sm font-semibold text-[#e9c46a]">
+                    O percurso do curso
+                  </p>
+                  <p className="mb-0 text-[1.02rem] leading-[1.55] text-white/85">
+                    {course}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* TRÊS MOVIMENTOS */}
+        <Section tone="white" id="curso">
+          <H2 eyebrow="O que você vai fazer no curso">
+            Três movimentos para tirar a história do modo confusão.
+          </H2>
+          <div className="grid gap-4 md:grid-cols-3">
+            {[
+              [
+                "01",
+                "Compreender",
+                "Por que a relação continua ocupando espaço? O que você ainda está tentando descobrir?",
+              ],
+              [
+                "02",
+                "Separar",
+                "Saudade de pessoa, rotina, futuro ou de quem você era? Culpa, responsabilidade, conflito ou risco?",
+              ],
+              [
+                "03",
+                "Elaborar",
+                "Reconhecer o que aconteceu, construir uma referência própria e encerrar sem depender de uma confissão.",
+              ],
+            ].map(([number, title, text]) => (
+              <article
+                key={number}
+                className="rounded-xl border border-[#242321]/12 bg-[#fffaf2] p-5 md:p-6"
+              >
+                <span
+                  style={HEAD}
+                  className="text-4xl font-extrabold text-[#9b3d3d]/35"
+                >
+                  {number}
+                </span>
+                <h3 style={HEAD} className="mb-3 mt-3 text-2xl font-extrabold">
+                  {title}
+                </h3>
+                <p className="mb-0 text-[1.02rem] leading-[1.6] text-[#242321]/78">
+                  {text}
+                </p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Cta where="metodo" label="Quero fazer esse percurso" />
+            <span className="text-sm text-[#242321]/60">
+              Sem precisar resolver tudo de uma vez.
+            </span>
+          </div>
+        </Section>
+
+        {/* AMOSTRA COM O GANCHO MAIS FORTE */}
+        <Section tone="sand" id="amostra">
+          <H2 eyebrow="Leia um trecho antes de decidir">
+            Não conseguir esquecer não é o mesmo que querer retomar.
+          </H2>
+          <div className="max-w-[780px] rounded-xl border border-[#242321]/15 bg-white p-6 shadow-[8px_8px_0_#d8c4a5] md:p-9">
+            <p className="mb-5 text-[1.12rem] leading-[1.7] md:text-[1.22rem]">
+              Conselhos como “corte o contato”, “ocupe a cabeça” ou “siga em
+              frente” podem ajudar em algumas situações. Mas talvez não
+              respondam às dúvidas que continuam abertas:
+            </p>
+            <p
+              style={HEAD}
+              className="mb-7 text-[1.35rem] font-extrabold leading-[1.25] text-[#9b3d3d] md:text-[1.8rem]"
+            >
+              Por que a pessoa mudou? Por que os momentos bons pareciam tão
+              verdadeiros? Por que você ficou? Por que ainda sente falta?
+            </p>
+            <div className="rounded-lg bg-[#f1e6d3] p-5 md:p-6">
+              <p style={HEAD} className="mb-3 font-extrabold">
+                Uma pergunta para levar com você
+              </p>
+              <p className="mb-0 text-[1.08rem] leading-[1.6]">
+                <em>
+                  Quero essa pessoa de volta ou quero compreender o que
+                  aconteceu?
+                </em>
+              </p>
+            </div>
+            <p className="mb-0 mt-6 text-sm leading-[1.55] text-[#242321]/65">
+              É assim que o curso trabalha: conceitos claros, cenas
+              reconhecíveis e exercícios que você pode fazer no seu ritmo — sem
+              cobrar uma conclusão instantânea.
+            </p>
+          </div>
+          <div className="mt-8">
+            <Cta where="amostra" label="Quero acessar o curso completo" />
+            <TrustNote />
+          </div>
+        </Section>
 
         {/* CURSO POR DENTRO */}
-        <Block id="curso">
-          <H2>O curso por dentro: 7 módulos, 27 aulas</H2>
+        <Section>
+          <H2 eyebrow="O curso por dentro">
+            A pergunta vai mudando de lugar, aula por aula.
+          </H2>
           <P>
-            Em todas as aulas eu faço a mesma coisa: explico o conceito de forma
-            direta, mostro uma cena do dia a dia, proponho{" "}
-            <strong>um exercício curto</strong> e deixo uma{" "}
-            <strong>ficha para você preencher</strong>.
+            Cada aula explica um conceito, mostra uma cena do cotidiano, propõe
+            um exercício curto e deixa uma ficha para você preencher. Você não
+            precisa assistir tudo de uma vez nem começar sabendo exatamente o
+            que procura.
           </P>
-          <div className="mb-8 space-y-3">
-            {modules.map(([title, meta, items], i) => (
+          <div className="mb-8 grid gap-3 md:grid-cols-2">
+            {modules.map(([title, meta, items], index) => (
               <details
                 key={title}
-                open={i === 1}
-                className="group rounded-xl border border-[#1b2440]/15 bg-white p-4"
+                open={index === 1}
+                className="group rounded-xl border border-[#242321]/15 bg-white p-5"
               >
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
                   <span>
                     <span
                       style={HEAD}
-                      className="block text-[0.8rem] font-bold uppercase tracking-wide text-[#2d4fe0]"
+                      className="mb-1 block text-xs font-extrabold uppercase tracking-[0.12em] text-[#9b3d3d]"
                     >
-                      Módulo {i} · {meta}
+                      Módulo {index + 1} · {meta}
                     </span>
                     <span
                       style={HEAD}
-                      className="block text-[1.05rem] font-bold leading-snug"
+                      className="block text-[1.05rem] font-extrabold leading-[1.25]"
                     >
                       {title}
                     </span>
                   </span>
                   <span
                     aria-hidden
-                    className="text-2xl font-light text-[#2d4fe0] transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                    className="text-2xl font-light text-[#9b3d3d] transition-transform group-open:rotate-45 motion-reduce:transition-none"
                   >
                     +
                   </span>
                 </summary>
-                <ul className="mb-0 mt-3 space-y-1.5 border-t border-[#1b2440]/10 pt-3 pl-0 text-[0.98rem] leading-[1.55]">
-                  {items.map(t => (
-                    <li key={t} className="flex list-none gap-2">
-                      <span aria-hidden className="text-[#2d4fe0]">
+                <ul className="mb-0 mt-4 space-y-2 border-t border-[#242321]/10 pt-4 pl-0 text-[0.98rem] leading-[1.5] text-[#242321]/78">
+                  {items.map(item => (
+                    <li key={item} className="flex list-none gap-2">
+                      <span aria-hidden className="font-bold text-[#9b3d3d]">
                         ›
                       </span>
-                      {t}
+                      {item}
                     </li>
                   ))}
                 </ul>
               </details>
             ))}
           </div>
-          <Cta where="modulos" label="Quero acessar as 27 aulas" />
-          <Note />
-        </Block>
+          <Cta where="modulos" label="Quero conhecer as 27 aulas" />
+          <TrustNote />
+        </Section>
 
-        {/* AMOSTRA GRÁTIS */}
-        <Block tone="white">
-          <H2>Amostra grátis: leia um trecho da primeira aula</H2>
-          <div className="mb-6 overflow-hidden rounded-xl border-2 border-[#1b2440]">
-            <div
-              style={HEAD}
-              className="bg-[#1b2440] px-5 py-3 text-sm font-bold text-white"
-            >
-              Módulo 1 · Aula 1 · 8 min — Pensar na relação não significa querer
-              voltar
-            </div>
-            <div className="space-y-4 p-5 text-[1.05rem] leading-[1.75]">
-              <p className="mb-0">
-                Não conseguir esquecer não é o mesmo que querer retomar.
-                Conselhos como “corte o contato”, “ocupe a cabeça” ou “siga em
-                frente” podem ajudar em algumas situações. Mas talvez não
-                respondam às dúvidas que continuam abertas:{" "}
-                <strong>
-                  por que a pessoa mudou? Por que os momentos bons pareciam tão
-                  verdadeiros? Por que você ficou? Por que ainda sente falta?
-                </strong>
-              </p>
-              <p className="mb-0">
-                Pense em Ana. Numa noite depois do término, sentada à mesa da
-                cozinha, ela abre uma conversa antiga no celular. Lê uma
-                mensagem carinhosa do começo do relacionamento e, logo abaixo,
-                encontra uma troca mais recente.
-              </p>
-              <p className="mb-0">
-                Ana sente o peito apertar. Não está planejando voltar; tenta
-                entender como aquelas duas imagens cabem na mesma história: a
-                pessoa carinhosa do início e a pessoa distante dos últimos
-                meses.{" "}
+        {/* AUTOR E LIMITES */}
+        <Section tone="white">
+          <div className="grid items-center gap-9 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+            <figure className="m-0">
+              <img
+                src={asset("ImagemJorge2-profissional.webp")}
+                alt="Jorge Dias, psicólogo, no consultório"
+                width={1100}
+                height={1650}
+                loading="lazy"
+                decoding="async"
+                className="h-[390px] w-full rounded-xl object-cover object-[72%_70%] shadow-[10px_10px_0_#f1e6d3] md:h-[500px]"
+              />
+              <figcaption className="mt-3 text-sm text-[#242321]/60">
+                Jorge Dias · Psicólogo · CRP 08/31462
+              </figcaption>
+            </figure>
+            <div>
+              <H2 eyebrow="Quem criou este curso">
+                Uma pergunta que aparece quase toda semana no consultório.
+              </H2>
+              <P>
+                Eu sou Jorge Dias, psicólogo formado pela UEL, com pós-graduação
+                em Neuropsicologia, Existencialismo fenomenológico e Transtornos
+                de personalidade. Atendo desde 2022, com foco em relações
+                difíceis, padrões de controle e sofrimento relacional.
+              </P>
+              <P>
+                Muitas pessoas chegam dizendo:{" "}
                 <em>
-                  A cabeça dela parece organizar uma reunião para a qual ninguém
-                  trouxe a pauta, mas todos têm uma opinião.
-                </em>
-              </p>
-              <div className="rounded-lg bg-[#fff6d6] p-4 text-[1rem]">
-                <p style={HEAD} className="mb-2 font-bold">
-                  Exercício da aula (escolha uma pergunta)
+                  “eu sei que me fez mal. Então por que não consigo parar de
+                  pensar?”
+                </em>{" "}
+                Criei este curso para organizar essa pergunta com calma, clareza
+                e responsabilidade.
+              </P>
+              <div className="rounded-lg border-l-4 border-[#9b3d3d] bg-[#fffaf2] px-5 py-4">
+                <p className="mb-0 text-[1.03rem] leading-[1.6]">
+                  Este é um curso psicoeducativo. Não é terapia, não diagnostica
+                  ninguém e não promete uma transformação instantânea.
                 </p>
-                <ol className="mb-0 list-decimal space-y-1 pl-5">
-                  <li>O que exatamente continuo tentando esquecer?</li>
-                  <li>O que gostaria que a outra pessoa reconhecesse?</li>
-                  <li>
-                    Quero essa pessoa de volta ou quero compreender o que
-                    aconteceu?
-                  </li>
-                  <li>Que parte da história evito lembrar?</li>
-                  <li>O que talvez nunca consiga obter da outra pessoa?</li>
-                </ol>
               </div>
-              <p className="mb-0 text-sm text-[#1b2440]/65">
-                A cena de Ana é composta, criada para fins educativos. Não é uma
-                paciente real.
-              </p>
             </div>
           </div>
-          <P>
-            É assim em todas as aulas: sem jargão, com cenas que você reconhece
-            e exercícios que você faz quando quiser,{" "}
-            <strong>sem cobrar uma conclusão</strong>.
-          </P>
-        </Block>
+        </Section>
 
-        {/* CURSO, NÃO TERAPIA */}
-        <Block>
-          <H2>Um curso, não uma terapia (e por que isso é bom)</H2>
-          {PHOTO_COUCH && (
-            <img
-              src={asset(PHOTO_COUCH)}
-              alt="Jorge Dias no divã do consultório, olhando pela janela"
-              loading="lazy"
-              decoding="async"
-              width={1800}
-              height={1012}
-              className="mb-6 aspect-video h-auto w-full rounded-xl object-cover md:h-72"
-            />
-          )}
-          <P>
-            O ser humano e a psicoterapia são complexos demais para caber
-            inteiros em um curso, e eu não vou fingir o contrário. O que fiz foi
-            pegar <strong>um único assunto</strong>, a relação que não sai da
-            cabeça, e organizar perguntas, cuidados e exercícios em uma
-            sequência que faça sentido.
+        {/* PARA QUEM É */}
+        <Section tone="paper">
+          <H2 eyebrow="Antes de comprar">
+            Este curso pode fazer sentido para você se...
+          </H2>
+          <CheckList items={forWho} />
+          <P className="mt-8 text-[1rem] text-[#242321]/70">
+            Ele não é para quem está em crise aguda, sofrendo ameaça ou
+            violência. Nesses casos, a sua segurança vem antes de compreender a
+            história inteira. Não use este material para confrontar alguém que
+            ameaça você.
           </P>
-          <P>
-            Este é um percurso psicoeducativo, não uma terapia e não uma
-            promessa de resultado clínico. Se você já faz terapia, pode levar as
-            fichas para a sessão. Se não faz, terá um ponto de partida
-            estruturado para refletir com mais clareza.
-          </P>
-        </Block>
-
-        {/* AUTOR */}
-        <Block tone="white">
-          <picture>
-            <img
-              src={asset("ImagemJorge2-profissional.webp")}
-              alt="Jorge Dias, psicólogo, sentado no divã do consultório"
-              width={1100}
-              height={1650}
-              loading="lazy"
-              decoding="async"
-              className="mb-6 h-60 w-full rounded-xl object-cover object-[72%_70%] md:h-72"
-            />
-          </picture>
-          <H2>Quem está por trás do curso</H2>
-          <P>
-            Eu sou Jorge Dias, psicólogo (CRP 08/31462), formado pela UEL em
-            2019. Atendo desde 2022, com foco em relações difíceis, padrões de
-            controle e sofrimento relacional, e já passei de 4.000 atendimentos.
-            Tenho pós-graduação em Neuropsicologia, Existencialismo
-            fenomenológico e Transtornos de personalidade.
-          </P>
-          <P>
-            Quase toda semana alguém me faz a mesma pergunta: “eu sei que me fez
-            mal, então por que não consigo parar de pensar?”. Criei este curso
-            para responder com calma, do jeito mais honesto que eu consegui.
-          </P>
-        </Block>
-
-        {/* PARA QUEM */}
-        <Block>
-          <H2>Este curso é para você se...</H2>
-          <Checks items={forWho} />
-          <P>
-            <strong>Não é para quem</strong> está em crise aguda, sofrendo
-            ameaça ou violência: nesses casos, a sua segurança vem antes (os
-            contatos estão no fim da página). Também não é teste de narcisismo,
-            não diagnostica ninguém e não substitui psicoterapia.
-          </P>
-        </Block>
+        </Section>
 
         {/* OFERTA */}
-        <Block tone="ink" id="oferta">
-          <H2 light>Quanto custa</H2>
-          <P light>
-            Uma sessão individual e este curso são experiências diferentes. A
-            sessão é adaptada à história de uma pessoa; o curso é um percurso
-            psicoeducativo estruturado, com 27 aulas, exercícios e cerca de 6
-            horas de conteúdo para acessar no seu ritmo.
-          </P>
-          <div className="mb-6 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-white/25 p-4">
-              <p
-                style={HEAD}
-                className="mb-2 mt-0 text-sm font-bold text-[#ffe066]"
-              >
-                No consultório
+        <Section tone="dark" id="oferta">
+          <div className="mx-auto max-w-[820px]">
+            <H2 light eyebrow="O investimento">
+              Um percurso inteiro para fazer no seu ritmo.
+            </H2>
+            <P light>
+              Você recebe um curso estruturado para voltar às aulas quando
+              quiser, pausar quando precisar e retomar a pergunta de onde parou.
+            </P>
+            <div className="grid gap-8 md:grid-cols-[1fr_0.82fr] md:items-start">
+              <div>
+                <CheckList
+                  items={[
+                    "7 módulos e 27 aulas em texto",
+                    "Cerca de 6 horas de conteúdo",
+                    "Mais de 20 fichas, quadros e exercícios",
+                    "Mapa para observar conflito, controle e risco",
+                    "Acesso pela AlpaClass após confirmação do pagamento",
+                    "Garantia de 7 dias pela Eduzz",
+                  ]}
+                />
+              </div>
+              <div className="rounded-xl bg-[#fffaf2] p-6 text-[#242321] shadow-[8px_8px_0_#e9c46a] md:p-8">
+                <p
+                  style={HEAD}
+                  className="mb-1 text-xs font-extrabold uppercase tracking-[0.14em] text-[#9b3d3d]"
+                >
+                  Curso completo
+                </p>
+                <p
+                  style={HEAD}
+                  className="mb-1 text-6xl font-extrabold tracking-tight"
+                >
+                  R$ 130
+                </p>
+                <p className="mb-6 text-sm leading-[1.5] text-[#242321]/65">
+                  à vista ou parcelado, conforme as condições do checkout da
+                  Eduzz
+                </p>
+                <Cta
+                  where="oferta"
+                  label="Quero começar minha elaboração"
+                  className="sm:w-full"
+                />
+                <TrustNote />
+              </div>
+            </div>
+            <div className="mt-9 border-t border-white/15 pt-6">
+              <p style={HEAD} className="mb-2 font-extrabold text-[#e9c46a]">
+                Garantia de 7 dias
               </p>
-              <p className="mb-0 text-[0.98rem] leading-[1.55] text-[#f4f7fb]/85">
-                Um encontro individual de 50 minutos, adaptado à história e às
-                necessidades daquela pessoa.
+              <p className="mb-0 max-w-[720px] text-[0.98rem] leading-[1.6] text-white/75">
+                Você tem 7 dias para conhecer o material. Se ele não for
+                adequado para você, solicite o reembolso pelos canais e dentro
+                das condições informadas pela Eduzz.
               </p>
             </div>
-            <div className="rounded-xl bg-[#2d4fe0] p-4">
-              <p
-                style={HEAD}
-                className="mb-2 mt-0 text-sm font-bold text-[#ffe066]"
-              >
-                Neste curso
-              </p>
-              <p className="mb-0 text-[0.98rem] leading-[1.55] text-white">
-                Um percurso psicoeducativo com cerca de 6 horas de aulas e
-                exercícios, R$ 130 uma vez.
-              </p>
-            </div>
           </div>
-          <div className="mb-6 rounded-2xl bg-white p-6 text-[#1b2440]">
-            <p style={HEAD} className="mb-1 mt-0 text-5xl font-extrabold">
-              R$ 130
-            </p>
-            <p className="mb-5 text-sm text-[#1b2440]/70">
-              à vista ou parcelado, nas condições do checkout da Eduzz
-            </p>
-            <Checks
-              items={[
-                "7 módulos e 27 aulas em texto",
-                "Mais de 20 fichas, quadros e exercícios de reflexão",
-                "Mapa para observar conflito, controle e risco",
-                "Orientações de segurança e contatos de apoio",
-                "Acesso pela AlpaClass após a confirmação do pagamento",
-                "Garantia de 7 dias pela Eduzz",
-              ]}
-            />
-            <Cta where="oferta" label="Quero meu acesso por R$ 130" />
-            <Note />
-          </div>
-          <div className="rounded-xl border-2 border-dashed border-[#ffe066] p-4">
-            <p style={HEAD} className="mb-1 mt-0 font-bold text-[#ffe066]">
-              Garantia de 7 dias
-            </p>
-            <p className="mb-0 text-[0.98rem] leading-[1.6] text-[#f4f7fb]/90">
-              Você tem 7 dias para conhecer o material. Se ele não for adequado
-              para você, solicite o reembolso pelos canais e dentro das
-              condições informadas pela Eduzz.
-            </p>
-          </div>
-        </Block>
-
-        {TESTIMONIALS.length > 0 && (
-          <Block tone="white">
-            <H2>O que leitores dizem</H2>
-            {TESTIMONIALS.map(t => (
-              <figure
-                key={t.name}
-                className="mb-5 ml-0 rounded-xl bg-[#f4f7fb] p-5"
-              >
-                <blockquote className="m-0 text-[1.05rem] leading-[1.65]">
-                  “{t.text}”
-                </blockquote>
-                <figcaption className="mt-3 text-sm font-bold">
-                  {t.name}
-                </figcaption>
-              </figure>
-            ))}
-          </Block>
-        )}
+        </Section>
 
         {/* FAQ */}
-        <Block>
-          <H2>Perguntas frequentes</H2>
-          <div className="space-y-3">
-            {faqs.map(([q, a]) => (
+        <Section tone="white">
+          <H2 eyebrow="Ainda ficou uma dúvida?">
+            <>Perguntas que costumam aparecer antes da decisão.</>
+          </H2>
+          <div className="grid gap-3 md:grid-cols-2">
+            {faqs.map(([question, answer]) => (
               <details
-                key={q}
-                className="group rounded-xl border border-[#1b2440]/15 bg-white p-4"
+                key={question}
+                className="group rounded-lg border border-[#242321]/15 bg-[#fffaf2] p-5"
               >
                 <summary
                   style={HEAD}
-                  className="flex cursor-pointer list-none items-center justify-between gap-4 text-[1.02rem] font-bold leading-snug"
+                  className="flex cursor-pointer list-none items-start justify-between gap-4 text-[1.02rem] font-extrabold leading-[1.3]"
                 >
-                  {q}
+                  {question}
                   <span
                     aria-hidden
-                    className="text-2xl font-light text-[#2d4fe0] transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                    className="text-2xl font-light text-[#9b3d3d] transition-transform group-open:rotate-45 motion-reduce:transition-none"
                   >
                     +
                   </span>
                 </summary>
-                <p className="mb-0 mt-3 text-[1rem] leading-[1.65] text-[#1b2440]/80">
-                  {a}
+                <p className="mb-0 mt-4 border-t border-[#242321]/10 pt-4 text-[0.98rem] leading-[1.6] text-[#242321]/75">
+                  {answer}
                 </p>
               </details>
             ))}
           </div>
-        </Block>
+        </Section>
 
         {/* FECHAMENTO */}
-        <Block tone="white">
-          <H2>Lembra da aba que não para de carregar?</H2>
-          <P>
-            Eu não prometo que você vai parar de pensar nessa relação de um dia
-            para o outro. O que eu posso fazer é te mostrar, aula por aula, o
-            que está lá dentro e o que fazer com isso.
-          </P>
-          <P>
-            Superar talvez não seja apagar uma pessoa da memória. Talvez seja{" "}
-            <Mark>conseguir lembrar sem se abandonar no caminho.</Mark>
-          </P>
-          <Cta where="fechamento" label="Quero começar minha elaboração" />
-          <Note />
-          <p className="mt-8 text-[1rem] leading-[1.65] text-[#1b2440]/80">
-            <strong>P.S.</strong> Você não precisa terminar o curso dizendo
-            “agora entendi tudo”. A ideia é trocar as perguntas que te prendem
-            por perguntas que te movem. E se não fizer sentido, você tem 7 dias
-            de garantia.
-          </p>
-        </Block>
+        <Section tone="sand" className="text-center">
+          <div className="mx-auto max-w-[760px]">
+            <H2>Talvez superar não seja apagar uma pessoa da memória.</H2>
+            <P className="mx-auto">
+              Talvez seja conseguir lembrar sem se abandonar no caminho. E
+              começar por entender o que, exatamente, ainda está pedindo a sua
+              atenção.
+            </P>
+            <Cta where="fechamento" label="Quero começar esse percurso" />
+            <TrustNote />
+          </div>
+        </Section>
 
         {/* SEGURANÇA */}
-        <section className="bg-[#fff6d6] px-5 py-10">
-          <div className="mx-auto max-w-[680px] text-[0.98rem] leading-[1.65]">
-            <h2
+        <section className="bg-[#ead6c8] px-5 py-10">
+          <div className="mx-auto max-w-[900px]">
+            <p
               style={HEAD}
-              className="mb-3 mt-0 text-lg font-bold text-[#1b2440]"
+              className="mb-3 text-lg font-extrabold text-[#242321]"
             >
               Se existe risco, a sua segurança vem primeiro
-            </h2>
-            <p className="mb-3">
+            </p>
+            <p className="mb-3 max-w-[820px] text-[0.98rem] leading-[1.65] text-[#242321]/80">
               Se há ameaça, perseguição, violência, controle financeiro,
               isolamento, monitoramento ou medo de retaliação, você não precisa
-              entender a relação inteira antes de pedir ajuda. Não use este
+              compreender a relação inteira antes de pedir ajuda. Não use este
               curso para confrontar alguém que ameaça você.
             </p>
-            <p className="mb-0">
+            <p className="mb-0 text-[0.98rem] leading-[1.65] text-[#242321]/80">
               <strong>Ligue 180</strong> (violência contra a mulher) ·{" "}
               <strong>190</strong> (emergência) · <strong>CVV 188</strong>{" "}
               (apoio emocional, 24h).
@@ -1044,9 +1032,10 @@ export default function SalesLetter() {
         </section>
       </main>
 
-      {/* RODAPÉ */}
-      <footer className="px-5 py-8 text-center text-xs leading-relaxed text-[#1b2440]/70">
-        <p className="mb-1 font-bold">Jorge Dias · Psicólogo · CRP 08/31462</p>
+      <footer className="bg-[#fffaf2] px-5 py-8 text-center text-xs leading-[1.6] text-[#242321]/60">
+        <p className="mb-1 font-bold text-[#242321]">
+          Jorge Dias · Psicólogo · CRP 08/31462
+        </p>
         <p className="mb-3">
           Material psicoeducativo. Não substitui psicoterapia, avaliação
           psicológica ou atendimento em situações de risco.
@@ -1057,22 +1046,22 @@ export default function SalesLetter() {
         </p>
       </footer>
 
-      {/* BARRA FIXA MOBILE */}
+      {/* BARRA FIXA: só fica visível depois da primeira dobra */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-50 border-t border-[#1b2440]/15 bg-white/95 px-4 py-3 backdrop-blur transition-transform duration-300 motion-reduce:transition-none md:hidden ${showBar ? "translate-y-0" : "translate-y-full"}`}
+        className={`fixed inset-x-0 bottom-0 z-50 border-t border-[#242321]/15 bg-[#fffaf2]/95 px-4 py-3 backdrop-blur transition-transform duration-300 motion-reduce:transition-none md:hidden ${showBar ? "translate-y-0" : "translate-y-full"}`}
       >
         <div className="flex items-center gap-3">
           <div className="shrink-0">
             <p style={HEAD} className="mb-0 text-lg font-extrabold">
               R$ 130
             </p>
-            <p className="mb-0 text-[0.65rem] leading-none text-[#1b2440]/65">
+            <p className="mb-0 text-[0.65rem] leading-none text-[#242321]/60">
               7 dias de garantia
             </p>
           </div>
           <Cta
             where="barra_fixa"
-            label="Começar agora"
+            label="Ver o curso"
             className="!py-3 !text-sm"
           />
         </div>
