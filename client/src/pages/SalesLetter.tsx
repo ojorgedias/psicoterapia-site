@@ -47,37 +47,88 @@ const identificationCards = [
 ];
 
 const modules = [
-  [
-    "01",
-    "Por que ainda penso nessa relação?",
-    "Pensar não é o mesmo que querer voltar.",
-  ],
-  [
-    "02",
-    "O lugar que o outro ocupa",
-    "Quando a relação vira medida do seu valor.",
-  ],
-  [
-    "03",
-    "Quando tudo fica difícil de entender",
-    "Carinho, distância, invalidação, limites e controle.",
-  ],
-  [
-    "04",
-    "Compreender sem justificar",
-    "Reconhecer o dano sem precisar transformar tudo em vilão e vítima.",
-  ],
-  [
-    "05",
-    "A sua parte sem se destruir",
-    "Responsabilidade não é o mesmo que culpa.",
-  ],
-  [
-    "06",
-    "O que ainda falta nessa história",
-    "O que você esperava encontrar e talvez nunca receba.",
-  ],
-  ["07", "Encerrar sem uma confissão", "Elaborar é diferente de ruminar."],
+  {
+    number: "00",
+    title: "Comece aqui",
+    subtitle: "Proposta, limites do curso e segurança antes de refletir.",
+    lessons: [
+      "Aula 1: Como usar este curso",
+      "Aula 2: Quando a reflexão deve esperar",
+    ],
+  },
+  {
+    number: "01",
+    title: "Sei que essa relação me faz mal. Por que ainda penso nela?",
+    subtitle:
+      "Pensar não é querer voltar — e contato necessário não é intimidade.",
+    lessons: [
+      "Aula 1: Pensar na relação não significa querer voltar",
+      "Aula 2: Quando ainda existe contato",
+      "Aula 3: Do que exatamente você sente falta?",
+      "Aula 4: Quando uma explicação ajuda e quando começa a limitar",
+    ],
+  },
+  {
+    number: "02",
+    title: "Quando o outro ocupa um lugar grande demais",
+    subtitle:
+      "Quando a interpretação do outro vira medida do seu próprio valor.",
+    lessons: [
+      "Aula 1: Quando a interpretação do outro ocupa o seu lugar",
+      "Aula 2: Quando a relação vira medida de valor",
+      "Aula 3: O que você esperava que a relação resolvesse?",
+      "Aula 4: Recuperar uma referência própria",
+    ],
+  },
+  {
+    number: "03",
+    title: "Quando a relação fica difícil de compreender",
+    subtitle:
+      "Proximidade e distância, alívio, invalidação, limites e controle.",
+    lessons: [
+      "Aula 1: Quando a proximidade dá lugar à distância",
+      "Aula 2: Quando o alívio parece amor",
+      "Aula 3: Discordar não é o mesmo que invalidar",
+      "Aula 4: Limites, sacrifícios e autonomia",
+      "Aula 5: Um mapa para observar sem diagnosticar",
+    ],
+  },
+  {
+    number: "04",
+    title: "Compreender sem justificar",
+    subtitle:
+      "Reconhecer o dano sem exigir perfeição nem depender de rótulos.",
+    lessons: [
+      "Aula 1: Reconhecer o dano sem exigir perfeição",
+      "Aula 2: Lembranças boas e responsabilidades diferentes",
+      "Aula 3: Rótulos, comportamentos e limites do diagnóstico",
+      "Aula 4: Segurança, reflexão e próximos passos",
+    ],
+  },
+  {
+    number: "05",
+    title: "O que ainda falta entrar nessa história?",
+    subtitle:
+      "Expectativas, próprios comportamentos e responsabilidade atual.",
+    lessons: [
+      "Aula 1: Compreender sem justificar",
+      "Aula 2: O que você esperava encontrar nessa relação?",
+      "Aula 3: Observar os próprios comportamentos",
+      "Aula 4: O que está sob sua responsabilidade hoje?",
+    ],
+  },
+  {
+    number: "06",
+    title: "Encerrar não é descobrir tudo sobre o outro",
+    subtitle:
+      "Elaborar é diferente de ruminar — sem depender de uma confissão.",
+    lessons: [
+      "Aula 1: O fim da relação não depende de uma confissão",
+      "Aula 2: Elaborar é diferente de ruminar",
+      "Aula 3: Recuperar a própria referência",
+      "Aula 4: Segurança, próximos passos e o que começa agora",
+    ],
+  },
 ];
 
 const faqs = [
@@ -99,7 +150,7 @@ const faqs = [
   ],
   [
     "Como recebo o acesso?",
-    "Após a confirmação do pagamento, você recebe por e-mail as orientações para acessar o material completo e os exercícios na área de membros da Eduzz.",
+    "Pagamentos por Pix ou cartão liberam o acesso imediatamente na área de membros da Eduzz (Nutror). No boleto, a liberação acontece em 1 a 3 dias úteis após a compensação bancária.",
   ],
   [
     "E se eu não gostar?",
@@ -348,7 +399,6 @@ export default function SalesLetter() {
                 Curso online em texto · 7 módulos · 27 aulas
               </div>
 
-              {/* TÍTULO QUEBRADO EM 2 PARTES */}
               <h1
                 style={display}
                 className="mb-3 max-w-[700px] text-[2.45rem] font-extrabold leading-[1.06] tracking-[-0.02em] text-[#24262b] md:text-[4.2rem]"
@@ -379,7 +429,6 @@ export default function SalesLetter() {
                 </span>
               </div>
 
-              {/* BOTÃO DO HERO ROLA PARA O TEXTO, NÃO PARA O CHECKOUT */}
               <a
                 href="#para-quem"
                 className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-lg border-2 border-[#24262b] bg-white px-6 text-center text-base font-bold text-[#24262b] shadow-[0_4px_0_#24262b] transition hover:translate-y-[2px] hover:bg-[#f7f5ef] hover:shadow-[0_2px_0_#24262b] sm:w-auto"
@@ -387,7 +436,7 @@ export default function SalesLetter() {
                 Entender como funciona <span aria-hidden>↓</span>
               </a>
               <p className="mt-3 text-xs leading-[1.45] text-[#24262b]/55">
-                Leia a proposta completa e veja uma amostra da aula 1 antes de
+                Leia a proposta completa e veja uma amostra real antes de
                 decidir.
               </p>
             </div>
@@ -420,7 +469,7 @@ export default function SalesLetter() {
           </div>
         </section>
 
-        {/* IDENTIFICAÇÃO — CARDS COM MAIS HIERARQUIA E ELEMENTOS VISUAIS */}
+        {/* IDENTIFICAÇÃO */}
         <Section id="para-quem">
           <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
             <div>
@@ -443,7 +492,7 @@ export default function SalesLetter() {
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {identificationCards.map(card => (
+              {identificationCards.map((card) => (
                 <article
                   key={card.tag}
                   className="rounded-xl border border-[#24262b]/12 border-l-4 border-l-[#b4423d] bg-[#f7f5ef] p-5 shadow-[4px_4px_0_rgba(36,38,43,0.06)]"
@@ -586,40 +635,48 @@ export default function SalesLetter() {
                 Como é o tom das aulas na prática.
               </h2>
               <p className="mt-5 text-base leading-[1.6] text-[#24262b]/70">
-                Um trecho real da primeira aula, seguido do tipo de exercício
-                que você encontra ao longo dos 7 módulos.
+                Um trecho real da primeira aula, seguido de um exemplo real de
+                exercício que você encontra ao longo dos 7 módulos.
               </p>
             </div>
             <div className="rounded-xl bg-white p-6 shadow-[8px_8px_0_#24262b] md:p-8">
-              <p className="mb-5 text-lg leading-[1.6]">
-                Conselhos como “corte o contato”, “ocupe a cabeça” ou “siga em
-                frente” podem ajudar. Mas talvez não respondam às dúvidas que
-                continuam abertas:
+              <p className="mb-4 text-base leading-[1.65] text-[#24262b]/85">
+                Seria confortável se existisse um botão capaz de escanear uma
+                relação e imprimir um resultado:{" "}
+                <strong>diagnóstico da história, complicada</strong>; culpa, 43%
+                sua e 57% da outra pessoa; recomendação, bloquear às 14h37.
+              </p>
+              <p className="mb-6 text-base leading-[1.65] text-[#24262b]/85">
+                Infelizmente, relações humanas não vêm com manual de instruções
+                nem luz no painel avisando que determinada conversa vai alterar
+                sua autoestima pelos próximos três anos.
               </p>
               <p
                 style={display}
-                className="mb-7 text-2xl font-extrabold leading-[1.15] text-[#b4423d]"
+                className="mb-7 text-xl font-extrabold leading-[1.2] text-[#b4423d] md:text-2xl"
               >
-                Por que os momentos bons pareciam tão verdadeiros? Por que você
-                ficou? Por que ainda sente falta?
+                “É como ir ao mercado comprar leite e voltar com uma discussão
+                sobre a infância do caixa, três quilos de culpa e nenhum leite.”
               </p>
               <div className="rounded-lg border-l-4 border-[#b4423d] bg-[#f4eee3] p-5">
                 <p
                   style={display}
                   className="mb-2 text-xs font-bold uppercase tracking-[0.08em] text-[#6e3b2c]"
                 >
-                  Uma pergunta da aula
+                  Exemplo de exercício · A autópsia da saudade (Módulo 1)
                 </p>
-                <p className="mb-0 text-lg font-semibold leading-[1.45]">
+                <p className="mb-0 text-sm font-medium leading-[1.6] text-[#24262b]/85 md:text-base">
+                  Escolha um momento específico de saudade e complete:{" "}
                   <em>
-                    Quero essa pessoa de volta ou quero compreender o que
-                    aconteceu?
+                    naquele momento eu estava…; o que eu queria receber era…; a
+                    parte da relação que apareceu na memória foi…; o que ficou
+                    fora dessa memória foi…
                   </em>
                 </p>
               </div>
               <p className="mb-0 mt-6 text-sm leading-[1.5] text-[#24262b]/60">
-                É assim que o curso funciona: conceito claro, cena reconhecível
-                e exercício possível.
+                É assim que o curso funciona: conceito claro, cena reconhecível,
+                humor seco na medida certa e exercício possível.
               </p>
             </div>
           </div>
@@ -653,9 +710,10 @@ export default function SalesLetter() {
             </p>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
-            {modules.map(([number, title, description]) => (
+            {modules.map((mod) => (
               <details
-                key={number}
+                key={mod.number}
+                open={mod.number === "01"}
                 className="group rounded-lg border border-[#24262b]/12 bg-[#f7f5ef] p-5"
               >
                 <summary className="flex cursor-pointer list-none items-center gap-4">
@@ -663,21 +721,36 @@ export default function SalesLetter() {
                     style={display}
                     className="rounded bg-[#b4423d]/10 px-2 py-0.5 text-sm font-extrabold text-[#b4423d]"
                   >
-                    {number}
+                    {mod.number}
                   </span>
-                  <span
-                    style={display}
-                    className="flex-1 text-lg font-bold leading-[1.2]"
-                  >
-                    {title}
-                  </span>
+                  <div className="flex-1">
+                    <span
+                      style={display}
+                      className="block text-lg font-bold leading-[1.2]"
+                    >
+                      {mod.title}
+                    </span>
+                    <span className="mt-1 block text-xs font-medium text-[#24262b]/55">
+                      {mod.lessons.length} aulas em texto
+                    </span>
+                  </div>
                   <span className="text-2xl text-[#b4423d] transition-transform group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mb-0 ml-11 mt-4 border-t border-[#24262b]/10 pt-4 text-sm leading-[1.5] text-[#24262b]/65">
-                  {description}
-                </p>
+                <div className="ml-11 mt-4 border-t border-[#24262b]/10 pt-4">
+                  <p className="mb-3 text-sm leading-[1.5] text-[#24262b]/70">
+                    {mod.subtitle}
+                  </p>
+                  <ul className="space-y-1.5 pl-0 text-sm text-[#24262b]/85">
+                    {mod.lessons.map((lesson) => (
+                      <li key={lesson} className="flex list-none gap-2">
+                        <span className="text-[#b4423d]">•</span>
+                        <span>{lesson}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </details>
             ))}
           </div>
@@ -741,18 +814,23 @@ export default function SalesLetter() {
               </h2>
               <ul className="mt-8 space-y-3 pl-0 text-base text-white/80">
                 {[
-                  "7 módulos e 27 aulas 100% em texto",
+                  "7 módulos e 27 aulas 100% em texto — leitura rápida no celular, sem vídeo longo nem enrolação, para reler sempre que a ruminação apertar",
                   "Cerca de 6 horas de conteúdo",
                   "Mais de 20 fichas e exercícios práticos",
-                  "Acesso imediato após confirmação pela Eduzz",
+                  "Acesso imediato após confirmação pela Eduzz (Pix/cartão na hora)",
                   "7 dias de garantia pela Eduzz",
-                ].map(item => (
+                ].map((item) => (
                   <li key={item} className="flex list-none gap-3">
                     <span className="text-[#e7c66a]">✓</span>
                     {item}
                   </li>
                 ))}
               </ul>
+              <div className="mt-7 rounded-lg border border-white/15 bg-white/5 px-5 py-4 text-sm leading-[1.55] text-white/75">
+                <strong className="text-white">Não é para você se:</strong> você
+                busca uma fórmula para fazer o ex voltar ou um diagnóstico
+                clínico da outra pessoa.
+              </div>
             </div>
             <div className="rounded-xl bg-[#fffdf8] p-7 text-[#24262b] shadow-[8px_8px_0_#e7c66a]">
               <p
