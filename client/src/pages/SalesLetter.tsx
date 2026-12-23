@@ -630,4 +630,386 @@ export default function SalesLetter() {
               </span>
               <h2
                 style={display}
-                className="mt-4 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] md
+                className="mt-4 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] md:text-5xl"
+              >
+                Leia um trecho antes de decidir.
+              </h2>
+              <p className="mt-5 text-base leading-[1.6] text-[#24262b]/75">
+                Veja como o conteúdo é escrito na prática e o tipo de exercício
+                que você recebe ao longo dos 7 módulos.
+              </p>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-[#24262b]/10 bg-white shadow-[8px_8px_0_#24262b]">
+              {/* Topo editorial */}
+              <div className="flex items-center justify-between border-b border-[#24262b]/10 bg-[#faf7f2] px-6 py-3.5 md:px-8">
+                <span
+                  style={display}
+                  className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#6e3b2c]"
+                >
+                  Módulo 0 · Aula 1
+                </span>
+                <span className="text-[11px] font-medium text-[#24262b]/50">
+                  Como usar este curso
+                </span>
+              </div>
+
+              {/* Corpo da amostra */}
+              <div className="p-6 md:p-8">
+                <p className="mb-4 text-[1.02rem] leading-[1.7] text-[#24262b]/85">
+                  Seria confortável se existisse um botão capaz de escanear uma
+                  relação e imprimir um resultado:{" "}
+                  <strong className="font-semibold text-[#24262b]">
+                    diagnóstico da história, complicada
+                  </strong>
+                  ; culpa, 43% sua e 57% da outra pessoa; recomendação, bloquear
+                  às 14h37.
+                </p>
+                <p className="mb-6 text-[1.02rem] leading-[1.7] text-[#24262b]/85">
+                  Infelizmente, relações humanas não vêm com manual de
+                  instruções nem luz no painel avisando que determinada conversa
+                  vai alterar sua autoestima pelos próximos três anos.
+                </p>
+
+                <blockquote className="my-7 border-l-[3px] border-[#b4423d] pl-5">
+                  <p
+                    style={display}
+                    className="mb-0 text-lg font-bold leading-[1.3] text-[#b4423d] md:text-xl"
+                  >
+                    “É como ir ao mercado comprar leite e voltar com uma
+                    discussão sobre a infância do caixa, três quilos de culpa e
+                    nenhum leite.”
+                  </p>
+                </blockquote>
+
+                {/* Card de exercício mais limpo */}
+                <div className="rounded-xl border border-[#24262b]/10 bg-[#f7f3eb] p-5 md:p-6">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      style={display}
+                      className="text-xs font-bold uppercase tracking-[0.08em] text-[#b4423d]"
+                    >
+                      Exercício · A autópsia da saudade
+                    </span>
+                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#24262b]/60">
+                      Módulo 1 · Aula 3
+                    </span>
+                  </div>
+                  <p className="mb-3 text-sm leading-[1.55] text-[#24262b]/75">
+                    Escolha um momento específico de saudade e complete:
+                  </p>
+                  <ul className="mb-0 space-y-2 pl-0 text-sm leading-[1.5] text-[#24262b]/85">
+                    {[
+                      "Naquele momento eu estava...",
+                      "O que eu queria receber era...",
+                      "A parte da relação que apareceu na memória foi...",
+                      "O que ficou fora dessa memória foi...",
+                    ].map((item) => (
+                      <li
+                        key={item}
+                        className="flex list-none items-start gap-2.5 rounded-lg bg-white/80 px-3.5 py-2.5"
+                      >
+                        <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b4423d]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="mb-0 mt-5 text-sm leading-[1.55] text-[#24262b]/65">
+                  Todas as 27 aulas seguem essa mesma estrutura: explicação
+                  direta, exemplos do dia a dia e um exercício prático para
+                  aplicar no seu ritmo.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="mt-9">
+            <CTA where="sample" label="Quero acessar o curso completo">
+              Quero acessar o curso completo
+            </CTA>
+            <SmallPrint />
+          </div>
+        </Section>
+
+        {/* MÓDULOS */}
+        <Section id="curso">
+          <div className="mb-9 max-w-[700px]">
+            <span
+              style={display}
+              className="text-xs font-bold uppercase tracking-[0.14em] text-[#b4423d]"
+            >
+              O que você recebe
+            </span>
+            <h2
+              style={display}
+              className="mt-3 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] md:text-5xl"
+            >
+              O que você vai ler nos 7 módulos (27 aulas).
+            </h2>
+            <p className="mt-4 text-base leading-[1.6] text-[#24262b]/65">
+              Cada aula explica um conceito com situações do dia a dia e traz um
+              exercício curto para aplicar no seu ritmo. Tudo 100% em texto, sem
+              player de vídeo.
+            </p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {modules.map((mod) => (
+              <details
+                key={mod.number}
+                open={mod.number === "01"}
+                className="group rounded-lg border border-[#24262b]/12 bg-[#f7f5ef] p-5"
+              >
+                <summary className="flex cursor-pointer list-none items-center gap-4">
+                  <span
+                    style={display}
+                    className="rounded bg-[#b4423d]/10 px-2 py-0.5 text-sm font-extrabold text-[#b4423d]"
+                  >
+                    {mod.number}
+                  </span>
+                  <div className="flex-1">
+                    <span
+                      style={display}
+                      className="block text-lg font-bold leading-[1.2]"
+                    >
+                      {mod.title}
+                    </span>
+                    <span className="mt-1 block text-xs font-medium text-[#24262b]/55">
+                      {mod.lessons.length} aulas em texto
+                    </span>
+                  </div>
+                  <span className="text-2xl text-[#b4423d] transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <div className="ml-11 mt-4 border-t border-[#24262b]/10 pt-4">
+                  <p className="mb-3 text-sm leading-[1.5] text-[#24262b]/70">
+                    {mod.subtitle}
+                  </p>
+                  <ul className="space-y-1.5 pl-0 text-sm text-[#24262b]/85">
+                    {mod.lessons.map((lesson) => (
+                      <li key={lesson} className="flex list-none gap-2">
+                        <span className="text-[#b4423d]">•</span>
+                        <span>{lesson}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            ))}
+          </div>
+        </Section>
+
+        {/* AUTOR */}
+        <Section className="bg-[#f4eee3]">
+          <div className="grid items-center gap-8 md:grid-cols-[0.55fr_1.45fr] md:gap-14">
+            <img
+              src={asset("jorge-hero-clinic.webp")}
+              alt="Jorge Dias, psicólogo"
+              width={1500}
+              height={1875}
+              loading="lazy"
+              decoding="async"
+              className="h-[360px] w-full rounded-xl object-cover object-top shadow-[8px_8px_0_#24262b] md:h-[430px]"
+            />
+            <div>
+              <span
+                style={display}
+                className="text-xs font-bold uppercase tracking-[0.14em] text-[#b4423d]"
+              >
+                Sobre o autor
+              </span>
+              <h2
+                style={display}
+                className="mt-3 text-3xl font-extrabold leading-[1.08] tracking-[-0.02em] md:text-5xl"
+              >
+                Jorge Dias · Psicólogo (CRP 08/31462)
+              </h2>
+              <p className="mt-5 max-w-[650px] text-base leading-[1.65] text-[#24262b]/75">
+                Atendo clinicamente pessoas que enfrentam relações difíceis,
+                padrões de controle e términos que parecem não fechar. Reuni
+                neste material o percurso que mais faz diferença quando alguém
+                diz: “eu sei que me fez mal, mas não consigo parar de pensar
+                nisso”.
+              </p>
+              <div className="mt-6 rounded-lg border-l-4 border-[#b4423d] bg-white/70 px-5 py-4 text-sm font-medium leading-[1.55]">
+                Curso psicoeducativo. Não substitui terapia e não diagnostica a
+                outra pessoa.
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* OFERTA */}
+        <Section id="oferta" dark>
+          <div className="mx-auto grid max-w-[1000px] items-start gap-10 md:grid-cols-[1fr_0.85fr] md:gap-16">
+            <div>
+              <span
+                style={display}
+                className="text-xs font-bold uppercase tracking-[0.14em] text-[#e7c66a]"
+              >
+                Acesso completo
+              </span>
+              <h2
+                style={display}
+                className="mt-3 text-4xl font-extrabold leading-[1.06] tracking-[-0.02em] text-white md:text-6xl"
+              >
+                Comece a organizar essa história hoje.
+              </h2>
+              <p className="mt-5 max-w-[540px] text-base leading-[1.65] text-white/80">
+                Pelo valor de <strong className="text-white">uma única sessão individual de terapia</strong>, você leva anos de experiência clínica e estudo sobre relações difíceis condensados em um material estruturado, que fica com você para reler sempre que precisar.
+              </p>
+              <ul className="mt-7 space-y-3 pl-0 text-base text-white/80">
+                {[
+                  "7 módulos e 27 aulas 100% em texto: leitura rápida no celular, sem vídeo longo nem enrolação",
+                  "Cerca de 6 horas de conteúdo",
+                  "Mais de 20 fichas e exercícios práticos",
+                  "Acesso imediato após confirmação pela Eduzz (Pix e cartão na hora)",
+                  "7 dias de garantia pela Eduzz",
+                ].map((item) => (
+                  <li key={item} className="flex list-none gap-3">
+                    <span className="text-[#e7c66a]">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7 rounded-lg border border-white/15 bg-white/5 px-5 py-4 text-sm leading-[1.55] text-white/75">
+                <strong className="text-white">Não é para você se:</strong> você
+                busca uma fórmula para fazer o ex voltar ou um diagnóstico
+                clínico da outra pessoa.
+              </div>
+            </div>
+            <div className="rounded-xl bg-[#fffdf8] p-7 text-[#24262b] shadow-[8px_8px_0_#e7c66a]">
+              <p
+                style={display}
+                className="mb-2 text-xs font-bold uppercase tracking-[0.1em] text-[#b4423d]"
+              >
+                Curso completo
+              </p>
+              <p
+                style={display}
+                className="mb-1 text-6xl font-extrabold tracking-[-0.03em]"
+              >
+                R$ 130
+              </p>
+              <p className="mb-3 text-sm font-semibold text-[#24262b]/85">
+                O mesmo investimento de 1 sessão de terapia para ter acesso ao
+                percurso completo de 27 aulas e exercícios.
+              </p>
+              <p className="mb-6 text-xs leading-[1.5] text-[#24262b]/55">
+                Anos de experiência clínica condensados para você consultar no
+                seu ritmo. À vista ou parcelado, conforme o checkout da Eduzz.
+              </p>
+              <CTA where="offer" label="Quero acessar o curso agora">
+                Quero acessar o curso agora
+              </CTA>
+              <SmallPrint />
+            </div>
+          </div>
+        </Section>
+
+        {/* FAQ */}
+        <Section>
+          <div className="mx-auto max-w-[900px]">
+            <h2
+              style={display}
+              className="mb-8 text-3xl font-extrabold tracking-[-0.02em] md:text-5xl"
+            >
+              Perguntas frequentes
+            </h2>
+            <div className="grid gap-3 md:grid-cols-2">
+              {faqs.map(([question, answer]) => (
+                <details
+                  key={question}
+                  className="rounded-lg border border-[#24262b]/12 bg-[#f7f5ef] p-5"
+                >
+                  <summary
+                    style={display}
+                    className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold"
+                  >
+                    {question}
+                    <span className="text-xl text-[#b4423d]">+</span>
+                  </summary>
+                  <p className="mb-0 mt-4 border-t border-[#24262b]/10 pt-4 text-sm leading-[1.55] text-[#24262b]/65">
+                    {answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* FINAL */}
+        <section className="bg-[#e9d8c1] px-5 py-20 text-center">
+          <div className="mx-auto max-w-[700px]">
+            <h2
+              style={display}
+              className="text-4xl font-extrabold leading-[1.06] tracking-[-0.02em] md:text-6xl"
+            >
+              Comece a organizar essa história hoje.
+            </h2>
+            <p className="mx-auto mt-5 max-w-[570px] text-base leading-[1.6] text-[#24262b]/70">
+              Acesso imediato aos 7 módulos, 27 aulas em texto e mais de 20
+              exercícios práticos, com 7 dias de garantia.
+            </p>
+            <div className="mt-8">
+              <CTA where="final" label="Quero acessar o curso agora">
+                Quero acessar o curso agora
+              </CTA>
+              <SmallPrint />
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#ead6c8] px-5 py-9">
+          <div className="mx-auto max-w-[1080px] text-sm leading-[1.6] text-[#24262b]/75">
+            <p
+              style={display}
+              className="mb-2 text-base font-bold text-[#24262b]"
+            >
+              Se existe risco, a sua segurança vem primeiro
+            </p>
+            <p className="mb-0">
+              Se há ameaça, perseguição, violência, controle financeiro,
+              isolamento, monitoramento ou medo de retaliação, procure ajuda
+              adequada. Não use este curso para confrontar alguém que ameaça
+              você. Ligue 180 · 190 em emergências · CVV 188.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-[#fffdf8] px-5 py-8 text-center text-xs leading-[1.6] text-[#24262b]/55">
+        <p className="mb-1 font-bold text-[#24262b]">
+          Jorge Dias · Psicólogo · CRP 08/31462
+        </p>
+        <p className="mb-3">
+          Material psicoeducativo. Não substitui psicoterapia, avaliação
+          psicológica ou atendimento em situações de risco.
+        </p>
+        <p className="mb-0 space-x-4">
+          <Link href="/politica-privacidade">Privacidade</Link>
+          <Link href="/termos-uso">Termos</Link>
+        </p>
+      </footer>
+
+      <div
+        className={`fixed inset-x-0 bottom-0 z-50 border-t border-[#24262b]/15 bg-[#fffdf8]/95 px-4 py-3 backdrop-blur transition-transform md:hidden ${showBar ? "translate-y-0" : "translate-y-full"}`}
+      >
+        <div className="flex items-center gap-3">
+          <div className="shrink-0">
+            <p style={display} className="mb-0 text-xl font-extrabold">
+              R$ 130
+            </p>
+            <p className="mb-0 text-[10px] text-[#24262b]/55">
+              7 dias de garantia
+            </p>
+          </div>
+          <CTA where="sticky" label="Acessar o curso">
+            Acessar o curso
+          </CTA>
+        </div>
+      </div>
+    </div>
+  );
+}
