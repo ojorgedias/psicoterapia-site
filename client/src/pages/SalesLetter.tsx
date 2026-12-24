@@ -1,16 +1,3 @@
-Aqui está o arquivo `SalesLetter.tsx` completo e refeito.
-
-**O que mudou na prática:**
-
-* **Linguagem 100% em português natural:** troquei termos que soavam traduzidos ou rígidos (*"revisitar"*, *"percurso"*, *"referência própria"*, *"mecanismo"*, *"comportamento intermitente"*) por como as pessoas realmente falam no dia a dia (*"repetir na cabeça"*, *"voltar no mesmo assunto"*, *"quente e frio"*, *"perder o chão"*, *"fazer o outro depender de você"*), mantendo o tom bem-humorado de identificação.
-* **Zero travessões** em toda a copy.
-* **Estrutura em duas ondas (sem barra fixa mobile):**
-* **Onda 1:** Hero com a tese (*pensar não é sentimento*) → **6 coisas que mantêm você preso** (fora do clichê, com o ponto de *"sentir que o outro precisa de você"*) → **Acordeon dos 7 módulos e 27 aulas** (Módulo 01 aberto) → **Sobre você** → **1º CTA** (com `12x de R$ 10,83` em destaque e `ou R$ 130 à vista` menor).
-* **Onda 2:** **Por que cortar o contato não resolve sozinho** (entender vs. ficar rodando em círculos) → **O caminho certo** (3 passos simples) → **Amostra real** (Módulo 0 Aula 1 + citação do leite + exercício *A autópsia da saudade*) → **2º CTA final** → **FAQ** + **Aviso de segurança (180 / 190 / 188)** + **Rodapé**.
-
-
-
-```tsx
 import { useEffect } from "react";
 import { Link } from "wouter";
 
@@ -972,5 +959,3 @@ export default function SalesLetter() {
     </div>
   );
 }
-
-```
