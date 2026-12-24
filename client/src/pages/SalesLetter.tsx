@@ -36,6 +36,22 @@ const faqs = [
   ["E se eu não gostar?", "Você tem 7 dias para pedir reembolso pela Eduzz."],
 ];
 
+const exercise: [string, string, string[]][] = [
+  ["⚡", "O gatilho foi…", ["Uma música ou lugar", "Uma foto ou rede social", "Uma mensagem", "O silêncio da noite"]],
+  ["💓", "A primeira coisa que senti foi…", ["Saudade", "Raiva", "Culpa", "Ansiedade"]],
+  ["🔎", "Eu queria encontrar…", ["Uma explicação", "Um pedido de desculpas", "O carinho do começo", "A certeza de que fiz o certo"]],
+  ["🕰️", "Se pudesse pedir uma coisa ao passado…", ["Sinceridade", "Respeito", "Mais um dia bom", "Ter percebido antes"]],
+  ["🧩", "Talvez eu não queira voltar. Talvez eu esteja tentando…", ["entender o que aconteceu", "ser reconhecido", "me perdoar", "me despedir do que imaginei"]],
+];
+
+function Tag({ children }: { children: ReactNode }) {
+  return <span className="inline-block rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground mb-3">{children}</span>;
+}
+
+function Mark({ children }: { children: ReactNode }) {
+  return <mark className="rounded bg-amber-200 px-1 font-bold text-[#162627]">{children}</mark>;
+}
+
 function track(event: string, params: Record<string, unknown> = {}) {
   const w = window as any;
   w.dataLayer = w.dataLayer || [];
@@ -136,6 +152,7 @@ function Section({ id, title, tone = "bg-white", children }: { id?: string; titl
 export default function SalesLetter() {
   usePageSetup();
   const [menu, setMenu] = useState(false);
+  const [picked, setPicked] = useState<Record<number, string>>({});
 
   return (
     <div style={sans} className="bg-background text-foreground">
@@ -174,51 +191,118 @@ export default function SalesLetter() {
                 Descobrir o que pode ser
               </a>
             </div>
-            <figure className="m-0 w-full max-w-sm mx-auto -rotate-1 rounded-md bg-white p-5 font-mono text-sm text-[#162627] shadow-xl">
-              <p className="border-b border-dashed border-[#162627]/40 pb-2 mb-3 font-bold">Scanner de relações</p>
-              <p className="mb-1">Diagnóstico da história: complicada.</p>
-              <p className="mb-1">Culpa: 43% sua, 57% da outra pessoa.</p>
-              <p className="mb-3">Recomendação: bloquear às 14h37.</p>
-              <figcaption className="border-t border-dashed border-[#162627]/40 pt-3 font-sans">Seria ótimo. Esse botão não existe, mas dá para começar a entender.</figcaption>
+            <figure className="m-0 w-full max-w-sm mx-auto rounded-2xl bg-white p-4 text-[#162627] shadow-xl">
+              <p className="mb-3 text-center font-mono font-bold">🔍 SCANNER DE RELAÇÕES</p>
+              <div className="rounded-lg border-2 border-dashed border-[#162627]/40 p-3 mb-2">
+                <p className="text-xs font-semibold mb-1">📋 Diagnóstico da história</p>
+                <p className="inline-block -rotate-2 rounded border-4 border-amber-500 px-3 text-xl font-black uppercase text-amber-700 mb-0">Complicada</p>
+              </div>
+              <p className="text-xs font-semibold mb-1">⚖️ Divisão da culpa</p>
+              <div className="grid grid-cols-[43fr_57fr] gap-1 mb-2 text-center text-white">
+                <p className="rounded-l-lg bg-green-700 py-2 mb-0"><strong className="block text-2xl">43%</strong><span className="text-xs">sua</span></p>
+                <p className="rounded-r-lg bg-red-700 py-2 mb-0"><strong className="block text-2xl">57%</strong><span className="text-xs">do ex</span></p>
+              </div>
+              <div className="rounded-lg bg-[#162627] p-3 text-white">
+                <p className="text-xs font-semibold mb-1">🚨 Recomendação</p>
+                <p className="font-black uppercase mb-0">⛔ Bloquear imediatamente</p>
+                <p className="text-xs text-white/70 mb-0">de preferência às 14h37</p>
+              </div>
+              <figcaption className="mt-3 rounded-lg bg-amber-200 p-3 text-center">
+                <strong className="block text-xl">Seria ótimo, né? 😅</strong>
+                <span className="text-sm">Esse botão não existe. Mas dá para começar a entender.</span>
+              </figcaption>
             </figure>
           </div>
         </section>
 
         <article id="aula" className="scroll-mt-14 bg-white py-12 sm:py-16">
           <div className="container">
-            <div className="max-w-[38rem] mx-auto text-lg leading-[1.75] [&>p]:mb-5">
-              <p className="text-sm font-semibold text-primary/70">Aula completa e aberta: módulo 1, aula 1</p>
-              <h2 style={head} className="text-3xl font-extrabold leading-tight text-primary text-balance mb-6">Pensar na relação não significa querer voltar</h2>
-              <p>Se você sabe que uma relação fazia mal, pode parecer contraditório continuar pensando nela.</p>
-              <p>O cérebro gosta de conclusões rápidas: se penso, sinto falta; se sinto falta, ainda amo; se ainda amo, talvez devesse voltar.</p>
-              <p className="font-bold text-primary">Mas pensamentos não são detectores de desejo.</p>
-              <p>Você pode pensar em alguém porque sente saudade, raiva, curiosidade, culpa ou porque ainda tenta entender como uma pessoa carinhosa se tornou distante.</p>
-              <p>A mente não revisita apenas aquilo que deseja. Também revisita aquilo que não conseguiu organizar.</p>
+            <div className="max-w-[38rem] mx-auto text-lg leading-[1.7] space-y-12">
+              <header>
+                <Tag>🔓 Aula aberta · Módulo 1, aula 1</Tag>
+                <h2 style={head} className="text-3xl sm:text-4xl font-extrabold leading-tight text-primary text-balance mb-4">Pensar na relação <Mark>não significa querer voltar</Mark></h2>
+                <p className="mb-0">Se você sabe que uma relação <strong>fazia mal</strong>, pode parecer contraditório continuar pensando nela.</p>
+              </header>
 
-              <h3 style={head} className="text-xl font-bold text-primary mt-10 mb-3">A série sem final</h3>
-              <p>Imagine uma série que apresenta um personagem gentil e apaixonado. Depois, sem explicação, ele começa a mentir, desaparecer e tratar suas inseguranças como exagero.</p>
-              <p>No último episódio, ninguém explica a mudança. Sobem os créditos.</p>
-              <blockquote className="my-8 border-l-4 border-accent pl-5 text-2xl font-semibold leading-snug text-primary">
-                A cabeça vira uma sala de roteiristas trabalhando sem autorização.
-              </blockquote>
-              <p>Ana vive algo parecido. Abre uma conversa antiga e encontra mensagens carinhosas do começo da relação. Mais adiante, aparecem mensagens em que o parceiro dizia que ela exagerava.</p>
-              <p>Ana não quer necessariamente voltar. Ela tenta entender como as duas versões cabem na mesma história.</p>
+              <section>
+                <Tag>⚠️ A armadilha</Tag>
+                <p>O cérebro gosta de conclusões rápidas:</p>
+                <ol className="list-none pl-0 space-y-2 font-bold">
+                  {["💭 Se penso, sinto falta", "💔 Se sinto falta, ainda amo", "↩️ Se ainda amo, talvez devesse voltar"].map((step, i) => (
+                    <li key={step} style={{ marginLeft: `${i * 1.25}rem` }} className="rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-red-900">{step}</li>
+                  ))}
+                </ol>
+                <p className="mt-5 rounded-xl bg-[#162627] p-5 text-center text-2xl font-extrabold leading-snug text-white">✋ Pensamentos não são detectores de desejo.</p>
+              </section>
 
-              <h3 style={head} className="text-xl font-bold text-primary mt-10 mb-3">Foi bom e fez mal</h3>
-              <p>Momentos bons podem ter sido reais e, ainda assim, a relação ter se tornado ruim para você. O sofrimento posterior não transforma tudo em mentira. O carinho anterior também não apaga o dano.</p>
-              <p>Quando essa pessoa aparece na sua cabeça, pergunte: o que apareceu agora, a pessoa, a falta, a ferida, a dúvida ou a história que eu queria ter vivido?</p>
-              <p><strong>Pensar não é voltar.</strong> Ter perguntas abertas não obriga você a reabrir a relação. Você pode estudar uma casa depois de sair dela.</p>
+              <section>
+                <Tag>🧠 O que pode estar por trás</Tag>
+                <p>Você pode pensar em alguém porque sente:</p>
+                <div className="flex flex-wrap gap-2 mb-4 font-semibold">
+                  {["🥺 saudade", "😤 raiva", "🤔 curiosidade", "😞 culpa", "❓ dúvida"].map((e) => (
+                    <span key={e} className="rounded-full border-2 border-primary/20 px-4 py-1">{e}</span>
+                  ))}
+                </div>
+                <p>Ou porque ainda tenta entender como uma pessoa <Mark>carinhosa se tornou distante</Mark>.</p>
+                <p className="border-l-4 border-accent pl-4 font-semibold mb-0">A mente não revisita apenas o que deseja. Também revisita <Mark>o que não conseguiu organizar</Mark>.</p>
+              </section>
 
-              <div className="mt-10 rounded-2xl bg-[#F4F3EF] p-5 sm:p-7">
-                <h3 style={head} className="text-xl font-bold text-primary mb-1">Exercício: o que voltou, a pessoa ou a história?</h3>
-                <p className="text-base mb-4">Escolha um pensamento recente sobre a relação. O que você escrever não é salvo nem enviado.</p>
-                {["O gatilho foi…", "A primeira coisa que senti foi…", "O que eu queria encontrar nesse pensamento era…", "Se eu pudesse pedir uma única coisa ao passado, seria…", "Talvez eu não esteja querendo voltar. Talvez eu esteja tentando…"].map((q) => (
-                  <label key={q} className="block text-base font-semibold text-primary mb-3">
-                    {q}
-                    <textarea rows={2} className="mt-1 block w-full rounded-lg border border-border bg-white p-3 font-normal text-foreground" />
-                  </label>
+              <section className="rounded-2xl bg-[#162627] p-6 text-white">
+                <p className="text-sm font-bold text-amber-300">🎬 A série sem final</p>
+                <p><strong>Episódio 1:</strong> um personagem gentil e apaixonado. 🥰</p>
+                <p><strong>Depois, sem explicação:</strong> ele começa a mentir, desaparecer e tratar suas inseguranças como exagero. 🚪</p>
+                <p><strong>Último episódio:</strong> ninguém explica a mudança. Sobem os créditos.</p>
+                <p className="text-2xl font-extrabold leading-snug text-amber-200 mb-0">“A cabeça vira uma sala de roteiristas trabalhando sem autorização.” ✍️</p>
+              </section>
+
+              <section>
+                <Tag>📱 O caso da Ana</Tag>
+                <p>Ana abre uma conversa antiga. Encontra duas versões da mesma pessoa (mensagens ilustrativas):</p>
+                <p className="w-4/5 rounded-2xl rounded-bl-none bg-green-100 p-4 mb-2"><small className="block font-bold text-green-800">No começo</small>Chegou bem? Me conta do seu dia ❤️</p>
+                <p className="w-4/5 ml-auto rounded-2xl rounded-br-none bg-red-100 p-4"><small className="block font-bold text-red-800">Mais adiante</small>Você está exagerando.</p>
+                <p className="mb-0">Ana não quer necessariamente voltar. Ela tenta entender <Mark>como as duas versões cabem na mesma história</Mark>.</p>
+              </section>
+
+              <section>
+                <Tag>⚖️ As duas coisas são verdade</Tag>
+                <div className="grid sm:grid-cols-2 gap-3 mb-4">
+                  <p className="rounded-xl border-t-4 border-green-600 bg-green-50 p-4 mb-0">✅ Momentos bons <strong>podem ter sido reais</strong>. O sofrimento posterior não transforma tudo em mentira.</p>
+                  <p className="rounded-xl border-t-4 border-red-600 bg-red-50 p-4 mb-0">🩹 A relação <strong>pode ter se tornado ruim</strong> para você. O carinho anterior não apaga o dano.</p>
+                </div>
+                <p>Quando essa pessoa aparecer na sua cabeça, pergunte: o que apareceu agora, <strong>a pessoa, a falta, a ferida, a dúvida ou a história que eu queria ter vivido?</strong></p>
+                <p className="rounded-xl bg-amber-200 p-5 font-semibold text-[#162627] mb-0">🏠 <strong>Pensar não é voltar.</strong> Ter perguntas abertas não obriga você a reabrir a relação. Você pode estudar uma casa depois de sair dela.</p>
+              </section>
+
+              <section className="rounded-2xl bg-[#F4F3EF] p-5 sm:p-7">
+                <Tag>📝 Sua vez · {Object.keys(picked).length} de {exercise.length}</Tag>
+                <h3 style={head} className="text-2xl font-extrabold text-primary mb-1">O que voltou: a pessoa ou a história?</h3>
+                <p className="text-base">Pense em uma lembrança recente e toque na resposta mais próxima. Suas escolhas não são salvas nem enviadas.</p>
+                {exercise.map(([icon, question, options], i) => (
+                  <fieldset key={question} className="mb-6">
+                    <legend className="font-bold text-primary mb-2">{icon} {question}</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {[...options, "Outra coisa"].map((o) => (
+                        <button key={o} type="button" aria-pressed={picked[i] === o} className={`rounded-full border-2 px-4 py-2 text-base ${picked[i] === o ? "border-primary bg-primary text-primary-foreground" : "border-primary/20 bg-white"}`}
+                          onClick={() => {
+                            const next = { ...picked, [i]: o };
+                            // registra só a conclusão, nunca as respostas
+                            if (Object.keys(picked).length < exercise.length && Object.keys(next).length === exercise.length) track("lesson_exercise_complete");
+                            setPicked(next);
+                          }}>
+                          {o}
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
                 ))}
-              </div>
+                <div aria-live="polite">
+                  {Object.keys(picked).length === exercise.length && (
+                    <p className="rounded-xl border-2 border-accent bg-white p-5 text-xl font-bold text-primary mb-0">
+                      💡 {picked[4] === "Outra coisa" ? "Talvez você esteja tentando algo que ainda não tem nome. Tudo bem não saber." : `Talvez você não queira voltar. Talvez esteja tentando ${picked[4]}.`}
+                    </p>
+                  )}
+                </div>
+              </section>
             </div>
           </div>
         </article>
