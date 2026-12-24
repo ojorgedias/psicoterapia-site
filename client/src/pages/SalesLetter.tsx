@@ -10,29 +10,19 @@ const sans = { fontFamily: "Inter, system-ui, sans-serif" };
 const head = { fontFamily: '"Plus Jakarta Sans", Inter, system-ui, sans-serif' };
 
 const navLinks = [
-  ["Por que ainda penso", "#porque"],
-  ["Caminho", "#caminho"],
+  ["Aula aberta", "#aula"],
   ["Aulas", "#curso"],
   ["Profissional", "#profissional"],
 ];
 
-const traps = [
-  ["Assuntos sem resposta", "Sua cabeça vira uma sala de roteiristas de madrugada, tentando explicar como alguém tão carinhoso virou um estranho sem aviso."],
-  ["Confundir alívio com amor", "Depois de dias de frieza ou briga, um gesto de carinho faz você relaxar. E o fim do sufoco ganha o nome de amor."],
-  ["Deixar o outro definir o que você sente", "A pessoa insiste que você está exagerando. Aos poucos, você para de confiar na própria cabeça."],
-  ["A gangorra do quente e frio", "Num dia é carinho, no outro é distância. Você continua tentando acertar a fórmula para trazer de volta quem a pessoa era no começo."],
-  ["Culpa de ir embora", "Quando a pessoa se faz de vítima, quem gosta de ajudar fica preso. Seguir a vida parece abandono."],
-  ["Esperar a confissão", "A ideia de que essa porta só fecha no dia em que o outro pedir desculpas e admitir tudo o que fez."],
-];
-
 const modules: [string, string[]][] = [
   ["Comece aqui", ["Como usar este curso", "Quando a reflexão deve esperar"]],
-  ["Por que ainda penso nessa relação?", ["Pensar na relação não significa querer voltar", "Quando não dá para bloquear", "Saudade de quem, exatamente?", "Quando uma explicação ajuda e quando limita"]],
+  ["Por que ainda penso nessa relação?", ["Pensar na relação não significa querer voltar", "Quando ainda existe contato", "Do que exatamente você sente falta?", "Quando uma explicação ajuda e quando limita"]],
   ["Quando o outro ocupa um lugar grande demais", ["Quando a interpretação do outro ocupa o seu lugar", "Quando a relação vira medida de valor", "O que você esperava que a relação resolvesse?", "Recuperar uma referência própria"]],
-  ["Quando a relação é difícil de compreender", ["Quando a proximidade dá lugar à distância", "Era amor ou só alívio?", "Discordar não é o mesmo que invalidar", "Limites, sacrifícios e autonomia", "Um mapa para observar sem diagnosticar"]],
+  ["Quando a relação é difícil de compreender", ["Quando a proximidade dá lugar à distância", "Quando o alívio parece amor", "Discordar não é o mesmo que invalidar", "Limites, sacrifícios e autonomia", "Um mapa para observar sem diagnosticar"]],
   ["Compreender sem justificar", ["Reconhecer o dano sem exigir perfeição", "Lembranças boas e responsabilidades diferentes", "Rótulos, comportamentos e limites do diagnóstico", "Segurança, reflexão e próximos passos"]],
   ["O que ainda falta entrar nessa história?", ["Compreender sem justificar", "O que você esperava encontrar nessa relação?", "Observar os próprios comportamentos", "O que está sob sua responsabilidade hoje?"]],
-  ["Encerrar sem esperar confissão", ["E se o pedido de desculpas nunca vier?", "Pensando ou só dando voltas?", "Recuperar a própria referência", "Segurança, próximos passos e o que começa agora"]],
+  ["Encerrar sem esperar desculpas", ["O fim da relação não depende de uma confissão", "Elaborar é diferente de ruminar", "Recuperar a própria referência", "Segurança, próximos passos e o que começa agora"]],
 ];
 
 
@@ -44,14 +34,6 @@ const faqs = [
   ["É um teste para saber se meu ex é narcisista?", "Não. O curso não dá diagnóstico. Ele ajuda você a observar atitudes e padrões sem depender de rótulo."],
   ["Como recebo o acesso?", "Pix ou cartão liberam na hora pela Eduzz (Nutror). Boleto leva de 1 a 3 dias úteis."],
   ["E se eu não gostar?", "Você tem 7 dias para pedir reembolso pela Eduzz."],
-];
-
-const returns = [
-  ["A pessoa", "Pode ser saudade mesmo. Sentir isso não obriga você a voltar: a saudade pode ser sentida sem ser obedecida."],
-  ["A falta", "Talvez seja falta da rotina, da companhia ou de ter alguém para dividir o domingo. O silêncio coloca um rosto em todos os cômodos."],
-  ["Uma ferida", "Algo que machucou continua pedindo reconhecimento. Voltar a isso não quer dizer que você queira a relação de novo."],
-  ["Uma dúvida", "Como alguém tão carinhoso ficou distante? A mente também revisita aquilo que não conseguiu organizar."],
-  ["A história que eu queria ter vivido", "Um término pode encerrar um futuro que só existia na imaginação. Essa perda também pesa."],
 ];
 
 function track(event: string, params: Record<string, unknown> = {}) {
@@ -154,7 +136,6 @@ function Section({ id, title, tone = "bg-white", children }: { id?: string; titl
 export default function SalesLetter() {
   usePageSetup();
   const [menu, setMenu] = useState(false);
-  const [came, setCame] = useState<number | null>(null);
 
   return (
     <div style={sans} className="bg-background text-foreground">
@@ -182,96 +163,77 @@ export default function SalesLetter() {
       </header>
 
       <main>
-        <section className="bg-[#F4F3EF] pt-24 pb-10 lg:pt-32 lg:pb-20">
-          <div className="container grid gap-10 lg:grid-cols-2 lg:items-center">
+        <section className="bg-[#162627] text-white pt-20 pb-10 lg:pt-32 lg:pb-20">
+          <div className="container grid gap-7 lg:grid-cols-2 lg:gap-14 lg:items-center">
             <div className="max-w-xl">
-              <h1 style={head} className="text-[2rem] sm:text-4xl lg:text-5xl font-extrabold leading-[1.12] tracking-tight text-primary text-balance mb-4">
-                O ex foi embora. O triplex na sua cabeça continua ocupado?
+              <h1 style={head} className="text-[2.125rem] sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-white text-balance mb-4">
+                Acabou. Então por que você ainda pensa nisso?
               </h1>
-              <p className="text-lg leading-relaxed text-foreground/85 mb-6">
-                Você sabe que acabou, talvez saiba até que fazia mal, e mesmo assim a história volta. Isso não significa que você queira voltar. O caminho começa por entender <strong>o que a sua cabeça ainda está tentando resolver</strong>.
-              </p>
-              <a href="#porque" className={button}>Entender por que ainda penso</a>
-              <p className="mt-3 text-center text-sm text-foreground/70 mb-0">Jorge Dias, psicólogo, CRP 08/31462</p>
+              <p className="text-lg text-white/80 mb-5">Pode não ser vontade de voltar.</p>
+              <a href="#aula" className="flex w-full items-center justify-center rounded-lg bg-white px-5 py-4 font-semibold text-[#162627]">
+                Descobrir o que pode ser
+              </a>
             </div>
-            <img src={asset("jorge-banner-frontal.webp")} alt="Psicólogo Jorge Dias" loading="lazy" className="hidden lg:block ml-auto w-full max-w-md aspect-[4/4.6] rounded-2xl object-cover object-[50%_15%]" />
+            <figure className="m-0 w-full max-w-sm mx-auto -rotate-1 rounded-md bg-white p-5 font-mono text-sm text-[#162627] shadow-xl">
+              <p className="border-b border-dashed border-[#162627]/40 pb-2 mb-3 font-bold">Scanner de relações</p>
+              <p className="mb-1">Diagnóstico da história: complicada.</p>
+              <p className="mb-1">Culpa: 43% sua, 57% da outra pessoa.</p>
+              <p className="mb-3">Recomendação: bloquear às 14h37.</p>
+              <figcaption className="border-t border-dashed border-[#162627]/40 pt-3 font-sans">Seria ótimo. Esse botão não existe, mas dá para começar a entender.</figcaption>
+            </figure>
           </div>
         </section>
 
-        <Section id="porque" title="Por que você não consegue esquecer?">
-          <p className="text-lg leading-relaxed mb-4">
-            Pensamentos não são detectores de desejo. Você pode pensar em alguém por saudade, raiva, curiosidade, culpa ou porque ainda tenta entender o que aconteceu.
-          </p>
-          <p className="leading-relaxed mb-6">
-            É como uma série em que o personagem gentil começa a mentir e sumir, e os créditos sobem sem explicação. A cabeça vira uma sala de roteiristas trabalhando sem autorização.
-          </p>
-          <div className="rounded-2xl bg-[#F4F3EF] p-5 sm:p-6">
-            <p style={head} className="text-lg font-bold text-primary mb-4">Teste agora: da última vez que essa pessoa apareceu na sua cabeça, o que veio?</p>
-            <div className="flex flex-wrap gap-2">
-              {returns.map(([label], i) => (
-                <button key={label} type="button" aria-pressed={came === i} onClick={() => setCame(i)} className={`rounded-lg border border-primary/30 px-4 py-2 text-sm font-semibold ${came === i ? "bg-primary text-primary-foreground" : "bg-white text-primary"}`}>
-                  {label}
-                </button>
-              ))}
-            </div>
-            <div aria-live="polite">
-              {came !== null && (
-                <div className="mt-4 rounded-xl bg-white p-4 leading-relaxed">
-                  <p className="mb-3">{returns[came][1]}</p>
-                  <p className="mb-0 font-semibold text-primary">Agora complete: “Talvez eu não esteja querendo voltar. Talvez eu esteja tentando ______”.</p>
-                </div>
-              )}
-            </div>
-          </div>
-        </Section>
+        <article id="aula" className="scroll-mt-14 bg-white py-12 sm:py-16">
+          <div className="container">
+            <div className="max-w-[38rem] mx-auto text-lg leading-[1.75] [&>p]:mb-5">
+              <p className="text-sm font-semibold text-primary/70">Aula completa e aberta: módulo 1, aula 1</p>
+              <h2 style={head} className="text-3xl font-extrabold leading-tight text-primary text-balance mb-6">Pensar na relação não significa querer voltar</h2>
+              <p>Se você sabe que uma relação fazia mal, pode parecer contraditório continuar pensando nela.</p>
+              <p>O cérebro gosta de conclusões rápidas: se penso, sinto falta; se sinto falta, ainda amo; se ainda amo, talvez devesse voltar.</p>
+              <p className="font-bold text-primary">Mas pensamentos não são detectores de desejo.</p>
+              <p>Você pode pensar em alguém porque sente saudade, raiva, curiosidade, culpa ou porque ainda tenta entender como uma pessoa carinhosa se tornou distante.</p>
+              <p>A mente não revisita apenas aquilo que deseja. Também revisita aquilo que não conseguiu organizar.</p>
 
-        <Section id="o-que-prende" title="O que costuma manter a história aberta" tone="bg-[#F4F3EF]">
-          <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
-            {traps.map(([title, text]) => (
-              <div key={title} className="border-l-4 border-accent pl-4">
-                <h3 style={head} className="text-lg font-bold leading-snug text-primary mb-1">{title}</h3>
-                <p className="leading-relaxed mb-0">{text}</p>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="caminho" title="O caminho não é esquecer à força">
-          <p className="text-lg leading-relaxed mb-5">Repetir a mesma dúvida cansa, mas não fecha a história. O trabalho tem três movimentos:</p>
-          <ol className="list-decimal pl-5 space-y-3 mb-0">
-            <li><strong className="text-primary">Entender</strong> por que uma relação difícil ainda aparece na sua cabeça.</li>
-            <li><strong className="text-primary">Separar</strong> saudade, culpa, alívio e controle disfarçado de cuidado.</li>
-            <li><strong className="text-primary">Cuidar</strong> do que depende de você hoje, sem esperar uma confissão.</li>
-          </ol>
-        </Section>
-
-        <Section id="amostra" title="Veja esse caminho na prática" tone="bg-[#ECEEEF]">
-          <div className="rounded-2xl bg-white p-5 sm:p-8 space-y-6 leading-relaxed">
-            <div>
-              <p className="text-sm font-semibold text-primary/70 mb-2">Módulo 0, aula 1</p>
-              <p className="mb-0">
-                “Seria confortável se existisse um botão capaz de escanear uma relação e imprimir um resultado: diagnóstico da história, complicada; culpa, 43% sua e 57% da outra pessoa; recomendação, bloquear às 14h37.”
-              </p>
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-primary/70 mb-2">Módulo 1, aula 2: sobre uma conversa que era só para combinar a rotina da filha</p>
-              <blockquote className="border-l-4 border-accent pl-4 text-lg font-medium text-primary">
-                “É como ir ao mercado comprar leite e voltar com uma discussão sobre a infância do caixa, três quilos de culpa e nenhum leite.”
+              <h3 style={head} className="text-xl font-bold text-primary mt-10 mb-3">A série sem final</h3>
+              <p>Imagine uma série que apresenta um personagem gentil e apaixonado. Depois, sem explicação, ele começa a mentir, desaparecer e tratar suas inseguranças como exagero.</p>
+              <p>No último episódio, ninguém explica a mudança. Sobem os créditos.</p>
+              <blockquote className="my-8 border-l-4 border-accent pl-5 text-2xl font-semibold leading-snug text-primary">
+                A cabeça vira uma sala de roteiristas trabalhando sem autorização.
               </blockquote>
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-primary/70 mb-2">Exercício do módulo 1, aula 3: a autópsia da saudade</p>
-              <ul className="list-none pl-0 space-y-2 mb-0">
-                {["Naquele momento eu estava…", "O que eu queria receber era…", "A parte da relação que apareceu na memória foi…", "O que ficou fora dessa memória foi…", "Se essa necessidade não dependesse daquela pessoa, eu poderia buscá-la em…"].map((item) => (
-                  <li key={item} className="rounded-lg bg-[#F4F3EF] px-4 py-2">{item}</li>
+              <p>Ana vive algo parecido. Abre uma conversa antiga e encontra mensagens carinhosas do começo da relação. Mais adiante, aparecem mensagens em que o parceiro dizia que ela exagerava.</p>
+              <p>Ana não quer necessariamente voltar. Ela tenta entender como as duas versões cabem na mesma história.</p>
+
+              <h3 style={head} className="text-xl font-bold text-primary mt-10 mb-3">Foi bom e fez mal</h3>
+              <p>Momentos bons podem ter sido reais e, ainda assim, a relação ter se tornado ruim para você. O sofrimento posterior não transforma tudo em mentira. O carinho anterior também não apaga o dano.</p>
+              <p>Quando essa pessoa aparece na sua cabeça, pergunte: o que apareceu agora, a pessoa, a falta, a ferida, a dúvida ou a história que eu queria ter vivido?</p>
+              <p><strong>Pensar não é voltar.</strong> Ter perguntas abertas não obriga você a reabrir a relação. Você pode estudar uma casa depois de sair dela.</p>
+
+              <div className="mt-10 rounded-2xl bg-[#F4F3EF] p-5 sm:p-7">
+                <h3 style={head} className="text-xl font-bold text-primary mb-1">Exercício: o que voltou, a pessoa ou a história?</h3>
+                <p className="text-base mb-4">Escolha um pensamento recente sobre a relação. O que você escrever não é salvo nem enviado.</p>
+                {["O gatilho foi…", "A primeira coisa que senti foi…", "O que eu queria encontrar nesse pensamento era…", "Se eu pudesse pedir uma única coisa ao passado, seria…", "Talvez eu não esteja querendo voltar. Talvez eu esteja tentando…"].map((q) => (
+                  <label key={q} className="block text-base font-semibold text-primary mb-3">
+                    {q}
+                    <textarea rows={2} className="mt-1 block w-full rounded-lg border border-border bg-white p-3 font-normal text-foreground" />
+                  </label>
                 ))}
-              </ul>
+              </div>
             </div>
           </div>
+        </article>
+
+        <Section title="Essa foi uma pergunta. Ficaram outras." tone="bg-[#F4F3EF]">
+          <ul className="list-none pl-0 mb-6 space-y-3 text-lg">
+            <li>E quando você precisa continuar falando com essa pessoa?</li>
+            <li>Era amor, ou era alívio depois de dias de frieza?</li>
+            <li>E se o pedido de desculpas nunca vier?</li>
+          </ul>
+          <a href="#curso" className={button}>Ver o que vem depois</a>
         </Section>
 
-        <Section id="curso" title="O curso que organiza esse caminho">
-          <p className="text-foreground/80 mb-5">Com bom humor e sem diagnosticar ninguém: 27 aulas curtas em texto e 25 exercícios. Toque em um módulo para ver as aulas.</p>
+        <Section id="curso" title="As próximas aulas">
+          <p className="text-foreground/80 mb-5">São 27 aulas em texto, contando a que você leu, e 25 exercícios. Toque em um módulo para ver as aulas.</p>
           <div className="space-y-3">
             {modules.map(([title, lessons], i) => (
               <details key={title} open={i === 1} className="rounded-xl border border-border/60 p-4">
@@ -319,13 +281,9 @@ export default function SalesLetter() {
         </Section>
 
         <Section title="E quando o que prende é a culpa?" tone="bg-[#ECEEEF]">
-          <p className="text-lg leading-relaxed mb-4">“Depois de tudo que fiz por você.” Uma frase assim transforma a sua escolha numa ofensa, e ir embora passa a parecer ingratidão.</p>
-          <p className="leading-relaxed mb-4">Cuidado considera a sua vontade. Controle transforma ajuda em dívida. Gratidão não é um contrato de obediência.</p>
-          <div className="rounded-2xl bg-white p-5 mb-6">
-            <p className="font-bold text-primary mb-2">Pergunte a si mesmo</p>
-            <p className="mb-0">Quando você disse “obrigado, mas prefiro fazer de outro jeito”, a pessoa respeitou, ou cobrou e ameaçou?</p>
-          </div>
-          <p className="mb-5">O curso trabalha essa situação no módulo 3, e também a dúvida sobre a própria percepção e o contato que não dá para cortar.</p>
+          <p className="text-lg leading-relaxed mb-4">Um chefe diz: “Você é como um filho para mim. Por isso, precisa estar disponível a qualquer hora”.</p>
+          <p className="text-lg leading-relaxed mb-4">Que família carinhosa. Sem hora para acabar.</p>
+          <p className="leading-relaxed mb-6">Numa relação funciona parecido: cada sacrifício vira argumento quando você tenta escolher outro caminho. Cuidado considera sua vontade. Controle transforma ajuda em dívida. O módulo 3 ensina a observar a diferença.</p>
           <Buy where="second_pain" />
         </Section>
 
