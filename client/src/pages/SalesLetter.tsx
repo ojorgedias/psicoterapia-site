@@ -1,24 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import {
-  Award,
-  BookOpen,
-  CheckCircle2,
-  Clock,
-  GraduationCap,
-  Menu,
-  ShieldCheck,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { Award, Clock, GraduationCap, Menu, ShieldCheck, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const CHECKOUT_URL = "https://chk.eduzz.com/R9JXK52P0X";
 const VIDEO_EMBED_URL = "";
 const GTM_ID = "";
 const GOOGLE_ADS_ID = "";
-const SITE_URL =
-  "https://www.psicologojorgedias.online/superar-uma-relacao";
+const SITE_URL = "https://www.psicologojorgedias.online/superar-uma-relacao";
 const base = (import.meta as any).env?.BASE_URL ?? "/";
 const asset = (file: string) => `${base}${file}`;
 
@@ -30,7 +19,7 @@ const headStyle = {
 const traps = [
   {
     number: "01",
-    badge: "Ruminação",
+    badge: "Noite",
     title: "Assuntos sem resposta",
     text: "Sua cabeça vira uma sala de roteiristas de madrugada, tentando explicar como alguém tão carinhoso virou um estranho sem aviso.",
     tone: "featured",
@@ -51,7 +40,7 @@ const traps = [
   },
   {
     number: "04",
-    badge: "Intermitência",
+    badge: "Ciclo",
     title: "A gangorra do quente e frio",
     text: "Num dia é carinho, no outro é distância. Sem padrão nenhum, você continua tentando acertar a fórmula para trazer quem ela era no começo.",
     tone: "card",
@@ -65,7 +54,7 @@ const traps = [
   },
   {
     number: "06",
-    badge: "Fechamento",
+    badge: "Espera",
     title: "Esperar a confissão",
     text: "A ideia escondida de que essa porta só fecha no dia em que o outro pedir desculpas de verdade e admitir tudo o que fez.",
     tone: "featured",
@@ -199,11 +188,10 @@ function meta(name: string, content: string, property = false) {
 function setupPage() {
   useEffect(() => {
     document.documentElement.lang = "pt-BR";
-    document.title =
-      "Afinal, o que significa superar uma relação? | Jorge Dias";
+    document.title = "Afinal, o que significa superar uma relação? | Jorge Dias";
     meta(
       "description",
-      "7 módulos e 27 aulas práticas em texto para quem terminou uma relação difícil, mas ainda não conseguiu tirar a história da cabeça."
+      "Material prático em texto para quem terminou uma relação difícil, mas ainda não conseguiu tirar a história da cabeça."
     );
     meta("robots", "index, follow");
     let canonical = document.querySelector(
@@ -243,7 +231,7 @@ function setupPage() {
       "@type": "Course",
       name: "Afinal, o que significa superar uma relação?",
       description:
-        "Curso psicoeducativo com 7 módulos, 27 aulas em texto e exercícios para entender relações difíceis, culpa, limites e por que o pensamento fica preso após o término.",
+        "Curso psicoeducativo em texto com exercícios para entender relações difíceis, culpa, limites e por que o pensamento fica preso após o término.",
       provider: { "@type": "Person", name: "Jorge Dias" },
       inLanguage: "pt-BR",
       url: SITE_URL,
@@ -279,7 +267,7 @@ function setupPage() {
 
 function CTA({
   where,
-  label = "Quero acessar o curso agora",
+  label = "Quero acessar agora",
 }: {
   where: string;
   label?: string;
@@ -323,9 +311,13 @@ function OfferCard({ where }: { where: string }) {
       style={sansStyle}
       className="bg-white rounded-xl p-6 sm:p-8 text-center flex flex-col items-center justify-center shadow-xl text-foreground"
     >
-      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider mb-3">
-        <Sparkles size={12} />
-        Acesso imediato · Eduzz
+      <div className="flex flex-wrap items-center justify-center gap-1.5 mb-3">
+        <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
+          100% texto
+        </span>
+        <span className="px-2.5 py-0.5 rounded-full bg-accent/15 text-accent text-[10px] font-bold uppercase tracking-wider">
+          Sem vídeo
+        </span>
       </div>
 
       <div className="flex items-baseline justify-center gap-1.5 mb-1">
@@ -350,6 +342,9 @@ function OfferCard({ where }: { where: string }) {
         </span>
         <span className="px-2.5 py-0.5 rounded-full bg-secondary/40 text-[11px] font-medium text-foreground/75">
           7 dias de garantia
+        </span>
+        <span className="px-2.5 py-0.5 rounded-full bg-secondary/40 text-[11px] font-medium text-foreground/75">
+          Eduzz
         </span>
       </div>
     </div>
@@ -379,12 +374,12 @@ export default function SalesLetter() {
       style={sansStyle}
       className="selection:bg-accent/30 selection:text-primary bg-background text-foreground"
     >
-      {/* HEADER TRANSPARENTE SOBREPOSTO SEM EMPURRAR O HERO */}
+      {/* HEADER */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-background/95 backdrop-blur-md py-3 shadow-sm border-b border-border/30"
-            : "bg-gradient-to-b from-black/60 to-transparent lg:bg-transparent py-3.5 lg:py-5"
+            ? "bg-background/95 backdrop-blur-md py-2.5 shadow-sm border-b border-border/30"
+            : "bg-gradient-to-b from-black/55 to-transparent lg:bg-transparent py-2.5 lg:py-4"
         }`}
       >
         <nav className="container flex items-center justify-between">
@@ -453,47 +448,42 @@ export default function SalesLetter() {
       </AnimatePresence>
 
       <main>
-        {/* HERO — ENCOSTADO NO TOPO, SEM ESPAÇAMENTO EXTRA */}
-        <section className="relative min-h-[84svh] lg:min-h-[82vh] flex items-end lg:items-center pb-8 pt-14 lg:pt-16 lg:pb-10 bg-background overflow-hidden">
+        {/* HERO — COMPACTO, SEM ESPAÇO VAZIO ACIMA */}
+        <section className="relative min-h-[68svh] lg:min-h-[78vh] flex items-end lg:items-center pb-6 pt-0 lg:pt-14 lg:pb-10 bg-background overflow-hidden">
           <div className="absolute inset-0 z-0 lg:hidden">
             <img
               src={asset("jorge-banner-frontal.webp")}
               alt="Jorge Dias - Psicólogo"
               fetchPriority="high"
               decoding="sync"
-              className="w-full h-full object-cover object-[50%_14%] saturate-[0.62]"
+              className="w-full h-full object-cover object-[50%_18%] saturate-[0.62]"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/50 to-[#141718]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/45 to-[#141718]" />
           </div>
 
           <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.55 }}
+              transition={{ duration: 0.5 }}
             >
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 lg:bg-primary/10 text-white lg:text-primary text-[11px] font-semibold tracking-wide mb-3 backdrop-blur-sm">
-                <BookOpen size={12} />
-                Curso em texto · 27 aulas
-              </div>
-
               <h1
                 style={headStyle}
-                className="text-white lg:text-foreground mb-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] tracking-tight"
+                className="text-white lg:text-foreground mb-3.5 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] tracking-tight"
               >
                 Tentar “esquecer à força” não funciona.
               </h1>
 
-              <div className="space-y-2.5 mb-5 max-w-xl">
-                <div className="bg-[#1b2e2e] lg:bg-primary text-white px-5 py-3.5 rounded-xl border border-white/15 lg:border-none">
+              <div className="space-y-2 mb-4 max-w-xl">
+                <div className="bg-[#1b2e2e] lg:bg-primary text-white px-4 py-3 rounded-xl border border-white/15 lg:border-none">
                   <p className="text-base sm:text-lg font-semibold leading-snug mb-0">
                     Ficar com o pensamento preso em uma relação que já acabou não
                     significa que ainda exista sentimento.
                   </p>
                 </div>
 
-                <div className="bg-white text-foreground px-5 py-3 rounded-xl border-l-4 border-accent shadow-sm">
+                <div className="bg-white text-foreground px-4 py-3 rounded-xl border-l-4 border-accent shadow-sm">
                   <p className="text-sm sm:text-base leading-snug mb-0">
                     <strong className="text-primary">
                       A sua cabeça não repete só o que ela quer de volta:
@@ -515,7 +505,7 @@ export default function SalesLetter() {
               initial={{ opacity: 0, scale: 0.98 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.65 }}
+              transition={{ duration: 0.6 }}
               className="hidden lg:block relative aspect-[4/4.6] max-w-md mx-auto lg:ml-auto bg-secondary overflow-hidden saturate-[0.65] hover:saturate-100 transition-all duration-500 shadow-xl rounded-2xl"
             >
               <img
@@ -529,18 +519,13 @@ export default function SalesLetter() {
           </div>
         </section>
 
-        {/* 6 COISAS — TEXTO EM PRIMEIRO PLANO + VARIAÇÃO VISUAL */}
-        <section id="o-que-prende" className="bg-white py-10 sm:py-12">
+        {/* 6 COISAS — TEXTO EM PRIMEIRO PLANO + BADGES DE CONTEXTO */}
+        <section id="o-que-prende" className="bg-white py-9 sm:py-12">
           <div className="container">
             <div className="max-w-5xl mx-auto">
-              <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
-                <span className="px-3 py-1 rounded-full bg-accent/15 text-accent text-[11px] font-bold uppercase tracking-wider">
-                  Identificação imediata
-                </span>
-              </div>
               <h2
                 style={headStyle}
-                className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary text-center mb-6 max-w-xl mx-auto leading-tight"
+                className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary text-center mb-5 max-w-xl mx-auto leading-tight"
               >
                 6 coisas que prendem você depois do fim
               </h2>
@@ -595,28 +580,28 @@ export default function SalesLetter() {
           </div>
         </section>
 
-        {/* CONTEÚDO DO CURSO — MÓDULOS RECUADOS, AULAS EM EVIDÊNCIA */}
+        {/* AULAS — PROTAGONISTAS, MÓDULOS RECUADOS */}
         <section
           id="curso"
-          className="py-12 sm:py-14 bg-[#ECEEEF] border-y border-border/30"
+          className="py-10 sm:py-14 bg-[#ECEEEF] border-y border-border/30"
         >
           <div className="container">
             <div className="max-w-5xl mx-auto">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white text-primary text-[11px] font-bold uppercase tracking-wider mb-2 border border-border/40">
-                    Grade completa
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <h2
+                  style={headStyle}
+                  className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary mb-0"
+                >
+                  O que você lê lá dentro
+                </h2>
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="px-2.5 py-0.5 rounded-full bg-white text-primary text-[11px] font-semibold border border-border/40">
+                    Leitura direta
                   </span>
-                  <h2
-                    style={headStyle}
-                    className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary mb-0"
-                  >
-                    27 aulas em texto para ler no seu ritmo
-                  </h2>
+                  <span className="px-2.5 py-0.5 rounded-full bg-white text-accent text-[11px] font-semibold border border-border/40">
+                    +20 exercícios
+                  </span>
                 </div>
-                <span className="text-xs font-semibold text-foreground/65">
-                  7 módulos · +20 exercícios
-                </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -625,8 +610,8 @@ export default function SalesLetter() {
                     key={mod.number}
                     className="bg-white rounded-xl border border-border/50 p-4 sm:p-5"
                   >
-                    <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-border/30">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/55">
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground/50">
                         Módulo {mod.number} · {mod.title}
                       </span>
                       <span className="px-2 py-0.5 rounded-full bg-primary/8 text-primary text-[10px] font-bold shrink-0">
@@ -655,7 +640,7 @@ export default function SalesLetter() {
         </section>
 
         {/* PROFISSIONAL */}
-        <section id="profissional" className="py-12 sm:py-14 bg-white">
+        <section id="profissional" className="py-10 sm:py-14 bg-white">
           <div className="container">
             <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center bg-secondary/20 p-6 sm:p-8 md:p-10 rounded-2xl border border-border/40">
               <div className="md:col-span-5">
@@ -670,12 +655,15 @@ export default function SalesLetter() {
                 </div>
               </div>
 
-              <div className="md:col-span-7 space-y-4">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="md:col-span-7 space-y-3.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider">
                     CRP 08/31462
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-accent/15 text-accent text-[11px] font-bold uppercase tracking-wider">
+                    Sigilo
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-white text-foreground/70 text-[11px] font-semibold border border-border/40">
                     Psicoeducação
                   </span>
                 </div>
@@ -688,8 +676,7 @@ export default function SalesLetter() {
                 </h2>
 
                 <p className="text-base sm:text-lg text-foreground/85 leading-relaxed mb-0">
-                  Reuni neste curso o que mais ajuda no consultório quando
-                  alguém diz:{" "}
+                  Reuni aqui o que mais ajuda no consultório quando alguém diz:{" "}
                   <strong>
                     “eu sei que me fez mal, mas não consigo parar de pensar
                     nisso”
@@ -697,21 +684,21 @@ export default function SalesLetter() {
                   .
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                   <div className="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-border/50">
-                    <GraduationCap className="text-accent shrink-0" size={20} />
+                    <GraduationCap className="text-accent shrink-0" size={19} />
                     <span className="text-xs sm:text-sm font-medium text-foreground/90">
                       Psicologia — UEL
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-border/50">
-                    <Award className="text-accent shrink-0" size={20} />
+                    <Award className="text-accent shrink-0" size={19} />
                     <span className="text-xs sm:text-sm font-medium text-foreground/90">
                       Personalidade, Neuropsicologia e Existencialismo
                     </span>
                   </div>
                   <div className="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-border/50 sm:col-span-2">
-                    <Clock className="text-accent shrink-0" size={20} />
+                    <Clock className="text-accent shrink-0" size={19} />
                     <span className="text-xs sm:text-sm font-medium text-foreground/90">
                       +3.000 horas de atendimento clínico
                     </span>
@@ -725,14 +712,19 @@ export default function SalesLetter() {
         {/* PRIMEIRO CTA */}
         <section
           id="oferta-1"
-          className="py-12 sm:py-14 bg-primary text-primary-foreground"
+          className="py-10 sm:py-14 bg-primary text-primary-foreground"
         >
           <div className="container">
             <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-white/5 border border-white/10 p-6 sm:p-10 rounded-2xl">
               <div className="space-y-3">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-bold uppercase tracking-wider">
-                  Formato em texto
-                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[10px] font-bold uppercase tracking-wider">
+                    Leitura no celular
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-accent/25 text-white text-[10px] font-bold uppercase tracking-wider">
+                    Uso contínuo
+                  </span>
+                </div>
                 <h2
                   style={headStyle}
                   className="text-2xl sm:text-3xl font-extrabold text-white leading-tight mb-0"
@@ -740,8 +732,8 @@ export default function SalesLetter() {
                   Anos de clínica pelo valor de uma única sessão.
                 </h2>
                 <p className="text-sm sm:text-base text-primary-foreground/85 leading-relaxed mb-0">
-                  Mais de 20 exercícios práticos para ler e consultar sempre que
-                  a cabeça voltar no mesmo assunto.
+                  Exercícios práticos para ler e consultar sempre que a cabeça
+                  voltar no mesmo assunto.
                 </p>
               </div>
               <OfferCard where="offer_1" />
@@ -750,12 +742,12 @@ export default function SalesLetter() {
         </section>
 
         {/* APROFUNDAMENTO + 3 PASSOS */}
-        <section className="bg-white py-12 sm:py-14">
+        <section className="bg-white py-10 sm:py-14">
           <div className="container">
             <div className="max-w-3xl mx-auto space-y-5">
               <div className="text-center">
-                <span className="inline-block px-3 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider mb-2">
-                  Virada de chave
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-accent/15 text-accent text-[10px] font-bold uppercase tracking-wider mb-2">
+                  Ruminação × Elaboração
                 </span>
                 <h2
                   style={headStyle}
@@ -769,34 +761,42 @@ export default function SalesLetter() {
                 fecha é enxergar o que aconteceu sem esperar uma confissão.
               </p>
 
-              <div className="bg-[#F4F3EF] border border-border/40 p-5 sm:p-6 rounded-2xl space-y-3.5">
+              <div className="bg-[#F4F3EF] border border-border/40 p-5 sm:p-6 rounded-2xl space-y-3">
                 {[
                   [
                     "1",
                     "Entender",
                     "por que uma relação difícil ainda aparece na sua cabeça.",
+                    "Clareza",
                   ],
                   [
                     "2",
                     "Separar",
                     "saudade, culpa, alívio e controle disfarçado de cuidado.",
+                    "Critério",
                   ],
                   [
                     "3",
                     "Fechar a porta",
                     "cuidando do que depende de você hoje.",
+                    "Autonomia",
                   ],
-                ].map(([n, title, desc]) => (
+                ].map(([n, title, desc, tag]) => (
                   <div
                     key={n}
-                    className="flex items-start gap-3.5 bg-white px-4 py-3 rounded-xl border border-border/30"
+                    className="flex items-center justify-between gap-3 bg-white px-4 py-3 rounded-xl border border-border/30"
                   >
-                    <span className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-                      {n}
+                    <div className="flex items-start gap-3">
+                      <span className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                        {n}
+                      </span>
+                      <p className="text-sm sm:text-base text-foreground/90 mb-0">
+                        <strong className="text-primary">{title}</strong> {desc}
+                      </p>
+                    </div>
+                    <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-primary/8 text-primary text-[10px] font-bold uppercase shrink-0">
+                      {tag}
                     </span>
-                    <p className="text-sm sm:text-base text-foreground/90 mb-0">
-                      <strong className="text-primary">{title}</strong> {desc}
-                    </p>
                   </div>
                 ))}
               </div>
@@ -807,27 +807,27 @@ export default function SalesLetter() {
         {/* AMOSTRA REAL */}
         <section
           id="amostra"
-          className="py-12 sm:py-14 bg-[#ECEEEF] border-y border-border/30"
+          className="py-10 sm:py-14 bg-[#ECEEEF] border-y border-border/30"
         >
           <div className="container">
             <div className="max-w-3xl mx-auto">
-              <div className="text-center mb-6">
-                <span className="inline-block px-3 py-0.5 rounded-full bg-white text-primary text-[11px] font-bold uppercase tracking-wider mb-2 border border-border/40">
-                  Trecho real
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <h2
                   style={headStyle}
                   className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary mb-0"
                 >
                   Leia um trecho antes de decidir
                 </h2>
+                <span className="px-2.5 py-0.5 rounded-full bg-white text-primary text-[11px] font-semibold border border-border/40">
+                  Trecho real
+                </span>
               </div>
 
               <div className="bg-white rounded-2xl border border-border/40 overflow-hidden">
                 <div className="flex items-center justify-between px-5 py-3 border-b border-border/20 bg-secondary/10 text-xs font-semibold text-primary">
                   <span>Módulo 0 · Aula 1</span>
                   <span className="px-2 py-0.5 rounded-full bg-accent/15 text-accent text-[10px] font-bold uppercase">
-                    Amostra
+                    Leitura
                   </span>
                 </div>
 
@@ -850,10 +850,10 @@ export default function SalesLetter() {
 
                   <div className="bg-secondary/15 rounded-xl p-5 border border-border/40">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                      <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider">
                         Exercício · A autópsia da saudade
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-white text-foreground/65 text-[11px] font-medium">
+                      <span className="text-xs text-foreground/60">
                         Módulo 1 · Aula 3
                       </span>
                     </div>
@@ -883,15 +883,19 @@ export default function SalesLetter() {
         {/* SEGUNDO CTA FINAL */}
         <section
           id="oferta-final"
-          className="py-12 sm:py-14 bg-primary text-primary-foreground"
+          className="py-10 sm:py-14 bg-primary text-primary-foreground"
         >
           <div className="container">
             <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-white/5 border border-white/10 p-6 sm:p-10 rounded-2xl">
-              <div className="space-y-4">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-bold uppercase tracking-wider">
-                  <CheckCircle2 size={12} />
-                  Tudo incluído
-                </span>
+              <div className="space-y-3.5">
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[10px] font-bold uppercase tracking-wider">
+                    Acesso imediato
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-accent/25 text-white text-[10px] font-bold uppercase tracking-wider">
+                    Garantia 7 dias
+                  </span>
+                </div>
                 <h2
                   style={headStyle}
                   className="text-2xl sm:text-3xl font-extrabold text-white leading-tight mb-0"
@@ -918,7 +922,7 @@ export default function SalesLetter() {
         </section>
 
         {/* FAQ */}
-        <section className="bg-white py-12 sm:py-14">
+        <section className="bg-white py-10 sm:py-14">
           <div className="container">
             <div className="max-w-3xl mx-auto">
               <h2
