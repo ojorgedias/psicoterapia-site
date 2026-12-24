@@ -15,33 +15,33 @@ const asset = (file: string) => `${base}${file}`;
 const traps = [
   {
     number: "01",
-    title: "Assuntos que ficaram sem resposta",
-    text: "Sua cabeça vira uma sala de roteiristas trabalhando de madrugada, tentando explicar como alguém que era carinhoso virou um estranho sem dar aviso.",
+    title: "Assuntos sem resposta",
+    text: "Sua cabeça vira uma sala de roteiristas de madrugada, tentando explicar como alguém tão carinhoso virou um estranho sem aviso.",
   },
   {
     number: "02",
     title: "Confundir alívio com amor",
-    text: "Depois de dias de frieza ou briga, um simples gesto de carinho faz seus ombros relaxarem. Você chama o fim do sufoco de amor verdadeiro.",
+    text: "Depois de dias de frieza ou briga, um simples gesto de carinho faz você relaxar. Você chama o fim do sufoco de amor.",
   },
   {
     number: "03",
-    title: "Quando o outro define o que você sente",
-    text: "A pessoa insiste que você está exagerando ou inventando coisas. Aos poucos, você para de confiar na própria cabeça e espera a aprovação dela até para ir embora.",
+    title: "O outro define o que você sente",
+    text: "A pessoa insiste que você está exagerando. Aos poucos, você para de confiar na própria cabeça e espera a aprovação dela até para ir embora.",
   },
   {
     number: "04",
     title: "A gangorra do quente e frio",
-    text: "Num dia é carinho, no outro é distância. Sem padrão nenhum, você continua tentando acertar a fórmula para trazer de volta quem essa pessoa era no começo.",
+    text: "Num dia é carinho, no outro é distância. Sem padrão nenhum, você continua tentando acertar a fórmula para trazer quem ela era no começo.",
   },
   {
     number: "05",
-    title: "Sentir que o outro precisa de você",
-    text: "Quando a pessoa se faz de vítima ou de coitadinha, quem gosta de ajudar fica preso pela culpa. Parece que seguir a própria vida é abandonar alguém incapaz.",
+    title: "Culpa de ir embora",
+    text: "Quando a pessoa se faz de vítima, quem gosta de ajudar fica preso pela culpa. Parece que seguir a vida é abandonar alguém incapaz.",
   },
   {
     number: "06",
-    title: "Achar que só acaba se o outro admitir",
-    text: "A ideia escondida de que você só vai conseguir fechar essa porta no dia em que a pessoa pedir desculpas de verdade e reconhecer tudo o que fez.",
+    title: "Esperar a confissão",
+    text: "A ideia escondida de que essa porta só fecha no dia em que o outro pedir desculpas de verdade e admitir tudo o que fez.",
   },
 ];
 
@@ -134,31 +134,27 @@ const modules = [
 const faqs = [
   [
     "O curso é em vídeo ou em texto?",
-    "100% em texto, sem player de vídeo. Foi feito para você ler com calma no celular ou no computador, no seu tempo, com fichas e exercícios práticos.",
+    "100% em texto, para ler com calma no celular ou no computador, com fichas e exercícios práticos.",
   ],
   [
     "É terapia?",
-    "Não. É um curso de psicoeducação. Ele não substitui psicoterapia, avaliação psicológica nem atendimento em situações de risco.",
+    "Não. É psicoeducação. Não substitui psicoterapia nem atendimento em situações de risco.",
   ],
   [
     "Serve se eu ainda estou na relação?",
-    "Pode servir, desde que não exista ameaça, violência, perseguição ou medo de retaliação. Nesses casos, a prioridade é a sua segurança e apoio adequado.",
+    "Sim, desde que não exista ameaça, violência, perseguição ou medo de retaliação.",
   ],
   [
-    "É um teste para descobrir se meu ex é narcisista?",
-    "Não. O curso não dá diagnóstico para ninguém. Ele ajuda você a enxergar atitudes, efeitos e padrões sem depender de um rótulo.",
+    "É um teste para saber se meu ex é narcisista?",
+    "Não. O curso não dá diagnóstico. Ele ajuda você a enxergar atitudes e padrões sem depender de rótulo.",
   ],
   [
     "Como recebo o acesso?",
-    "Pagamentos por Pix ou cartão liberam o acesso na hora, direto na área de membros da Eduzz (Nutror). No boleto, a liberação leva de 1 a 3 dias úteis depois que o banco confirma.",
+    "Pix ou cartão liberam na hora pela Eduzz (Nutror). Boleto leva de 1 a 3 dias úteis.",
   ],
   [
     "E se eu não gostar?",
-    "Você tem 7 dias para ler e conhecer o material. Se não fizer sentido, é só pedir o reembolso pelos canais da Eduzz.",
-  ],
-  [
-    "Quanto tempo leva para ler tudo?",
-    "São 7 módulos e 27 aulas, com cerca de 6 horas somando leitura e exercícios. Você faz no seu ritmo.",
+    "Você tem 7 dias para ler o material. Se não fizer sentido, é só pedir reembolso pela Eduzz.",
   ],
 ];
 
@@ -211,7 +207,7 @@ function setupPage() {
     canonical.href = SITE_URL;
     meta(
       "og:title",
-      "Tentar esquecer à força não funciona. Sem entender o que ficou aberto, você só troca de assunto.",
+      "Tentar esquecer à força não funciona.",
       true
     );
     meta(
@@ -308,10 +304,6 @@ function CTA({
 function OfferCard({ where }: { where: string }) {
   return (
     <div className="bg-white rounded-xl p-8 md:p-10 text-center flex flex-col items-center justify-center shadow-xl text-foreground">
-      <span className="uppercase tracking-widest text-xs font-bold text-foreground/50 mb-4 block">
-        7 módulos · 27 aulas em texto
-      </span>
-
       <div className="flex items-baseline justify-center gap-2 mb-1">
         <span className="text-base font-medium text-foreground/60">12x de</span>
         <span className="font-display text-4xl md:text-5xl font-bold text-primary tracking-tight">
@@ -353,7 +345,7 @@ export default function SalesLetter() {
 
   return (
     <div className="selection:bg-accent/30 selection:text-primary bg-background text-foreground">
-      {/* HEADER (mesmo estilo do Home) */}
+      {/* HEADER */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
@@ -425,7 +417,7 @@ export default function SalesLetter() {
       </AnimatePresence>
 
       <main>
-        {/* HERO — Capa de Revista no Mobile + Foto Lateral no Desktop */}
+        {/* HERO — Foto menos saturada e reenquadrada */}
         <section className="relative min-h-[88svh] lg:min-h-[85vh] flex items-end lg:items-center pb-14 pt-28 lg:pt-20 lg:pb-12 bg-background overflow-hidden">
           {/* Imagem de fundo APENAS no Mobile */}
           <div className="absolute inset-0 z-0 lg:hidden">
@@ -434,9 +426,9 @@ export default function SalesLetter() {
               alt="Jorge Dias - Psicólogo"
               fetchPriority="high"
               decoding="sync"
-              className="w-full h-full object-cover object-top grayscale"
+              className="w-full h-full object-cover object-[50%_20%] saturate-[0.6]"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/65 to-black/92" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/60 to-black/90" />
           </div>
 
           <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -446,33 +438,23 @@ export default function SalesLetter() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <span className="text-white/80 lg:text-accent uppercase text-xs md:text-sm tracking-widest font-semibold mb-4 block whitespace-nowrap">
-                7 módulos · 27 aulas em texto
-              </span>
-
-              <h1 className="font-display text-white lg:text-foreground mb-4 text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+              <h1 className="font-display text-white lg:text-foreground mb-7 text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">
                 Tentar “esquecer à força” não funciona.
               </h1>
 
-              <p className="font-display text-base md:text-lg font-medium text-white/90 lg:text-accent mb-6 max-w-xl leading-relaxed">
-                Sem entender o que ficou aberto, você só troca de assunto, não de
-                história.
-              </p>
-
-              {/* Duas caixas complementares: Tese + Desdobramento */}
-              <div className="space-y-3 mb-8 max-w-xl">
-                <div className="bg-white/15 lg:bg-primary backdrop-blur-sm text-white p-5 rounded-xl border border-white/20 lg:border-none">
-                  <p className="font-display text-base md:text-lg font-semibold leading-snug mb-0">
+              {/* Duas caixas complementares com fonte maior */}
+              <div className="space-y-4 mb-9 max-w-xl">
+                <div className="bg-white/15 lg:bg-primary backdrop-blur-sm text-white p-6 rounded-xl border border-white/20 lg:border-none">
+                  <p className="font-sans text-xl md:text-2xl font-bold leading-snug mb-0">
                     Ficar com o pensamento preso em uma relação que já acabou não
                     significa que ainda exista sentimento.
                   </p>
                 </div>
 
-                <div className="bg-black/40 lg:bg-white backdrop-blur-sm p-5 rounded-xl border-l-4 border-accent shadow-sm">
-                  <p className="text-sm md:text-base text-white/90 lg:text-foreground/85 leading-relaxed mb-0">
+                <div className="bg-black/45 lg:bg-white backdrop-blur-sm p-6 rounded-xl border-l-4 border-accent shadow-sm">
+                  <p className="text-lg md:text-xl text-white/95 lg:text-foreground/90 leading-snug mb-0">
                     <strong>A sua cabeça não repete só o que ela quer de volta:</strong>{" "}
-                    ela repete tudo o que não conseguiu entender, até você ter um
-                    ponto final que faça sentido.
+                    ela repete tudo o que não conseguiu entender.
                   </p>
                 </div>
               </div>
@@ -485,52 +467,47 @@ export default function SalesLetter() {
               </a>
             </motion.div>
 
-            {/* Imagem lateral APENAS no Desktop (grayscale -> cor no hover) */}
+            {/* Imagem lateral APENAS no Desktop */}
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.2 }}
-              className="hidden lg:block relative aspect-[4/5] max-w-md mx-auto lg:ml-auto bg-secondary overflow-hidden grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl rounded-sm"
+              className="hidden lg:block relative aspect-[4/5] max-w-md mx-auto lg:ml-auto bg-secondary overflow-hidden saturate-[0.65] hover:saturate-100 transition-all duration-700 shadow-2xl rounded-sm"
             >
               <img
                 src={asset("jorge-banner-frontal.webp")}
                 alt="Jorge Dias - Psicólogo"
                 fetchPriority="high"
                 decoding="sync"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover object-[50%_20%]"
               />
               <div className="absolute inset-0 bg-primary/5" />
             </motion.div>
           </div>
         </section>
 
-        {/* ONDA 1 — 6 COISAS QUE PRENDEM */}
+        {/* ONDA 1 — 6 COISAS QUE PRENDEM (tipografia limpa + fonte dos cards maior) */}
         <section id="o-que-prende" className="bg-white pt-16 pb-16">
           <div className="container">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-center mb-4">
-                6 coisas que mantêm você preso (mesmo depois do fim)
+            <div className="max-w-4xl mx-auto">
+              <h2 className="font-sans text-3xl md:text-4xl font-bold tracking-tight text-primary text-center mb-12">
+                6 coisas que mantêm você preso mesmo depois do fim
               </h2>
-              <p className="text-center text-lg md:text-xl text-foreground/80 font-serif leading-relaxed mb-12">
-                Se você acha que ainda pensa nessa pessoa só porque “não teve
-                força de vontade”, olha o que costuma estar rodando por trás da
-                sua cabeça.
-              </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {traps.map((item) => (
                   <div
                     key={item.number}
-                    className="bg-white p-6 rounded-xl border border-border/40 border-l-4 border-l-primary shadow-sm"
+                    className="bg-white p-7 md:p-8 rounded-xl border border-border/40 border-l-4 border-l-primary shadow-sm"
                   >
-                    <span className="font-display text-xs font-bold uppercase tracking-widest text-accent block mb-2">
+                    <span className="font-sans text-xs font-bold uppercase tracking-widest text-accent block mb-2">
                       {item.number}
                     </span>
-                    <h3 className="font-display text-lg font-semibold text-primary mb-2">
+                    <h3 className="font-sans text-xl md:text-2xl font-bold text-primary mb-3 leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-base text-foreground/80 leading-relaxed mb-0">
+                    <p className="text-lg text-foreground/85 leading-relaxed mb-0">
                       {item.text}
                     </p>
                   </div>
@@ -540,21 +517,16 @@ export default function SalesLetter() {
           </div>
         </section>
 
-        {/* ONDA 1 — 7 MÓDULOS E 27 AULAS (Acordeões no estilo do Home) */}
+        {/* ONDA 1 — 7 MÓDULOS E 27 AULAS */}
         <section
           id="curso"
           className="section-padding bg-[#ECEEEF] border-y border-border/30"
         >
           <div className="container">
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-center mb-4">
-                Os 7 módulos e as 27 aulas que você vai ler
+              <h2 className="font-sans text-3xl md:text-4xl font-bold tracking-tight text-primary text-center mb-10">
+                O que você vai ler dentro do curso
               </h2>
-              <p className="text-center text-lg md:text-xl text-foreground/80 font-serif leading-relaxed mb-12">
-                Depois de reconhecer o que prende você, o próximo passo é dar
-                nome ao que aconteceu. Tudo 100% em texto, direto ao ponto e com
-                exercício prático.
-              </p>
 
               <div className="space-y-4">
                 {modules.map((mod) => (
@@ -563,14 +535,14 @@ export default function SalesLetter() {
                     open={mod.number === "01"}
                     className="group border border-border/40 bg-white rounded-2xl p-6 cursor-pointer shadow-sm transition-all select-none"
                   >
-                    <summary className="font-display text-lg md:text-xl font-semibold text-primary list-none flex justify-between items-center gap-4">
+                    <summary className="font-sans text-lg md:text-xl font-bold text-primary list-none flex justify-between items-center gap-4">
                       <span className="flex items-start gap-3">
                         <span className="text-accent font-bold text-sm mt-1">
                           {mod.number}
                         </span>
                         <span>
                           {mod.title}
-                          <span className="block text-xs font-sans font-normal text-foreground/55 mt-1">
+                          <span className="block text-sm font-normal text-foreground/55 mt-1">
                             {mod.lessons.length} aulas em texto
                           </span>
                         </span>
@@ -584,10 +556,10 @@ export default function SalesLetter() {
                       className="mt-4 pt-4 border-t border-border/20 text-foreground/85 cursor-default space-y-3"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <p className="text-base text-foreground/75 italic mb-3">
+                      <p className="text-base md:text-lg text-foreground/75 italic mb-3">
                         {mod.subtitle}
                       </p>
-                      <ul className="space-y-2 text-base">
+                      <ul className="space-y-2 text-base md:text-lg">
                         {mod.lessons.map((lesson) => (
                           <li key={lesson} className="flex gap-2.5 items-start">
                             <span className="text-accent font-bold">·</span>
@@ -603,15 +575,13 @@ export default function SalesLetter() {
           </div>
         </section>
 
-        {/* ONDA 1 — O PROFISSIONAL (mesmo layout do Home) */}
+        {/* ONDA 1 — O PROFISSIONAL */}
         <section id="profissional" className="pt-16 pb-16 bg-white">
           <div className="container">
             <div className="max-w-5xl mx-auto">
-              <h2 className="text-center mb-12">Conheça o especialista</h2>
-
               <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-secondary/20 p-8 md:p-12 rounded-2xl border border-border/40 shadow-sm">
                 <div className="md:col-span-4 flex justify-center">
-                  <div className="relative w-48 h-48 md:w-full md:h-64 rounded-full md:rounded-xl overflow-hidden shadow-lg transition-all duration-500 border-4 border-white">
+                  <div className="relative w-48 h-48 md:w-full md:h-64 rounded-full md:rounded-xl overflow-hidden shadow-lg border-4 border-white">
                     <img
                       src={asset("jorge-hero-clinic.webp")}
                       alt="Jorge Dias - Psicólogo"
@@ -622,44 +592,40 @@ export default function SalesLetter() {
                   </div>
                 </div>
 
-                <div className="md:col-span-8 space-y-6">
+                <div className="md:col-span-8 space-y-5">
                   <div>
-                    <h4 className="text-2xl font-display text-primary mb-1">
+                    <h4 className="text-2xl md:text-3xl font-sans font-bold text-primary mb-1">
                       Jorge Dias
                     </h4>
                     <p className="text-sm font-semibold text-accent uppercase tracking-wider">
                       Psicólogo · CRP 08/31462
                     </p>
                   </div>
-                  <div className="text-lg text-foreground/80 leading-relaxed space-y-4">
-                    <p>
-                      Atendo há anos pessoas que saíram de relações difíceis,
-                      confusas ou cheias de controle, mas continuam presas nas
-                      mesmas perguntas.
-                    </p>
-                    <p>
-                      Condensei neste curso tudo o que mais ajuda no consultório
-                      quando alguém diz: “eu sei que me fez mal, mas não
-                      consigo parar de pensar nisso”.
-                    </p>
-                  </div>
+                  <p className="text-lg md:text-xl text-foreground/85 leading-relaxed">
+                    Condensei neste curso tudo o que mais ajuda no consultório
+                    quando alguém diz:{" "}
+                    <strong>
+                      “eu sei que me fez mal, mas não consigo parar de pensar
+                      nisso”
+                    </strong>
+                    .
+                  </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    <div className="flex items-center gap-3 bg-white p-3 rounded-lg border border-border/50">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                    <div className="flex items-center gap-3 bg-white p-3.5 rounded-lg border border-border/50">
                       <GraduationCap className="text-accent shrink-0" size={24} />
                       <span className="text-sm font-semibold text-foreground/90">
-                        Graduado em <strong>Psicologia</strong> pela
-                        Universidade Estadual de Londrina
+                        Psicologia pela Universidade Estadual de Londrina
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 bg-white p-3 rounded-lg border border-border/50">
+                    <div className="flex items-center gap-3 bg-white p-3.5 rounded-lg border border-border/50">
                       <Award className="text-accent shrink-0" size={24} />
                       <span className="text-sm font-semibold text-foreground/90">
-                        Especialista em Transtornos de Personalidade,
-                        Neuropsicologia e Existencialismo
+                        Transtornos de Personalidade, Neuropsicologia e
+                        Existencialismo
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 bg-white p-3 rounded-lg border border-border/50 sm:col-span-2">
+                    <div className="flex items-center gap-3 bg-white p-3.5 rounded-lg border border-border/50 sm:col-span-2">
                       <Clock className="text-accent shrink-0" size={24} />
                       <span className="text-sm font-semibold text-foreground/90">
                         +3.000 horas de atendimento clínico
@@ -672,7 +638,7 @@ export default function SalesLetter() {
           </div>
         </section>
 
-        {/* ONDA 1 — PRIMEIRO CTA (seção escura igual ao #clinica do Home) */}
+        {/* ONDA 1 — PRIMEIRO CTA */}
         <section
           id="oferta-1"
           className="section-padding bg-primary text-primary-foreground"
@@ -680,15 +646,13 @@ export default function SalesLetter() {
           <div className="container">
             <div className="max-w-4xl mx-auto">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-white/5 border border-white/10 p-8 md:p-14 shadow-2xl rounded-2xl">
-                <div className="space-y-5">
-                  <h2 className="font-display text-3xl md:text-4xl font-bold text-white leading-tight">
-                    Anos de experiência clínica pelo valor de uma única sessão.
+                <div className="space-y-4">
+                  <h2 className="font-sans text-3xl md:text-4xl font-bold text-white leading-tight">
+                    Anos de clínica pelo valor de uma única sessão.
                   </h2>
-                  <p className="text-base text-primary-foreground/80 leading-relaxed">
-                    Em vez de gastar meses procurando respostas soltas na
-                    internet, você recebe 7 módulos, 27 aulas diretas em texto e
-                    mais de 20 exercícios práticos para consultar sempre que a
-                    cabeça voltar no mesmo assunto.
+                  <p className="text-lg text-primary-foreground/85 leading-relaxed mb-0">
+                    Tudo em texto, com mais de 20 exercícios práticos para ler
+                    e consultar sempre que a cabeça voltar no mesmo assunto.
                   </p>
                 </div>
 
@@ -698,40 +662,28 @@ export default function SalesLetter() {
           </div>
         </section>
 
-        {/* ONDA 2 — APROFUNDAMENTO */}
+        {/* ONDA 2 — APROFUNDAMENTO + 3 PASSOS */}
         <section className="bg-white pt-16 pb-16">
           <div className="container">
-            <div className="max-w-3xl mx-auto space-y-6 text-lg md:text-xl text-foreground/90 leading-relaxed">
-              <h2 className="text-center mb-10">
-                Por que “só bloquear” não resolve quando a cabeça continua
-                rodando em círculos?
+            <div className="max-w-3xl mx-auto space-y-6">
+              <h2 className="font-sans text-3xl md:text-4xl font-bold tracking-tight text-primary text-center mb-8">
+                Por que “só bloquear” não resolve?
               </h2>
-              <p>
-                É tarde. Você abre uma conversa antiga “só para ver uma data” e,
-                meia hora depois, sabe até o horário exato de cada mensagem, mas
-                não entendeu nada de novo. O celular continua sendo só um
-                celular, e você continua se sentindo mal.
-              </p>
-              <p>
-                Ficar repetindo a mesma dúvida cansa, mas não fecha a história.
-                O que fecha a história é enxergar com clareza o que aconteceu,
-                sem precisar virar detetive da vida do outro nem ficar esperando
+              <p className="text-xl text-foreground/90 leading-relaxed text-center">
+                Ficar repetindo a mesma dúvida cansa, mas não fecha a história. O
+                que fecha é enxergar com clareza o que aconteceu, sem esperar
                 uma confissão que talvez nunca chegue.
               </p>
 
-              {/* 3 PASSOS (mesmo card do Home) */}
-              <div className="mt-12 bg-white border border-border/50 shadow-sm p-8 rounded-2xl">
-                <h3 className="text-xl md:text-2xl font-display text-primary mb-6 font-semibold border-b border-border/40 pb-4">
-                  Três passos simples para sair da confusão:
-                </h3>
-                <ul className="space-y-6 text-base md:text-lg text-foreground/80">
+              <div className="mt-10 bg-white border border-border/50 shadow-sm p-8 rounded-2xl">
+                <ul className="space-y-6 text-lg text-foreground/85">
                   <li className="flex items-start gap-4">
                     <span className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">
                       1
                     </span>
                     <span>
                       <strong>Entender</strong> por que uma relação que te fez
-                      mal ainda aparece na sua cabeça o tempo todo.
+                      mal ainda aparece na sua cabeça.
                     </span>
                   </li>
                   <li className="flex items-start gap-4">
@@ -739,8 +691,8 @@ export default function SalesLetter() {
                       2
                     </span>
                     <span>
-                      <strong>Separar</strong> o que é saudade, o que é culpa, o
-                      que é alívio e o que foi controle disfarçado de cuidado.
+                      <strong>Separar</strong> saudade, culpa, alívio e controle
+                      disfarçado de cuidado.
                     </span>
                   </li>
                   <li className="flex items-start gap-4">
@@ -749,7 +701,7 @@ export default function SalesLetter() {
                     </span>
                     <span>
                       <strong>Fechar a porta</strong> cuidando do que depende de
-                      você hoje, sem esperar um pedido de desculpas.
+                      você hoje.
                     </span>
                   </li>
                 </ul>
@@ -765,40 +717,31 @@ export default function SalesLetter() {
         >
           <div className="container">
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-center mb-4">
+              <h2 className="font-sans text-3xl md:text-4xl font-bold tracking-tight text-primary text-center mb-10">
                 Leia um trecho antes de decidir
               </h2>
-              <p className="text-center text-lg text-foreground/75 font-serif mb-10">
-                Veja como as aulas são escritas na prática e um exemplo real de
-                exercício que você vai encontrar lá dentro.
-              </p>
 
               <div className="bg-white rounded-2xl border border-border/40 shadow-sm overflow-hidden">
                 <div className="flex items-center justify-between px-6 md:px-8 py-4 border-b border-border/20 bg-secondary/10">
-                  <span className="font-display text-xs font-bold uppercase tracking-widest text-primary">
+                  <span className="font-sans text-xs font-bold uppercase tracking-widest text-primary">
                     Módulo 0 · Aula 1
                   </span>
-                  <span className="text-xs text-foreground/60 font-serif italic">
-                    Como usar este curso
+                  <span className="text-xs text-foreground/60 italic">
+                    Amostra real
                   </span>
                 </div>
 
-                <div className="p-6 md:p-10 space-y-6 text-base md:text-lg text-foreground/90 leading-relaxed">
-                  <p>
+                <div className="p-6 md:p-10 space-y-6 text-lg text-foreground/90 leading-relaxed">
+                  <p className="mb-0">
                     Seria ótimo se existisse um botão capaz de escanear uma
                     relação e imprimir um resultado:{" "}
                     <strong>diagnóstico da história, complicada</strong>; culpa,
                     43% sua e 57% da outra pessoa; recomendação, bloquear às
                     14h37.
                   </p>
-                  <p>
-                    Infelizmente, relações humanas não vêm com manual de
-                    instruções nem luz no painel avisando que uma conversa vai
-                    mexer com a sua autoestima pelos próximos três anos.
-                  </p>
 
                   <blockquote className="border-l-4 border-accent pl-5 py-1 my-6">
-                    <p className="font-serif italic text-lg md:text-xl text-primary mb-0">
+                    <p className="font-serif italic text-xl md:text-2xl text-primary mb-0">
                       “É como ir ao mercado comprar leite e voltar com uma
                       discussão sobre a infância do caixa, três quilos de culpa
                       e nenhum leite.”
@@ -807,17 +750,14 @@ export default function SalesLetter() {
 
                   <div className="bg-secondary/15 rounded-xl p-6 border border-border/40">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="font-display text-xs font-bold uppercase tracking-wider text-primary">
+                      <span className="font-sans text-sm font-bold uppercase tracking-wider text-primary">
                         Exercício · A autópsia da saudade
                       </span>
                       <span className="text-xs text-foreground/60">
                         Módulo 1 · Aula 3
                       </span>
                     </div>
-                    <p className="text-sm text-foreground/75 mb-3">
-                      Escolha um momento em que bateu saudade e complete:
-                    </p>
-                    <ul className="space-y-2 text-sm md:text-base">
+                    <ul className="space-y-2 text-base md:text-lg">
                       {[
                         "Naquele momento eu estava...",
                         "O que eu queria receber era...",
@@ -826,7 +766,7 @@ export default function SalesLetter() {
                       ].map((item) => (
                         <li
                           key={item}
-                          className="bg-white rounded-lg px-4 py-2.5 border border-border/30 flex items-center gap-2.5"
+                          className="bg-white rounded-lg px-4 py-3 border border-border/30 flex items-center gap-2.5"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
                           <span>{item}</span>
@@ -834,12 +774,6 @@ export default function SalesLetter() {
                       ))}
                     </ul>
                   </div>
-
-                  <p className="text-sm text-foreground/65 mb-0">
-                    Todas as 27 aulas seguem essa mesma linha: explicação
-                    simples, cenas do dia a dia e um exercício prático para
-                    aplicar no seu ritmo.
-                  </p>
                 </div>
               </div>
             </div>
@@ -855,16 +789,15 @@ export default function SalesLetter() {
             <div className="max-w-4xl mx-auto">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-white/5 border border-white/10 p-8 md:p-14 shadow-2xl rounded-2xl">
                 <div className="space-y-5">
-                  <h2 className="font-display text-3xl md:text-4xl font-bold text-white leading-tight">
+                  <h2 className="font-sans text-3xl md:text-4xl font-bold text-white leading-tight">
                     Comece a organizar essa história hoje.
                   </h2>
-                  <ul className="space-y-3 text-base text-primary-foreground/85">
+                  <ul className="space-y-3 text-lg text-primary-foreground/85">
                     {[
-                      "7 módulos e 27 aulas 100% em texto para ler no celular",
-                      "Cerca de 6 horas de leitura e prática",
-                      "Mais de 20 fichas e exercícios práticos",
-                      "Pix e cartão liberam na hora pela Eduzz",
-                      "7 dias de garantia",
+                      "Leitura direta no celular",
+                      "Mais de 20 exercícios práticos",
+                      "Pix e cartão liberam na hora",
+                      "7 dias de garantia pela Eduzz",
                     ].map((item) => (
                       <li key={item} className="flex gap-3 items-start">
                         <span className="text-accent font-bold">✓</span>
@@ -872,11 +805,6 @@ export default function SalesLetter() {
                       </li>
                     ))}
                   </ul>
-                  <p className="text-sm text-primary-foreground/75 pt-2 border-t border-white/10">
-                    <strong className="text-white">Não é para você se:</strong>{" "}
-                    você procura uma fórmula para fazer o ex voltar ou um
-                    diagnóstico da outra pessoa.
-                  </p>
                 </div>
 
                 <OfferCard where="offer_final" />
@@ -889,21 +817,23 @@ export default function SalesLetter() {
         <section className="bg-white section-padding">
           <div className="container">
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-center mb-10">Perguntas frequentes</h2>
+              <h2 className="font-sans text-3xl md:text-4xl font-bold tracking-tight text-primary text-center mb-10">
+                Perguntas frequentes
+              </h2>
               <div className="space-y-4">
                 {faqs.map(([question, answer]) => (
                   <details
                     key={question}
                     className="group border border-border/40 bg-white p-6 rounded-2xl cursor-pointer shadow-sm transition-all select-none"
                   >
-                    <summary className="font-display text-lg font-semibold text-primary list-none flex justify-between items-center gap-4">
+                    <summary className="font-sans text-lg font-bold text-primary list-none flex justify-between items-center gap-4">
                       <span>{question}</span>
                       <span className="text-accent text-2xl font-light transition-transform duration-300 group-open:rotate-45 shrink-0">
                         +
                       </span>
                     </summary>
                     <p
-                      className="mt-4 pt-4 border-t border-border/20 text-base text-foreground/80 leading-relaxed cursor-default mb-0"
+                      className="mt-4 pt-4 border-t border-border/20 text-base md:text-lg text-foreground/80 leading-relaxed cursor-default mb-0"
                       onClick={(e) => e.stopPropagation()}
                     >
                       {answer}
@@ -919,7 +849,7 @@ export default function SalesLetter() {
         <section className="bg-secondary/20 border-t border-border/30 py-8 px-5">
           <div className="container">
             <div className="max-w-4xl mx-auto text-sm leading-relaxed text-foreground/80">
-              <p className="font-display font-bold text-primary mb-1">
+              <p className="font-sans font-bold text-primary mb-1">
                 Se existe risco, a sua segurança vem primeiro
               </p>
               <p className="mb-0">
@@ -933,7 +863,7 @@ export default function SalesLetter() {
         </section>
       </main>
 
-      {/* FOOTER (mesmo estilo do Home) */}
+      {/* FOOTER */}
       <footer className="py-12 bg-background border-t border-border">
         <div className="container flex flex-col md:flex-row justify-between items-center gap-8">
           <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-0">
