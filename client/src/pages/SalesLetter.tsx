@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { Award, Clock, GraduationCap, Menu, X } from "lucide-react";
+import {
+  Award,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  GraduationCap,
+  Menu,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const CHECKOUT_URL = "https://chk.eduzz.com/R9JXK52P0X";
@@ -20,33 +30,45 @@ const headStyle = {
 const traps = [
   {
     number: "01",
+    badge: "Ruminação",
     title: "Assuntos sem resposta",
     text: "Sua cabeça vira uma sala de roteiristas de madrugada, tentando explicar como alguém tão carinhoso virou um estranho sem aviso.",
+    tone: "featured",
   },
   {
     number: "02",
+    badge: "Alívio",
     title: "Confundir alívio com amor",
     text: "Depois de dias de frieza ou briga, um simples gesto de carinho faz você relaxar. Você chama o fim do sufoco de amor.",
+    tone: "card",
   },
   {
     number: "03",
+    badge: "Dúvida",
     title: "O outro define o que você sente",
     text: "A pessoa insiste que você está exagerando. Aos poucos, você para de confiar na própria cabeça e espera a aprovação dela até para ir embora.",
+    tone: "strip",
   },
   {
     number: "04",
+    badge: "Intermitência",
     title: "A gangorra do quente e frio",
     text: "Num dia é carinho, no outro é distância. Sem padrão nenhum, você continua tentando acertar a fórmula para trazer quem ela era no começo.",
+    tone: "card",
   },
   {
     number: "05",
+    badge: "Culpa",
     title: "Culpa de ir embora",
     text: "Quando a pessoa se faz de vítima, quem gosta de ajudar fica preso pela culpa. Parece que seguir a vida é abandonar alguém incapaz.",
+    tone: "strip",
   },
   {
     number: "06",
+    badge: "Fechamento",
     title: "Esperar a confissão",
     text: "A ideia escondida de que essa porta só fecha no dia em que o outro pedir desculpas de verdade e admitir tudo o que fez.",
+    tone: "featured",
   },
 ];
 
@@ -54,10 +76,7 @@ const modules = [
   {
     number: "00",
     title: "Comece aqui",
-    lessons: [
-      "Como usar este curso",
-      "Quando a reflexão deve esperar",
-    ],
+    lessons: ["Como usar este curso", "Quando a reflexão deve esperar"],
   },
   {
     number: "01",
@@ -304,6 +323,11 @@ function OfferCard({ where }: { where: string }) {
       style={sansStyle}
       className="bg-white rounded-xl p-6 sm:p-8 text-center flex flex-col items-center justify-center shadow-xl text-foreground"
     >
+      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider mb-3">
+        <Sparkles size={12} />
+        Acesso imediato · Eduzz
+      </div>
+
       <div className="flex items-baseline justify-center gap-1.5 mb-1">
         <span className="text-sm font-medium text-foreground/60">12x de</span>
         <span
@@ -320,9 +344,14 @@ function OfferCard({ where }: { where: string }) {
 
       <CTA where={where} />
 
-      <p className="text-xs text-foreground/55 mt-3 mb-0">
-        Pix e cartão na hora · 7 dias de garantia · Eduzz
-      </p>
+      <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
+        <span className="px-2.5 py-0.5 rounded-full bg-secondary/40 text-[11px] font-medium text-foreground/75">
+          Pix & Cartão
+        </span>
+        <span className="px-2.5 py-0.5 rounded-full bg-secondary/40 text-[11px] font-medium text-foreground/75">
+          7 dias de garantia
+        </span>
+      </div>
     </div>
   );
 }
@@ -340,7 +369,7 @@ export default function SalesLetter() {
 
   const navLinks = [
     { name: "O que prende", href: "#o-que-prende" },
-    { name: "Conteúdo", href: "#curso" },
+    { name: "Aulas", href: "#curso" },
     { name: "Profissional", href: "#profissional" },
     { name: "Amostra", href: "#amostra" },
   ];
@@ -350,12 +379,12 @@ export default function SalesLetter() {
       style={sansStyle}
       className="selection:bg-accent/30 selection:text-primary bg-background text-foreground"
     >
-      {/* HEADER */}
+      {/* HEADER TRANSPARENTE SOBREPOSTO SEM EMPURRAR O HERO */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
-            ? "bg-background/95 backdrop-blur-md py-3 shadow-sm"
-            : "bg-black/45 lg:bg-transparent py-4 lg:py-6"
+            ? "bg-background/95 backdrop-blur-md py-3 shadow-sm border-b border-border/30"
+            : "bg-gradient-to-b from-black/60 to-transparent lg:bg-transparent py-3.5 lg:py-5"
         }`}
       >
         <nav className="container flex items-center justify-between">
@@ -424,8 +453,8 @@ export default function SalesLetter() {
       </AnimatePresence>
 
       <main>
-        {/* HERO */}
-        <section className="relative min-h-[82svh] lg:min-h-[80vh] flex items-end lg:items-center pb-10 pt-24 lg:pt-20 lg:pb-10 bg-background overflow-hidden">
+        {/* HERO — ENCOSTADO NO TOPO, SEM ESPAÇAMENTO EXTRA */}
+        <section className="relative min-h-[84svh] lg:min-h-[82vh] flex items-end lg:items-center pb-8 pt-14 lg:pt-16 lg:pb-10 bg-background overflow-hidden">
           <div className="absolute inset-0 z-0 lg:hidden">
             <img
               src={asset("jorge-banner-frontal.webp")}
@@ -434,32 +463,37 @@ export default function SalesLetter() {
               decoding="sync"
               className="w-full h-full object-cover object-[50%_14%] saturate-[0.62]"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/55 to-[#141718]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/50 to-[#141718]" />
           </div>
 
           <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              transition={{ duration: 0.55 }}
             >
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 lg:bg-primary/10 text-white lg:text-primary text-[11px] font-semibold tracking-wide mb-3 backdrop-blur-sm">
+                <BookOpen size={12} />
+                Curso em texto · 27 aulas
+              </div>
+
               <h1
                 style={headStyle}
-                className="text-white lg:text-foreground mb-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.1] tracking-tight"
+                className="text-white lg:text-foreground mb-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.08] tracking-tight"
               >
                 Tentar “esquecer à força” não funciona.
               </h1>
 
-              <div className="space-y-2.5 mb-6 max-w-xl">
-                <div className="bg-[#1b2e2e] lg:bg-primary text-white px-5 py-4 rounded-xl border border-white/15 lg:border-none">
+              <div className="space-y-2.5 mb-5 max-w-xl">
+                <div className="bg-[#1b2e2e] lg:bg-primary text-white px-5 py-3.5 rounded-xl border border-white/15 lg:border-none">
                   <p className="text-base sm:text-lg font-semibold leading-snug mb-0">
                     Ficar com o pensamento preso em uma relação que já acabou não
                     significa que ainda exista sentimento.
                   </p>
                 </div>
 
-                <div className="bg-white text-foreground px-5 py-3.5 rounded-xl border-l-4 border-accent shadow-sm">
+                <div className="bg-white text-foreground px-5 py-3 rounded-xl border-l-4 border-accent shadow-sm">
                   <p className="text-sm sm:text-base leading-snug mb-0">
                     <strong className="text-primary">
                       A sua cabeça não repete só o que ela quer de volta:
@@ -481,7 +515,7 @@ export default function SalesLetter() {
               initial={{ opacity: 0, scale: 0.98 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.65 }}
               className="hidden lg:block relative aspect-[4/4.6] max-w-md mx-auto lg:ml-auto bg-secondary overflow-hidden saturate-[0.65] hover:saturate-100 transition-all duration-500 shadow-xl rounded-2xl"
             >
               <img
@@ -495,85 +529,119 @@ export default function SalesLetter() {
           </div>
         </section>
 
-        {/* 6 COISAS — CARDS COMPACTOS E DIREITOS */}
+        {/* 6 COISAS — TEXTO EM PRIMEIRO PLANO + VARIAÇÃO VISUAL */}
         <section id="o-que-prende" className="bg-white py-10 sm:py-12">
           <div className="container">
             <div className="max-w-5xl mx-auto">
+              <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
+                <span className="px-3 py-1 rounded-full bg-accent/15 text-accent text-[11px] font-bold uppercase tracking-wider">
+                  Identificação imediata
+                </span>
+              </div>
               <h2
                 style={headStyle}
-                className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-primary text-center mb-6 sm:mb-8 max-w-2xl mx-auto leading-tight"
+                className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary text-center mb-6 max-w-xl mx-auto leading-tight"
               >
-                6 coisas que mantêm você preso mesmo depois do fim
+                6 coisas que prendem você depois do fim
               </h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
-                {traps.map((item) => (
-                  <div
-                    key={item.number}
-                    className="bg-white px-5 py-4 rounded-xl border border-border/50 border-l-4 border-l-primary"
-                  >
-                    <div className="flex items-baseline gap-2.5 mb-1.5">
-                      <span className="text-xs font-bold uppercase tracking-wider text-accent shrink-0">
-                        {item.number}
-                      </span>
-                      <h3
-                        style={headStyle}
-                        className="text-lg sm:text-xl font-bold text-primary leading-snug mb-0"
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {traps.map((item) => {
+                  const isFeatured = item.tone === "featured";
+                  const isStrip = item.tone === "strip";
+                  return (
+                    <div
+                      key={item.number}
+                      className={`rounded-xl p-5 flex flex-col justify-between gap-3 ${
+                        isFeatured
+                          ? "bg-[#162627] text-white border border-primary/20"
+                          : isStrip
+                            ? "bg-[#F4F3EF] text-foreground border-l-4 border-l-accent"
+                            : "bg-white text-foreground border border-border/60 shadow-xs"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                            isFeatured
+                              ? "bg-white/15 text-white"
+                              : "bg-primary/10 text-primary"
+                          }`}
+                        >
+                          {item.number} · {item.badge}
+                        </span>
+                      </div>
+
+                      <p
+                        className={`text-[17px] sm:text-lg font-medium leading-snug mb-0 ${
+                          isFeatured ? "text-white" : "text-foreground"
+                        }`}
+                      >
+                        {item.text}
+                      </p>
+
+                      <span
+                        className={`text-xs font-semibold tracking-wide ${
+                          isFeatured ? "text-white/65" : "text-primary/70"
+                        }`}
                       >
                         {item.title}
-                      </h3>
+                      </span>
                     </div>
-                    <p className="text-[15px] sm:text-base text-foreground/85 leading-snug mb-0">
-                      {item.text}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
         </section>
 
-        {/* CONTEÚDO DO CURSO — DIRETO, SEM ACORDEÃO */}
+        {/* CONTEÚDO DO CURSO — MÓDULOS RECUADOS, AULAS EM EVIDÊNCIA */}
         <section
           id="curso"
           className="py-12 sm:py-14 bg-[#ECEEEF] border-y border-border/30"
         >
           <div className="container">
             <div className="max-w-5xl mx-auto">
-              <div className="text-center mb-8">
-                <h2
-                  style={headStyle}
-                  className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-primary mb-2"
-                >
-                  7 módulos · 27 aulas em texto
-                </h2>
-                <p className="text-sm sm:text-base text-foreground/75 mb-0">
-                  Leitura direta com exercícios práticos, sem vídeo longo.
-                </p>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white text-primary text-[11px] font-bold uppercase tracking-wider mb-2 border border-border/40">
+                    Grade completa
+                  </span>
+                  <h2
+                    style={headStyle}
+                    className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary mb-0"
+                  >
+                    27 aulas em texto para ler no seu ritmo
+                  </h2>
+                </div>
+                <span className="text-xs font-semibold text-foreground/65">
+                  7 módulos · +20 exercícios
+                </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {modules.map((mod) => (
                   <div
                     key={mod.number}
-                    className="bg-white rounded-xl border border-border/50 p-5"
+                    className="bg-white rounded-xl border border-border/50 p-4 sm:p-5"
                   >
-                    <div className="flex items-baseline gap-2.5 mb-3 pb-2.5 border-b border-border/30">
-                      <span className="text-xs font-bold text-accent">
-                        {mod.number}
+                    <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-border/30">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/55">
+                        Módulo {mod.number} · {mod.title}
                       </span>
-                      <h3
-                        style={headStyle}
-                        className="text-base sm:text-lg font-bold text-primary leading-snug mb-0"
-                      >
-                        {mod.title}
-                      </h3>
+                      <span className="px-2 py-0.5 rounded-full bg-primary/8 text-primary text-[10px] font-bold shrink-0">
+                        {mod.lessons.length} aulas
+                      </span>
                     </div>
-                    <ul className="space-y-1.5 text-sm text-foreground/85 pl-0 mb-0 list-none">
+
+                    <ul className="space-y-1.5 pl-0 mb-0 list-none">
                       {mod.lessons.map((lesson, idx) => (
-                        <li key={lesson} className="flex gap-2">
-                          <span className="text-accent font-semibold shrink-0">
-                            {idx + 1}.
+                        <li
+                          key={lesson}
+                          className="flex items-start gap-2.5 rounded-lg bg-[#F7F6F2] px-3 py-2 text-[15px] font-medium text-foreground leading-snug"
+                        >
+                          <span className="text-xs font-bold text-accent mt-0.5 shrink-0">
+                            {String(idx + 1).padStart(2, "0")}
                           </span>
                           <span>{lesson}</span>
                         </li>
@@ -603,17 +671,21 @@ export default function SalesLetter() {
               </div>
 
               <div className="md:col-span-7 space-y-4">
-                <div>
-                  <h2
-                    style={headStyle}
-                    className="text-2xl sm:text-3xl font-extrabold text-primary mb-0.5"
-                  >
-                    Jorge Dias
-                  </h2>
-                  <p className="text-xs sm:text-sm font-semibold text-accent uppercase tracking-wider mb-0">
-                    Psicólogo · CRP 08/31462
-                  </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider">
+                    CRP 08/31462
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-accent/15 text-accent text-[11px] font-bold uppercase tracking-wider">
+                    Psicoeducação
+                  </span>
                 </div>
+
+                <h2
+                  style={headStyle}
+                  className="text-2xl sm:text-3xl font-extrabold text-primary mb-0"
+                >
+                  Jorge Dias
+                </h2>
 
                 <p className="text-base sm:text-lg text-foreground/85 leading-relaxed mb-0">
                   Reuni neste curso o que mais ajuda no consultório quando
@@ -658,6 +730,9 @@ export default function SalesLetter() {
           <div className="container">
             <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-white/5 border border-white/10 p-6 sm:p-10 rounded-2xl">
               <div className="space-y-3">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-bold uppercase tracking-wider">
+                  Formato em texto
+                </span>
                 <h2
                   style={headStyle}
                   className="text-2xl sm:text-3xl font-extrabold text-white leading-tight mb-0"
@@ -678,18 +753,23 @@ export default function SalesLetter() {
         <section className="bg-white py-12 sm:py-14">
           <div className="container">
             <div className="max-w-3xl mx-auto space-y-5">
-              <h2
-                style={headStyle}
-                className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary text-center mb-0"
-              >
-                Por que “só bloquear” não resolve?
-              </h2>
+              <div className="text-center">
+                <span className="inline-block px-3 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider mb-2">
+                  Virada de chave
+                </span>
+                <h2
+                  style={headStyle}
+                  className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary mb-0"
+                >
+                  Por que “só bloquear” não resolve?
+                </h2>
+              </div>
               <p className="text-base sm:text-lg text-foreground/85 leading-relaxed text-center mb-0">
                 Repetir a mesma dúvida cansa, mas não fecha a história. O que
                 fecha é enxergar o que aconteceu sem esperar uma confissão.
               </p>
 
-              <div className="bg-secondary/15 border border-border/40 p-6 rounded-2xl space-y-4">
+              <div className="bg-[#F4F3EF] border border-border/40 p-5 sm:p-6 rounded-2xl space-y-3.5">
                 {[
                   [
                     "1",
@@ -707,11 +787,14 @@ export default function SalesLetter() {
                     "cuidando do que depende de você hoje.",
                   ],
                 ].map(([n, title, desc]) => (
-                  <div key={n} className="flex items-start gap-3.5">
+                  <div
+                    key={n}
+                    className="flex items-start gap-3.5 bg-white px-4 py-3 rounded-xl border border-border/30"
+                  >
                     <span className="w-7 h-7 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                       {n}
                     </span>
-                    <p className="text-sm sm:text-base text-foreground/85 mb-0">
+                    <p className="text-sm sm:text-base text-foreground/90 mb-0">
                       <strong className="text-primary">{title}</strong> {desc}
                     </p>
                   </div>
@@ -728,17 +811,24 @@ export default function SalesLetter() {
         >
           <div className="container">
             <div className="max-w-3xl mx-auto">
-              <h2
-                style={headStyle}
-                className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary text-center mb-6"
-              >
-                Leia um trecho antes de decidir
-              </h2>
+              <div className="text-center mb-6">
+                <span className="inline-block px-3 py-0.5 rounded-full bg-white text-primary text-[11px] font-bold uppercase tracking-wider mb-2 border border-border/40">
+                  Trecho real
+                </span>
+                <h2
+                  style={headStyle}
+                  className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary mb-0"
+                >
+                  Leia um trecho antes de decidir
+                </h2>
+              </div>
 
               <div className="bg-white rounded-2xl border border-border/40 overflow-hidden">
                 <div className="flex items-center justify-between px-5 py-3 border-b border-border/20 bg-secondary/10 text-xs font-semibold text-primary">
                   <span>Módulo 0 · Aula 1</span>
-                  <span className="text-foreground/60">Amostra real</span>
+                  <span className="px-2 py-0.5 rounded-full bg-accent/15 text-accent text-[10px] font-bold uppercase">
+                    Amostra
+                  </span>
                 </div>
 
                 <div className="p-5 sm:p-8 space-y-5 text-base text-foreground/90 leading-relaxed">
@@ -763,7 +853,7 @@ export default function SalesLetter() {
                       <span className="text-xs font-bold uppercase tracking-wider text-primary">
                         Exercício · A autópsia da saudade
                       </span>
-                      <span className="text-xs text-foreground/60">
+                      <span className="px-2 py-0.5 rounded-full bg-white text-foreground/65 text-[11px] font-medium">
                         Módulo 1 · Aula 3
                       </span>
                     </div>
@@ -798,6 +888,10 @@ export default function SalesLetter() {
           <div className="container">
             <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center bg-white/5 border border-white/10 p-6 sm:p-10 rounded-2xl">
               <div className="space-y-4">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-bold uppercase tracking-wider">
+                  <CheckCircle2 size={12} />
+                  Tudo incluído
+                </span>
                 <h2
                   style={headStyle}
                   className="text-2xl sm:text-3xl font-extrabold text-white leading-tight mb-0"
@@ -861,16 +955,19 @@ export default function SalesLetter() {
         {/* SEGURANÇA */}
         <section className="bg-secondary/20 border-t border-border/30 py-6 px-5">
           <div className="container">
-            <div className="max-w-4xl mx-auto text-xs sm:text-sm leading-relaxed text-foreground/80">
-              <p className="font-bold text-primary mb-1">
-                Se existe risco, a sua segurança vem primeiro
-              </p>
-              <p className="mb-0">
-                Se há ameaça, perseguição, violência, controle financeiro,
-                isolamento, monitoramento ou medo de retaliação, procure ajuda
-                adequada. Não use este curso para confrontar alguém que ameaça
-                você. Ligue 180 · 190 em emergências · CVV 188.
-              </p>
+            <div className="max-w-4xl mx-auto flex items-start gap-3 text-xs sm:text-sm leading-relaxed text-foreground/80">
+              <ShieldCheck className="text-primary shrink-0 mt-0.5" size={18} />
+              <div>
+                <p className="font-bold text-primary mb-1">
+                  Se existe risco, a sua segurança vem primeiro
+                </p>
+                <p className="mb-0">
+                  Se há ameaça, perseguição, violência, controle financeiro,
+                  isolamento, monitoramento ou medo de retaliação, procure ajuda
+                  adequada. Não use este curso para confrontar alguém que ameaça
+                  você. Ligue 180 · 190 em emergências · CVV 188.
+                </p>
+              </div>
             </div>
           </div>
         </section>
