@@ -10,8 +10,8 @@ const sans = { fontFamily: "Inter, system-ui, sans-serif" };
 const head = { fontFamily: '"Plus Jakarta Sans", Inter, system-ui, sans-serif' };
 
 const navLinks = [
-  ["O que prende", "#o-que-prende"],
-  ["Trecho", "#amostra"],
+  ["Por que ainda penso", "#porque"],
+  ["Caminho", "#caminho"],
   ["Aulas", "#curso"],
   ["Profissional", "#profissional"],
 ];
@@ -35,11 +35,6 @@ const modules: [string, string[]][] = [
   ["Encerrar sem esperar confissão", ["E se o pedido de desculpas nunca vier?", "Pensando ou só dando voltas?", "Recuperar a própria referência", "Segurança, próximos passos e o que começa agora"]],
 ];
 
-const pains = [
-  ["“Eu me sinto culpado por ter ido embora.”", "Módulo 3: limites, sacrifícios e autonomia."],
-  ["“Já não sei se o exagero era meu.”", "Módulos 2 e 3: interpretação, invalidação e referência própria."],
-  ["“Ainda preciso falar com essa pessoa.”", "Módulo 1: como manter o contato necessário sem reabrir a intimidade."],
-];
 
 const faqs = [
   ["O curso é em vídeo ou em texto?", "100% em texto, para ler no celular ou no computador, com exercícios práticos."],
@@ -49,6 +44,14 @@ const faqs = [
   ["É um teste para saber se meu ex é narcisista?", "Não. O curso não dá diagnóstico. Ele ajuda você a observar atitudes e padrões sem depender de rótulo."],
   ["Como recebo o acesso?", "Pix ou cartão liberam na hora pela Eduzz (Nutror). Boleto leva de 1 a 3 dias úteis."],
   ["E se eu não gostar?", "Você tem 7 dias para pedir reembolso pela Eduzz."],
+];
+
+const returns = [
+  ["A pessoa", "Pode ser saudade mesmo. Sentir isso não obriga você a voltar: a saudade pode ser sentida sem ser obedecida."],
+  ["A falta", "Talvez seja falta da rotina, da companhia ou de ter alguém para dividir o domingo. O silêncio coloca um rosto em todos os cômodos."],
+  ["Uma ferida", "Algo que machucou continua pedindo reconhecimento. Voltar a isso não quer dizer que você queira a relação de novo."],
+  ["Uma dúvida", "Como alguém tão carinhoso ficou distante? A mente também revisita aquilo que não conseguiu organizar."],
+  ["A história que eu queria ter vivido", "Um término pode encerrar um futuro que só existia na imaginação. Essa perda também pesa."],
 ];
 
 function track(event: string, params: Record<string, unknown> = {}) {
@@ -151,21 +154,10 @@ function Section({ id, title, tone = "bg-white", children }: { id?: string; titl
 export default function SalesLetter() {
   usePageSetup();
   const [menu, setMenu] = useState(false);
-  const [showBar, setShowBar] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      // Esconde a barra fixa quando a oferta está na tela
-      const offer = document.getElementById("oferta")?.getBoundingClientRect();
-      const offerVisible = offer && offer.top < window.innerHeight && offer.bottom > 0;
-      setShowBar(window.scrollY > 600 && !offerVisible);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const [came, setCame] = useState<number | null>(null);
 
   return (
-    <div style={sans} className="bg-background text-foreground pb-20 md:pb-0">
+    <div style={sans} className="bg-background text-foreground">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border/30 bg-background/95 backdrop-blur-md">
         <nav className="container flex h-14 items-center justify-between">
           <Link href="/" style={head} className="text-base font-bold text-primary">
@@ -197,35 +189,63 @@ export default function SalesLetter() {
                 O ex foi embora. O triplex na sua cabeça continua ocupado?
               </h1>
               <p className="text-lg leading-relaxed text-foreground/85 mb-6">
-                Um curso em texto, com bom humor e exercícios, para entender <strong>por que essa relação ainda volta</strong> e o que depende de você agora.
+                Você sabe que acabou, talvez saiba até que fazia mal, e mesmo assim a história volta. Isso não significa que você queira voltar. O caminho começa por entender <strong>o que a sua cabeça ainda está tentando resolver</strong>.
               </p>
-              <a href="#oferta" className={button}>Quero ler o curso</a>
-              <a href="#amostra" className="block py-3 text-center text-sm font-semibold text-primary underline underline-offset-4">
-                Ler um trecho antes
-              </a>
-              <p className="text-center text-sm text-foreground/70 mb-0">
-                Com Jorge Dias, psicólogo, CRP 08/31462. Garantia de 7 dias.
-              </p>
+              <a href="#porque" className={button}>Entender por que ainda penso</a>
+              <p className="mt-3 text-center text-sm text-foreground/70 mb-0">Jorge Dias, psicólogo, CRP 08/31462</p>
             </div>
             <img src={asset("jorge-banner-frontal.webp")} alt="Psicólogo Jorge Dias" loading="lazy" className="hidden lg:block ml-auto w-full max-w-md aspect-[4/4.6] rounded-2xl object-cover object-[50%_15%]" />
           </div>
         </section>
 
-        <Section id="o-que-prende" title="6 coisas que prendem você depois do fim">
-          <p className="text-lg text-foreground/85 mb-6">
-            Pensar na relação não significa querer voltar. Às vezes a cabeça repete o que ainda não conseguiu entender.
+        <Section id="porque" title="Por que você não consegue esquecer?">
+          <p className="text-lg leading-relaxed mb-4">
+            Pensamentos não são detectores de desejo. Você pode pensar em alguém por saudade, raiva, curiosidade, culpa ou porque ainda tenta entender o que aconteceu.
           </p>
+          <p className="leading-relaxed mb-6">
+            É como uma série em que o personagem gentil começa a mentir e sumir, e os créditos sobem sem explicação. A cabeça vira uma sala de roteiristas trabalhando sem autorização.
+          </p>
+          <div className="rounded-2xl bg-[#F4F3EF] p-5 sm:p-6">
+            <p style={head} className="text-lg font-bold text-primary mb-4">Teste agora: da última vez que essa pessoa apareceu na sua cabeça, o que veio?</p>
+            <div className="flex flex-wrap gap-2">
+              {returns.map(([label], i) => (
+                <button key={label} type="button" aria-pressed={came === i} onClick={() => setCame(i)} className={`rounded-lg border border-primary/30 px-4 py-2 text-sm font-semibold ${came === i ? "bg-primary text-primary-foreground" : "bg-white text-primary"}`}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div aria-live="polite">
+              {came !== null && (
+                <div className="mt-4 rounded-xl bg-white p-4 leading-relaxed">
+                  <p className="mb-3">{returns[came][1]}</p>
+                  <p className="mb-0 font-semibold text-primary">Agora complete: “Talvez eu não esteja querendo voltar. Talvez eu esteja tentando ______”.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </Section>
+
+        <Section id="o-que-prende" title="O que costuma manter a história aberta" tone="bg-[#F4F3EF]">
           <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
             {traps.map(([title, text]) => (
               <div key={title} className="border-l-4 border-accent pl-4">
                 <h3 style={head} className="text-lg font-bold leading-snug text-primary mb-1">{title}</h3>
-                <p className="text-base leading-relaxed mb-0">{text}</p>
+                <p className="leading-relaxed mb-0">{text}</p>
               </div>
             ))}
           </div>
         </Section>
 
-        <Section id="amostra" title="Leia um trecho antes de decidir" tone="bg-[#ECEEEF]">
+        <Section id="caminho" title="O caminho não é esquecer à força">
+          <p className="text-lg leading-relaxed mb-5">Repetir a mesma dúvida cansa, mas não fecha a história. O trabalho tem três movimentos:</p>
+          <ol className="list-decimal pl-5 space-y-3 mb-0">
+            <li><strong className="text-primary">Entender</strong> por que uma relação difícil ainda aparece na sua cabeça.</li>
+            <li><strong className="text-primary">Separar</strong> saudade, culpa, alívio e controle disfarçado de cuidado.</li>
+            <li><strong className="text-primary">Cuidar</strong> do que depende de você hoje, sem esperar uma confissão.</li>
+          </ol>
+        </Section>
+
+        <Section id="amostra" title="Veja esse caminho na prática" tone="bg-[#ECEEEF]">
           <div className="rounded-2xl bg-white p-5 sm:p-8 space-y-6 leading-relaxed">
             <div>
               <p className="text-sm font-semibold text-primary/70 mb-2">Módulo 0, aula 1</p>
@@ -248,13 +268,10 @@ export default function SalesLetter() {
               </ul>
             </div>
           </div>
-          <div className="mt-6">
-            <Buy where="sample" />
-          </div>
         </Section>
 
-        <Section id="curso" title="O que você lê lá dentro">
-          <p className="text-foreground/80 mb-5">27 aulas curtas em texto e 25 exercícios. Toque em um módulo para ver as aulas.</p>
+        <Section id="curso" title="O curso que organiza esse caminho">
+          <p className="text-foreground/80 mb-5">Com bom humor e sem diagnosticar ninguém: 27 aulas curtas em texto e 25 exercícios. Toque em um módulo para ver as aulas.</p>
           <div className="space-y-3">
             {modules.map(([title, lessons], i) => (
               <details key={title} open={i === 1} className="rounded-xl border border-border/60 p-4">
@@ -301,15 +318,15 @@ export default function SalesLetter() {
           </div>
         </Section>
 
-        <Section title="Talvez não seja só o triplex" tone="bg-[#ECEEEF]">
-          <div className="space-y-3">
-            {pains.map(([pain, answer]) => (
-              <div key={pain} className="rounded-xl bg-white p-4">
-                <p className="font-bold text-primary mb-1">{pain}</p>
-                <p className="text-sm mb-0">{answer}</p>
-              </div>
-            ))}
+        <Section title="E quando o que prende é a culpa?" tone="bg-[#ECEEEF]">
+          <p className="text-lg leading-relaxed mb-4">“Depois de tudo que fiz por você.” Uma frase assim transforma a sua escolha numa ofensa, e ir embora passa a parecer ingratidão.</p>
+          <p className="leading-relaxed mb-4">Cuidado considera a sua vontade. Controle transforma ajuda em dívida. Gratidão não é um contrato de obediência.</p>
+          <div className="rounded-2xl bg-white p-5 mb-6">
+            <p className="font-bold text-primary mb-2">Pergunte a si mesmo</p>
+            <p className="mb-0">Quando você disse “obrigado, mas prefiro fazer de outro jeito”, a pessoa respeitou, ou cobrou e ameaçou?</p>
           </div>
+          <p className="mb-5">O curso trabalha essa situação no módulo 3, e também a dúvida sobre a própria percepção e o contato que não dá para cortar.</p>
+          <Buy where="second_pain" />
         </Section>
 
         <Section title="Perguntas frequentes">
@@ -320,9 +337,6 @@ export default function SalesLetter() {
                 <p className="mt-3 mb-0 text-sm leading-relaxed">{a}</p>
               </details>
             ))}
-          </div>
-          <div className="mt-8">
-            <Buy where="final" />
           </div>
         </Section>
 
@@ -348,11 +362,6 @@ export default function SalesLetter() {
         </div>
       </footer>
 
-      {showBar && (
-        <div className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-          <a href="#oferta" className={button}>Quero ler o curso</a>
-        </div>
-      )}
     </div>
   );
 }
