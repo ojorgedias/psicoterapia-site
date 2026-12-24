@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
+import { Award, Clock, GraduationCap, Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const CHECKOUT_URL = "https://chk.eduzz.com/R9JXK52P0X";
 const VIDEO_EMBED_URL = "";
@@ -10,54 +12,36 @@ const SITE_URL =
 const base = (import.meta as any).env?.BASE_URL ?? "/";
 const asset = (file: string) => `${base}${file}`;
 
-const headingFont = {
-  fontFamily: '"Sora", system-ui, sans-serif',
-};
-
-const bodyFont = {
-  fontFamily: '"Inter", system-ui, sans-serif',
-};
-
-const serifFont = {
-  fontFamily: '"Fraunces", Georgia, serif',
-};
-
 const traps = [
   {
     number: "01",
     title: "Assuntos que ficaram sem resposta",
     text: "Sua cabeça vira uma sala de roteiristas trabalhando de madrugada, tentando explicar como alguém que era carinhoso virou um estranho sem dar aviso.",
-    span: "md:col-span-7",
   },
   {
     number: "02",
     title: "Confundir alívio com amor",
     text: "Depois de dias de frieza ou briga, um simples gesto de carinho faz seus ombros relaxarem. Você chama o fim do sufoco de amor verdadeiro.",
-    span: "md:col-span-5",
   },
   {
     number: "03",
     title: "Quando o outro define o que você sente",
     text: "A pessoa insiste que você está exagerando ou inventando coisas. Aos poucos, você para de confiar na própria cabeça e espera a aprovação dela até para ir embora.",
-    span: "md:col-span-5",
   },
   {
     number: "04",
     title: "A gangorra do quente e frio",
     text: "Num dia é carinho, no outro é distância. Sem padrão nenhum, você continua tentando acertar a fórmula para trazer de volta quem essa pessoa era no começo.",
-    span: "md:col-span-7",
   },
   {
     number: "05",
     title: "Sentir que o outro precisa de você",
     text: "Quando a pessoa se faz de vítima ou de coitadinha, quem gosta de ajudar fica preso pela culpa. Parece que seguir a própria vida é abandonar alguém incapaz.",
-    span: "md:col-span-7",
   },
   {
     number: "06",
     title: "Achar que só acaba se o outro admitir",
     text: "A ideia escondida de que você só vai conseguir fechar essa porta no dia em que a pessoa pedir desculpas de verdade e reconhecer tudo o que fez.",
-    span: "md:col-span-5",
   },
 ];
 
@@ -237,30 +221,8 @@ function setupPage() {
     );
     meta("og:type", "website", true);
     meta("og:url", SITE_URL, true);
-    meta("og:image", `${base}jorge-banner-frontal.webp`, true);
+    meta("og:image", asset("jorge-banner-frontal.webp"), true);
     meta("twitter:card", "summary_large_image");
-
-    [
-      ["sales-preconnect", "https://fonts.googleapis.com"],
-      ["sales-preconnect-static", "https://fonts.gstatic.com"],
-    ].forEach(([id, href]) => {
-      if (!document.getElementById(id)) {
-        const link = document.createElement("link");
-        link.id = id;
-        link.rel = "preconnect";
-        link.href = href;
-        if (href.includes("gstatic")) link.crossOrigin = "anonymous";
-        document.head.appendChild(link);
-      }
-    });
-    if (!document.getElementById("sales-fonts")) {
-      const font = document.createElement("link");
-      font.id = "sales-fonts";
-      font.rel = "stylesheet";
-      font.href =
-        "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap";
-      document.head.appendChild(font);
-    }
 
     const courseSchema = document.createElement("script");
     courseSchema.id = "sales-course-schema";
@@ -306,13 +268,13 @@ function setupPage() {
 
 function CTA({
   where,
-  label = "Quero acessar o curso",
+  label = "Quero acessar o curso agora",
 }: {
   where: string;
   label?: string;
 }) {
   const classes =
-    "inline-flex min-h-14 w-full items-center justify-center rounded-lg bg-[#9c4a3c] px-7 text-center text-sm font-bold tracking-[0.01em] text-white transition hover:bg-[#823b2f] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1f3a3d]/30";
+    "w-full bg-primary text-primary-foreground hover:bg-accent hover:text-primary transition-colors duration-300 py-4 px-6 rounded-md font-semibold text-sm uppercase tracking-wider text-center inline-flex items-center justify-center";
   if (!CHECKOUT_URL) {
     return (
       <button
@@ -328,7 +290,6 @@ function CTA({
   return (
     <a
       href={CHECKOUT_URL}
-      style={headingFont}
       className={classes}
       onClick={() => {
         track("cta_click", { where, value: 130, currency: "BRL" });
@@ -346,32 +307,26 @@ function CTA({
 
 function OfferCard({ where }: { where: string }) {
   return (
-    <div className="rounded-xl border border-[#182122]/12 bg-white p-7 text-[#182122] md:p-9">
-      <p
-        style={headingFont}
-        className="mb-3 text-xs font-bold uppercase tracking-[0.1em] text-[#9c4a3c]"
-      >
+    <div className="bg-white rounded-xl p-8 md:p-10 text-center flex flex-col items-center justify-center shadow-xl text-foreground">
+      <span className="uppercase tracking-widest text-xs font-bold text-foreground/50 mb-4 block">
         7 módulos · 27 aulas em texto
-      </p>
-      <div className="mb-1 flex items-baseline gap-2">
-        <span className="text-base font-medium text-[#182122]/60">12x de</span>
-        <span
-          style={headingFont}
-          className="text-4xl font-extrabold tracking-[-0.03em] text-[#1f3a3d] md:text-5xl"
-        >
+      </span>
+
+      <div className="flex items-baseline justify-center gap-2 mb-1">
+        <span className="text-base font-medium text-foreground/60">12x de</span>
+        <span className="font-display text-4xl md:text-5xl font-bold text-primary tracking-tight">
           R$ 10,83
         </span>
       </div>
-      <p className="mb-5 text-sm text-[#182122]/70">
-        ou <strong className="text-[#182122]">R$ 130 à vista</strong> (o mesmo
-        valor de uma única sessão de terapia)
+
+      <p className="text-sm text-foreground/80 mb-6">
+        ou <strong>R$ 130 à vista</strong> (o valor de uma única sessão de
+        terapia)
       </p>
-      <div className="mb-6 border-t border-[#182122]/10 pt-4 text-xs leading-[1.6] text-[#182122]/60">
-        Anos de experiência clínica em relações difíceis reunidos em um material
-        que fica com você para ler e consultar sempre que precisar.
-      </div>
-      <CTA where={where} label="Quero acessar o curso agora" />
-      <p className="mb-0 mt-3 text-xs leading-[1.45] text-[#182122]/50">
+
+      <CTA where={where} />
+
+      <p className="text-xs text-foreground/50 italic mt-4 mb-0">
         Pix e cartão liberam na hora · 7 dias de garantia · Eduzz
       </p>
     </div>
@@ -380,612 +335,108 @@ function OfferCard({ where }: { where: string }) {
 
 export default function SalesLetter() {
   setupPage();
-  const [activeMod, setActiveMod] = useState("01");
-  const currentModule =
-    modules.find((m) => m.number === activeMod) ?? modules[1];
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const navLinks = [
+    { name: "O que prende", href: "#o-que-prende" },
+    { name: "Os Módulos", href: "#curso" },
+    { name: "O Profissional", href: "#profissional" },
+    { name: "Amostra", href: "#amostra" },
+  ];
 
   return (
-    <div
-      style={bodyFont}
-      className="min-h-screen scroll-smooth bg-[#f5f4f0] text-[#182122] selection:bg-[#1f3a3d] selection:text-white"
-    >
-      {/* HEADER */}
-      <header className="border-b border-[#182122]/10 bg-[#f5f4f0]/95 px-5 py-4 backdrop-blur">
-        <div className="mx-auto flex max-w-[1160px] items-center justify-between">
-          <span
-            style={headingFont}
-            className="text-sm font-bold tracking-[-0.02em] text-[#1f3a3d]"
+    <div className="selection:bg-accent/30 selection:text-primary bg-background text-foreground">
+      {/* HEADER (mesmo estilo do Home) */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          isScrolled
+            ? "bg-background/95 backdrop-blur-md py-3 shadow-sm"
+            : "bg-transparent py-6"
+        }`}
+      >
+        <nav className="container flex items-center justify-between">
+          <Link
+            href="/"
+            className={`font-display text-lg md:text-xl font-bold tracking-tighter transition-colors ${
+              isScrolled ? "text-primary" : "text-white lg:text-primary"
+            }`}
           >
             Jorge Dias{" "}
-            <span className="font-normal text-[#182122]/45">· Psicólogo</span>
-          </span>
-          <a
-            href="#oferta-1"
-            style={headingFont}
-            className="hidden rounded-full border border-[#1f3a3d]/25 px-4 py-1.5 text-xs font-semibold text-[#1f3a3d] transition hover:bg-[#1f3a3d] hover:text-white md:inline"
+            <span className="font-normal opacity-70">· Psicólogo</span>
+          </Link>
+
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <a key={link.name} href={link.href} className="nav-link">
+                {link.name}
+              </a>
+            ))}
+          </div>
+
+          <button
+            className={`md:hidden ${isScrolled ? "text-primary" : "text-white"}`}
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Abrir menu"
           >
-            Ver o curso
-          </a>
-        </div>
+            <Menu size={24} />
+          </button>
+        </nav>
       </header>
 
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, x: "100%" }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: "100%" }}
+            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            className="fixed inset-0 z-[60] bg-background flex flex-col p-8"
+          >
+            <div className="flex justify-end mb-8">
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Fechar menu"
+              >
+                <X size={28} />
+              </button>
+            </div>
+            <div className="flex flex-col gap-6">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-2xl font-display font-semibold text-primary"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <main>
-        {/* ONDA 1 — 1. HERO */}
-        <section className="border-b border-[#182122]/10 px-5 pb-14 pt-9 md:pb-20 md:pt-14">
-          <div className="mx-auto grid max-w-[1160px] items-start gap-9 md:grid-cols-12 md:gap-12">
-            {/* Coluna principal */}
-            <div className="md:col-span-7">
-              <div className="mb-4 inline-flex w-fit items-center whitespace-nowrap rounded-full border border-[#1f3a3d]/20 bg-white px-3.5 py-1 text-[11px] font-semibold tracking-[0.04em] text-[#1f3a3d]">
-                7 módulos · 27 aulas em texto
-              </div>
-
-              <h1
-                style={headingFont}
-                className="mb-3 max-w-[660px] text-[1.95rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#182122] sm:text-[2.45rem] md:text-[3.4rem]"
-              >
-                Tentar “esquecer à força” não funciona.
-              </h1>
-              <p
-                style={headingFont}
-                className="mb-6 max-w-[590px] text-[1.05rem] font-semibold leading-[1.45] tracking-[-0.015em] text-[#9c4a3c] md:text-[1.25rem]"
-              >
-                Sem entender o que ficou aberto, você só troca de assunto, não de
-                história.
-              </p>
-
-              {/* CAIXAS COMPLEMENTARES — TESE + DESDOBRAMENTO */}
-              <div className="mb-7 max-w-[620px]">
-                <div className="rounded-xl bg-[#1f3a3d] p-5 text-white md:p-6">
-                  <p
-                    style={headingFont}
-                    className="mb-0 text-[1.12rem] font-bold leading-[1.38] tracking-[-0.015em] text-white md:text-[1.28rem]"
-                  >
-                    Ficar com o pensamento preso em uma relação que já acabou não
-                    significa que ainda exista sentimento.
-                  </p>
-                </div>
-
-                <div className="-mt-2 rounded-b-xl rounded-t-md border border-t-0 border-[#9c4a3c]/25 bg-white px-5 py-4 md:px-6">
-                  <p className="mb-0 text-sm leading-[1.68] text-[#182122]/85 md:text-[0.98rem]">
-                    <strong className="font-semibold text-[#9c4a3c]">
-                      A sua cabeça não repete só o que ela quer de volta:
-                    </strong>{" "}
-                    ela repete tudo o que não conseguiu entender, até você ter um
-                    ponto final que faça sentido.
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href="#o-que-prende"
-                style={headingFont}
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-[#1f3a3d] underline decoration-[#9c4a3c] decoration-2 underline-offset-4 transition hover:text-[#9c4a3c]"
-              >
-                Veja o que costuma prender você <span aria-hidden>↓</span>
-              </a>
-            </div>
-
-            {/* Coluna lateral: legenda EM CIMA + foto menor */}
-            <div className="md:col-span-5 md:mt-5">
-              <div className="overflow-hidden rounded-xl border border-[#182122]/12 bg-white">
-                <div className="border-b border-[#182122]/10 px-5 py-4">
-                  <p
-                    style={serifFont}
-                    className="mb-1.5 text-lg italic leading-[1.35] text-[#9c4a3c]"
-                  >
-                    “Eu sei que me fez mal. Então por que não consigo parar de
-                    pensar?”
-                  </p>
-                  <p className="mb-0 text-xs font-medium text-[#182122]/60">
-                    A pergunta que mais aparece no consultório
-                  </p>
-                </div>
-                <img
-                  src={asset("jorge-banner-frontal.webp")}
-                  alt="Jorge Dias, psicólogo e autor do curso"
-                  width={1800}
-                  height={1012}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="h-[205px] w-full object-cover object-[52%_22%] md:h-[250px]"
-                />
-              </div>
-            </div>
+        {/* HERO — Capa de Revista no Mobile + Foto Lateral no Desktop */}
+        <section className="relative min-h-[88svh] lg:min-h-[85vh] flex items-end lg:items-center pb-14 pt-28 lg:pt-20 lg:pb-12 bg-background overflow-hidden">
+          {/* Imagem de fundo APENAS no Mobile */}
+          <div className="absolute inset-0 z-0 lg:hidden">
+            <img
+              src={asset("jorge-banner-frontal.webp")}
+              alt="Jorge Dias - Psicólogo"
+              fetchPriority="high"
+              decoding="sync"
+              className="w-full h-full object-cover object-top grayscale"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/65 to-black/92" />
           </div>
-        </section>
 
-        {/* ONDA 1 — 2. 6 COISAS QUE PRENDEM */}
-        <section id="o-que-prende" className="px-5 py-16 md:py-24">
-          <div className="mx-auto max-w-[1160px]">
-            <div className="mb-10 max-w-[660px]">
-              <h2
-                style={headingFont}
-                className="text-3xl font-extrabold leading-[1.12] tracking-[-0.025em] text-[#182122] md:text-4xl"
-              >
-                6 coisas que mantêm você preso (mesmo depois do fim).
-              </h2>
-              <p className="mt-4 text-base leading-[1.68] text-[#182122]/75">
-                Se você acha que ainda pensa nessa pessoa só porque “não teve
-                força de vontade”, olha o que costuma estar rodando por trás da
-                sua cabeça.
-              </p>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-12">
-              {traps.map((item) => (
-                <article
-                  key={item.number}
-                  className={`${item.span} flex flex-col justify-between rounded-xl border border-[#182122]/10 border-l-4 border-l-[#9c4a3c] bg-white p-6`}
-                >
-                  <span
-                    style={serifFont}
-                    className="mb-3 block text-2xl italic leading-none text-[#9c4a3c]"
-                  >
-                    {item.number}
-                  </span>
-                  <div>
-                    <h3
-                      style={headingFont}
-                      className="mb-2 text-lg font-bold leading-[1.28] text-[#182122]"
-                    >
-                      {item.title}
-                    </h3>
-                    <p className="mb-0 text-sm leading-[1.68] text-[#182122]/80">
-                      {item.text}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ONDA 1 — 3. 7 MÓDULOS / 27 AULAS */}
-        <section
-          id="curso"
-          className="border-y border-[#182122]/10 bg-white px-5 py-16 md:py-24"
-        >
-          <div className="mx-auto max-w-[1160px]">
-            <div className="mb-10 max-w-[700px]">
-              <h2
-                style={headingFont}
-                className="text-3xl font-extrabold leading-[1.12] tracking-[-0.025em] text-[#182122] md:text-4xl"
-              >
-                Os 7 módulos e as 27 aulas que você vai ler.
-              </h2>
-              <p className="mt-4 text-base leading-[1.68] text-[#182122]/75">
-                Depois de reconhecer o que prende você, o próximo passo é dar
-                nome ao que aconteceu. Toque em um módulo para ver as aulas.
-              </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-12 md:items-start">
-              <div className="flex flex-col gap-2 md:col-span-5">
-                {modules.map((mod) => {
-                  const isActive = mod.number === activeMod;
-                  return (
-                    <button
-                      key={mod.number}
-                      type="button"
-                      onClick={() => setActiveMod(mod.number)}
-                      className={`flex items-start gap-3.5 rounded-lg border px-4 py-3.5 text-left transition ${
-                        isActive
-                          ? "border-[#1f3a3d] bg-[#1f3a3d] text-white"
-                          : "border-[#182122]/10 bg-[#f5f4f0] text-[#182122] hover:border-[#1f3a3d]/40"
-                      }`}
-                    >
-                      <span
-                        style={serifFont}
-                        className={`text-lg italic leading-none ${
-                          isActive ? "text-[#f2d0c6]" : "text-[#9c4a3c]"
-                        }`}
-                      >
-                        {mod.number}
-                      </span>
-                      <div className="flex-1">
-                        <span
-                          style={headingFont}
-                          className="block text-sm font-bold leading-[1.35]"
-                        >
-                          {mod.title}
-                        </span>
-                        <span
-                          className={`mt-1 block text-xs ${
-                            isActive ? "text-white/70" : "text-[#182122]/55"
-                          }`}
-                        >
-                          {mod.lessons.length} aulas em texto
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="rounded-xl border border-[#182122]/12 bg-[#f5f4f0] p-6 md:col-span-7 md:sticky md:top-8 md:p-8">
-                <div className="mb-4 flex items-center justify-between border-b border-[#182122]/10 pb-4">
-                  <span
-                    style={headingFont}
-                    className="text-xs font-bold uppercase tracking-[0.1em] text-[#9c4a3c]"
-                  >
-                    Módulo {currentModule.number}
-                  </span>
-                  <span className="rounded-full bg-white px-3 py-0.5 text-xs font-medium text-[#1f3a3d]">
-                    {currentModule.lessons.length} aulas
-                  </span>
-                </div>
-                <h3
-                  style={headingFont}
-                  className="mb-2 text-2xl font-extrabold leading-[1.22] text-[#182122]"
-                >
-                  {currentModule.title}
-                </h3>
-                <p className="mb-6 text-sm leading-[1.65] text-[#182122]/75">
-                  {currentModule.subtitle}
-                </p>
-                <ul className="mb-0 space-y-2.5 pl-0">
-                  {currentModule.lessons.map((lesson, idx) => (
-                    <li
-                      key={lesson}
-                      className="flex list-none items-start gap-3 rounded-lg border border-[#182122]/8 bg-white px-4 py-3 text-sm leading-[1.5] text-[#182122]/85"
-                    >
-                      <span
-                        style={serifFont}
-                        className="text-base italic leading-none text-[#1f3a3d]"
-                      >
-                        {idx + 1}.
-                      </span>
-                      <span>{lesson.replace(/^Aula \d+:\s*/, "")}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ONDA 1 — 4. AUTORIDADE */}
-        <section className="px-5 py-16 md:py-24">
-          <div className="mx-auto grid max-w-[1040px] items-center gap-8 md:grid-cols-12 md:gap-12">
-            <div className="overflow-hidden rounded-xl border border-[#182122]/12 bg-white md:col-span-4">
-              <img
-                src={asset("jorge-hero-clinic.webp")}
-                alt="Jorge Dias, psicólogo"
-                width={1500}
-                height={1875}
-                loading="lazy"
-                decoding="async"
-                className="h-[260px] w-full object-cover object-top md:h-[340px]"
-              />
-            </div>
-            <div className="md:col-span-8">
-              <h2
-                style={headingFont}
-                className="text-3xl font-extrabold leading-[1.12] tracking-[-0.025em] text-[#182122] md:text-4xl"
-              >
-                Jorge Dias · Psicólogo (CRP 08/31462)
-              </h2>
-              <p className="mt-4 max-w-[620px] text-base leading-[1.72] text-[#182122]/80">
-                Atendo há anos pessoas que saíram de relações difíceis,
-                confusas ou cheias de controle, mas continuam presas nas mesmas
-                perguntas. Condensei neste curso tudo o que mais ajuda no
-                consultório quando alguém diz: “eu sei que me fez mal, mas não
-                consigo parar de pensar nisso”.
-              </p>
-              <div className="mt-5 rounded-r-lg border-l-2 border-[#1f3a3d] bg-white px-4 py-3 text-sm text-[#182122]/70">
-                Material de psicoeducação. Não substitui terapia e não dá
-                diagnóstico para a outra pessoa.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ONDA 1 — 5. PRIMEIRO CTA */}
-        <section
-          id="oferta-1"
-          className="bg-[#1f3a3d] px-5 py-16 text-white md:py-24"
-        >
-          <div className="mx-auto grid max-w-[1040px] items-center gap-10 md:grid-cols-12 md:gap-14">
-            <div className="md:col-span-6">
-              <h2
-                style={headingFont}
-                className="text-3xl font-extrabold leading-[1.14] tracking-[-0.025em] text-white md:text-4xl"
-              >
-                Anos de experiência clínica pelo valor de uma única sessão.
-              </h2>
-              <p className="mt-5 text-base leading-[1.72] text-white/80">
-                Em vez de gastar meses procurando respostas soltas na internet,
-                você recebe 7 módulos, 27 aulas diretas em texto e mais de 20
-                exercícios práticos para consultar sempre que a cabeça voltar no
-                mesmo assunto.
-              </p>
-            </div>
-            <div className="md:col-span-6">
-              <OfferCard where="offer_1" />
-            </div>
-          </div>
-        </section>
-
-        {/* ONDA 2 — 6. APROFUNDAMENTO */}
-        <section className="px-5 py-16 md:py-24">
-          <div className="mx-auto max-w-[740px]">
-            <h2
-              style={headingFont}
-              className="text-3xl font-extrabold leading-[1.14] tracking-[-0.025em] text-[#182122] md:text-4xl"
-            >
-              Por que “só bloquear” não resolve quando a cabeça continua
-              rodando em círculos?
-            </h2>
-            <p className="mt-6 text-base leading-[1.78] text-[#182122]/85 md:text-lg">
-              É tarde. Você abre uma conversa antiga “só para ver uma data” e,
-              meia hora depois, sabe até o horário exato de cada mensagem, mas
-              não entendeu nada de novo. O celular continua sendo só um celular,
-              e você continua se sentindo mal.
-            </p>
-            <p className="mt-4 text-base leading-[1.78] text-[#182122]/85 md:text-lg">
-              Ficar repetindo a mesma dúvida cansa, mas não fecha a história. O
-              que fecha a história é enxergar com clareza o que aconteceu, sem
-              precisar virar detetive da vida do outro nem ficar esperando uma
-              confissão que talvez nunca chegue.
-            </p>
-          </div>
-        </section>
-
-        {/* ONDA 2 — 7. TRÊS PASSOS */}
-        <section className="border-y border-[#182122]/10 bg-white px-5 py-16 md:py-20">
-          <div className="mx-auto max-w-[1080px]">
-            <h2
-              style={headingFont}
-              className="mb-9 max-w-[640px] text-3xl font-extrabold leading-[1.14] tracking-[-0.025em] text-[#182122] md:text-4xl"
-            >
-              Três passos simples para sair da confusão.
-            </h2>
-            <div className="grid gap-4 md:grid-cols-3">
-              {[
-                [
-                  "01",
-                  "Entender",
-                  "Por que uma relação que te fez mal ainda aparece na sua cabeça o tempo todo.",
-                ],
-                [
-                  "02",
-                  "Separar",
-                  "O que é saudade, o que é culpa, o que é alívio e o que foi controle disfarçado de cuidado.",
-                ],
-                [
-                  "03",
-                  "Fechar a porta",
-                  "Como cuidar do que depende de você hoje, sem ficar preso esperando um pedido de desculpas.",
-                ],
-              ].map(([number, title, text]) => (
-                <article
-                  key={number}
-                  className="rounded-xl border border-[#182122]/10 bg-[#f5f4f0] p-6"
-                >
-                  <span
-                    style={serifFont}
-                    className="text-2xl italic text-[#9c4a3c]"
-                  >
-                    {number}
-                  </span>
-                  <h3
-                    style={headingFont}
-                    className="mb-2 mt-3 text-xl font-bold text-[#182122]"
-                  >
-                    {title}
-                  </h3>
-                  <p className="mb-0 text-sm leading-[1.65] text-[#182122]/75">
-                    {text}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ONDA 2 — 8. AMOSTRA REAL */}
-        <section id="amostra" className="px-5 py-16 md:py-24">
-          <div className="mx-auto grid max-w-[1120px] items-start gap-8 md:grid-cols-12 md:gap-12">
-            <div className="md:col-span-4">
-              <h2
-                style={headingFont}
-                className="text-3xl font-extrabold leading-[1.14] tracking-[-0.025em] text-[#182122] md:text-4xl"
-              >
-                Leia um trecho antes de decidir.
-              </h2>
-              <p className="mt-4 text-sm leading-[1.68] text-[#182122]/75 md:text-base">
-                Veja como as aulas são escritas na prática e um exemplo real de
-                exercício que você vai encontrar lá dentro.
-              </p>
-            </div>
-
-            <div className="overflow-hidden rounded-xl border border-[#182122]/12 bg-white md:col-span-8">
-              <div className="flex items-center justify-between border-b border-[#182122]/10 bg-[#f5f4f0] px-6 py-3.5 md:px-8">
-                <span
-                  style={headingFont}
-                  className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1f3a3d]"
-                >
-                  Módulo 0 · Aula 1
-                </span>
-                <span
-                  style={serifFont}
-                  className="text-sm italic text-[#182122]/60"
-                >
-                  Como usar este curso
-                </span>
-              </div>
-
-              <div className="p-6 md:p-8">
-                <p className="mb-4 text-[1.02rem] leading-[1.74] text-[#182122]/85">
-                  Seria ótimo se existisse um botão capaz de escanear uma
-                  relação e imprimir um resultado:{" "}
-                  <strong className="font-semibold text-[#182122]">
-                    diagnóstico da história, complicada
-                  </strong>
-                  ; culpa, 43% sua e 57% da outra pessoa; recomendação, bloquear
-                  às 14h37.
-                </p>
-                <p className="mb-6 text-[1.02rem] leading-[1.74] text-[#182122]/85">
-                  Infelizmente, relações humanas não vêm com manual de
-                  instruções nem luz no painel avisando que uma conversa vai
-                  mexer com a sua autoestima pelos próximos três anos.
-                </p>
-
-                <blockquote className="my-7 border-l-2 border-[#9c4a3c] pl-5">
-                  <p
-                    style={serifFont}
-                    className="mb-0 text-xl italic leading-[1.35] text-[#9c4a3c]"
-                  >
-                    “É como ir ao mercado comprar leite e voltar com uma
-                    discussão sobre a infância do caixa, três quilos de culpa e
-                    nenhum leite.”
-                  </p>
-                </blockquote>
-
-                <div className="rounded-lg border border-[#182122]/10 bg-[#f5f4f0] p-5 md:p-6">
-                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <span
-                      style={headingFont}
-                      className="text-xs font-bold uppercase tracking-[0.08em] text-[#1f3a3d]"
-                    >
-                      Exercício · A autópsia da saudade
-                    </span>
-                    <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#182122]/60">
-                      Módulo 1 · Aula 3
-                    </span>
-                  </div>
-                  <p className="mb-3 text-sm leading-[1.58] text-[#182122]/75">
-                    Escolha um momento em que bateu saudade e complete:
-                  </p>
-                  <ul className="mb-0 space-y-2 pl-0 text-sm leading-[1.5] text-[#182122]/85">
-                    {[
-                      "Naquele momento eu estava...",
-                      "O que eu queria receber era...",
-                      "A parte da relação que apareceu na memória foi...",
-                      "O que ficou fora dessa memória foi...",
-                    ].map((item) => (
-                      <li
-                        key={item}
-                        className="flex list-none items-center gap-2.5 rounded-md border border-[#182122]/6 bg-white px-3.5 py-2.5"
-                      >
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#9c4a3c]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <p className="mb-0 mt-5 text-sm leading-[1.6] text-[#182122]/65">
-                  Todas as 27 aulas seguem essa mesma linha: explicação simples,
-                  cenas do dia a dia e um exercício prático para aplicar no seu
-                  ritmo.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ONDA 2 — 9. SEGUNDO CTA FINAL */}
-        <section
-          id="oferta-final"
-          className="bg-[#1f3a3d] px-5 py-16 text-white md:py-24"
-        >
-          <div className="mx-auto grid max-w-[1040px] items-center gap-10 md:grid-cols-12 md:gap-14">
-            <div className="md:col-span-6">
-              <h2
-                style={headingFont}
-                className="text-3xl font-extrabold leading-[1.14] tracking-[-0.025em] text-white md:text-4xl"
-              >
-                Comece a organizar essa história hoje.
-              </h2>
-              <ul className="mt-6 space-y-3 pl-0 text-base text-white/85">
-                {[
-                  "7 módulos e 27 aulas 100% em texto para ler no celular",
-                  "Cerca de 6 horas de leitura e prática",
-                  "Mais de 20 fichas e exercícios práticos",
-                  "Pix e cartão liberam na hora pela Eduzz",
-                  "7 dias de garantia",
-                ].map((item) => (
-                  <li key={item} className="flex list-none gap-3">
-                    <span className="text-[#f2d0c6]">✓</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 rounded-lg border border-white/15 bg-white/10 px-4 py-3.5 text-sm leading-[1.58] text-white/80">
-                <strong className="text-white">Não é para você se:</strong> você
-                procura uma fórmula para fazer o ex voltar ou um diagnóstico da
-                outra pessoa.
-              </div>
-            </div>
-            <div className="md:col-span-6">
-              <OfferCard where="offer_final" />
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="px-5 py-16 md:py-20">
-          <div className="mx-auto max-w-[900px]">
-            <h2
-              style={headingFont}
-              className="mb-8 text-3xl font-extrabold tracking-[-0.025em] text-[#182122] md:text-4xl"
-            >
-              Perguntas frequentes
-            </h2>
-            <div className="grid gap-3 md:grid-cols-2">
-              {faqs.map(([question, answer]) => (
-                <details
-                  key={question}
-                  className="rounded-lg border border-[#182122]/10 bg-white p-5"
-                >
-                  <summary
-                    style={headingFont}
-                    className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#182122]"
-                  >
-                    {question}
-                    <span className="text-lg text-[#9c4a3c]">+</span>
-                  </summary>
-                  <p className="mb-0 mt-3.5 border-t border-[#182122]/8 pt-3.5 text-sm leading-[1.65] text-[#182122]/70">
-                    {answer}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-[#9c4a3c]/20 bg-[#efe6e1] px-5 py-8">
-          <div className="mx-auto max-w-[1080px] text-sm leading-[1.6] text-[#182122]/75">
-            <p
-              style={headingFont}
-              className="mb-1.5 text-sm font-bold text-[#9c4a3c]"
-            >
-              Se existe risco, a sua segurança vem primeiro
-            </p>
-            <p className="mb-0">
-              Se há ameaça, perseguição, violência, controle financeiro,
-              isolamento, monitoramento ou medo de retaliação, procure ajuda
-              adequada. Não use este curso para confrontar alguém que ameaça
-              você. Ligue 180 · 190 em emergências · CVV 188.
-            </p>
-          </div>
-        </section>
-      </main>
-
-      <footer className="border-t border-[#182122]/10 bg-[#f5f4f0] px-5 py-8 text-center text-xs leading-[1.6] text-[#182122]/55">
-        <p className="mb-1 font-bold text-[#182122]">
-          Jorge Dias · Psicólogo · CRP 08/31462
-        </p>
-        <p className="mb-3">
-          Material psicoeducativo. Não substitui psicoterapia, avaliação
-          psicológica ou atendimento em situações de risco.
-        </p>
-        <p className="mb-0 space-x-4">
-          <Link href="/politica-privacidade">Privacidade</Link>
-          <Link href="/termos-uso">Termos</Link>
-        </p>
-      </footer>
-    </div>
-  );
-}
+          <div className="container relative z-10 grid grid-cols-
