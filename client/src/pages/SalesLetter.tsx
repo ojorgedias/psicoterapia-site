@@ -119,11 +119,11 @@ function usePageSetup() {
 
 const button = "flex w-full items-center justify-center rounded-lg bg-primary px-5 py-4 text-base font-semibold text-primary-foreground transition-colors hover:bg-accent hover:text-primary";
 
-function Buy({ where, label = "Quero acessar o curso" }: { where: string; label?: string }) {
+function Buy({ where, label = "Quero acessar o curso", className = button }: { where: string; label?: string; className?: string }) {
   return (
     <a
       href={checkoutHref()}
-      className={button}
+      className={className}
       onClick={() => {
         track("cta_click", { where, value: 130, currency: "BRL" });
         track("begin_checkout", { placement: where, value: 130, currency: "BRL" });
@@ -237,6 +237,7 @@ export default function SalesLetter() {
                 </div>
                 <p>Ou porque ainda tenta entender como uma pessoa carinhosa <Mark>se tornou distante</Mark>.</p>
                 <p className="mt-8 rounded-2xl border-4 border-accent bg-amber-50 p-6 text-center text-2xl sm:text-3xl font-extrabold leading-snug text-primary mb-0">A mente não revisita apenas o que deseja. Também revisita o que <Mark>não conseguiu organizar</Mark>.</p>
+                <div className="mt-6"><Buy where="lesson_middle" label="Quero o curso completo" /></div>
               </section>
 
               <section className="rounded-2xl bg-[#162627] p-6 text-white">
@@ -301,6 +302,7 @@ export default function SalesLetter() {
                     </p>
                   )}
                 </div>
+                <div className="mt-6"><Buy where="lesson_quiz" label="Quero o curso completo" /></div>
               </section>
             </div>
           </div>
@@ -341,20 +343,12 @@ export default function SalesLetter() {
               </li>
             ))}
           </ol>
-          <a href="#oferta" className="mt-7 flex justify-center rounded-lg bg-white px-5 py-4 font-semibold text-[#162627]">Quero seguir esse caminho</a>
-        </Section>
-
-        <Section title="Fim da primeira aula. A história continua." tone="bg-[#F4F3EF]">
-          <div className="space-y-3 text-lg font-bold text-primary">
-            <p className="rounded-xl bg-white p-4 mb-0">“Era só para combinar o horário.” Três horas depois, vocês ainda estão discutindo 2023.</p>
-            <p className="rounded-xl bg-white p-4 mb-0">“Ele me chamou para jantar.” Era amor ou alívio depois de uma semana de gelo?</p>
-            <p className="rounded-xl bg-white p-4 mb-0">“Só preciso de um pedido de desculpas.” E se ele nunca vier?</p>
-          </div>
-          <div className="mt-7"><a href="#oferta" className={button}>Quero o curso completo</a></div>
+          <div className="mt-7"><Buy where="path" label="Quero seguir esse caminho" className="flex justify-center rounded-lg bg-white px-5 py-4 font-semibold text-[#162627]" /></div>
         </Section>
 
         <Section id="curso" title="Os próximos capítulos">
-          <p className="text-foreground/80 mb-5">Uma cena você já leu. São 27 aulas em texto e 25 exercícios. Toque em um módulo para espiar.</p>
+          <p className="text-xl font-bold text-primary mb-3">O que você leu até agora é o que você encontrará na primeira aula do módulo 1.</p>
+          <p className="text-foreground/80 mb-5">Uma aula você já fez. No total são 27 aulas em texto, com 25 exercícios. Toque em um módulo para espiar.</p>
           <div className="space-y-3">
             {modules.map(([title, lessons], i) => (
               <details key={title} open={i === 1} className="rounded-xl border border-border/60 p-4">
@@ -362,12 +356,16 @@ export default function SalesLetter() {
                   Módulo {i}: {title}
                 </summary>
                 <ol className="mt-3 pl-5 list-decimal space-y-1.5">
-                  {lessons.map((lesson) => <li key={lesson}>{lesson}</li>)}
+                  {lessons.map((lesson) => (
+                    <li key={lesson}>
+                      {i === 1 && lesson === lessons[0] ? <><mark className="rounded bg-amber-200 px-1 font-bold">{lesson}</mark> ✅</> : lesson}
+                    </li>
+                  ))}
                 </ol>
               </details>
             ))}
           </div>
-          <div className="mt-7"><a href="#oferta" className={button}>Quero ler os próximos capítulos</a></div>
+          <div className="mt-7"><Buy where="modules" label="Quero o curso completo" /></div>
         </Section>
 
         <Section id="profissional" title="Quem está por trás do roteiro" tone="bg-[#F4F3EF]">
@@ -379,9 +377,7 @@ export default function SalesLetter() {
               <p className="mb-3">
                 No consultório, essa reprise costuma começar assim: <strong>“eu sei que me fez mal, mas não consigo parar de pensar nisso”</strong>. Reuni neste curso o que mais ajuda nessa hora.
               </p>
-              <ul className="list-disc pl-5 space-y-1 text-sm mb-0">
-                <li>Estudos em Personalidade, Neuropsicologia e Existencialismo</li>
-              </ul>
+              <p className="rounded-xl border-l-4 border-accent bg-white p-4 text-lg font-bold text-primary mb-0">Pós-graduação em Personalidade, Neuropsicologia e Existencialismo</p>
             </div>
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-3 text-center">
@@ -389,7 +385,7 @@ export default function SalesLetter() {
               <p key={big} className="rounded-xl bg-white p-4 mb-0"><strong style={head} className="block text-3xl font-extrabold text-primary">{big}</strong><span className="text-sm">{small}</span></p>
             ))}
           </div>
-          <div className="mt-7"><a href="#oferta" className={button}>Quero aprender com o Jorge</a></div>
+          <div className="mt-7"><Buy where="professional" label="Quero aprender com o Jorge" /></div>
         </Section>
 
         <Section id="oferta" title="Que tal trocar a reprise por uma leitura?" tone="bg-white">
@@ -401,17 +397,23 @@ export default function SalesLetter() {
               <li>7 dias de garantia pela Eduzz</li>
             </ul>
             <p className="text-base font-semibold text-foreground/70 mb-0">12x de</p>
-            <p style={head} className="text-5xl sm:text-6xl font-extrabold text-primary mb-1">R$ 10,83</p>
-            <p className="text-lg text-foreground/70 mb-5">ou R$ 130 à vista</p>
+            <p style={head} className="text-5xl sm:text-6xl font-extrabold text-primary mb-1">R$ 13,44</p>
+            <p className="text-lg text-foreground/70 mb-5">no cartão, com juros (total de R$ 161,28), ou R$ 130 à vista</p>
             <Buy where="offer" />
           </div>
         </Section>
 
-        <Section title="Outro filme em cartaz: a culpa" tone="bg-[#ECEEEF]">
-          <p className="text-lg leading-relaxed mb-4">Um chefe diz: “Você é como um filho para mim. Por isso, precisa estar disponível a qualquer hora”.</p>
-          <p className="text-lg leading-relaxed mb-4">Que lindo. Um filho sem hora extra, sem folga e sem herança.</p>
-          <p className="leading-relaxed mb-6">Na relação, o roteiro pode ser parecido: você tenta escolher outro caminho e lá vem a lista de tudo que fizeram por você. Cuidado considera sua vontade. Controle transforma ajuda em dívida. O módulo 3 ensina a observar a diferença.</p>
-          <Buy where="second_pain" />
+        <Section title="Do que exatamente você sente falta?" tone="bg-[#ECEEEF]">
+          <p className="text-lg leading-relaxed mb-4">Carlos acorda num sábado e sente falta da ex. Depois percebe que também sente falta de alguém para dividir planos e decidir até o que fazer no domingo.</p>
+          <p className="rounded-2xl bg-[#162627] p-5 text-2xl font-extrabold leading-snug text-white mb-6">O silêncio colocou o rosto dela em todos os cômodos.</p>
+          <p className="text-lg font-bold text-primary mb-2">“Estou com saudade” pode querer dizer saudade:</p>
+          <ul className="list-disc pl-6 space-y-1 text-lg mb-6">
+            <li>da pessoa;</li>
+            <li>da rotina e da companhia;</li>
+            <li>de quem você era naquele período;</li>
+            <li>do futuro que só existia na imaginação.</li>
+          </ul>
+          <p className="rounded-xl bg-amber-200 p-5 text-lg font-semibold text-[#162627] mb-0">Complete em silêncio: “Eu sinto falta de ______. Isso não significa necessariamente que eu sinta falta de ______”.</p>
         </Section>
 
         <Section title="Antes do próximo capítulo">
