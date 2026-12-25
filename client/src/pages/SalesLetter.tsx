@@ -183,7 +183,7 @@ export default function SalesLetter() {
         <section className="bg-[#162627] text-white pt-20 pb-10 lg:pt-32 lg:pb-20">
           <div className="container grid gap-7 justify-items-center">
             <h1 style={head} className="text-[2.125rem] sm:text-5xl font-extrabold leading-[1.1] tracking-tight text-white text-center text-balance mb-0">
-              E se desse para escanear sua relação?
+              E se existisse um botão pra apagar da mente?
             </h1>
             <figure className="m-0 w-full max-w-sm mx-auto rounded-2xl bg-white p-4 text-[#162627] shadow-xl">
               <p className="mb-3 text-center font-mono font-bold">SCANNER DE RELAÇÕES</p>
@@ -201,8 +201,8 @@ export default function SalesLetter() {
                 <p className="font-black uppercase mb-0">Apagar da memória</p>
               </div>
               <figcaption className="mt-3 rounded-lg bg-amber-200 p-3 text-center">
-                <strong className="block text-xl">Infelizmente, esse botão não existe.</strong>
-                <span className="text-sm">Mas ainda tem um jeito.</span>
+                <span className="block text-sm">Infelizmente, esse botão não existe.</span>
+                <strong className="block text-3xl font-black">Mas existe um jeito.</strong>
               </figcaption>
             </figure>
           </div>
@@ -218,8 +218,7 @@ export default function SalesLetter() {
               </header>
 
               <section>
-                <Tag>A armadilha</Tag>
-                <p>O cérebro gosta de conclusões rápidas:</p>
+                <p className="text-2xl sm:text-3xl font-extrabold leading-snug text-primary">O cérebro gosta de conclusões rápidas:</p>
                 <ol className="list-none pl-0 space-y-2 font-bold">
                   {["💭 Se penso, sinto falta", "💔 Se sinto falta, ainda amo", "↩️ Se ainda amo, talvez devesse voltar"].map((step, i) => (
                     <li key={step} style={{ marginLeft: `${i * 1.25}rem` }} className="rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-red-900">{step}</li>
@@ -236,25 +235,23 @@ export default function SalesLetter() {
                     <span key={e} className="rounded-full border-2 border-primary/20 px-4 py-1">{e}</span>
                   ))}
                 </div>
-                <p>Ou porque ainda tenta entender como uma pessoa <Mark>carinhosa se tornou distante</Mark>.</p>
-                <p className="mt-8 rounded-2xl border-4 border-accent bg-amber-50 p-6 text-center text-2xl sm:text-3xl font-extrabold leading-snug text-primary mb-0">A mente não revisita apenas o que deseja. Também revisita <Mark>o que não conseguiu organizar</Mark>.</p>
+                <p>Ou porque ainda tenta entender como uma pessoa carinhosa <Mark>se tornou distante</Mark>.</p>
+                <p className="mt-8 rounded-2xl border-4 border-accent bg-amber-50 p-6 text-center text-2xl sm:text-3xl font-extrabold leading-snug text-primary mb-0">A mente não revisita apenas o que deseja. Também revisita o que <Mark>não conseguiu organizar</Mark>.</p>
               </section>
 
               <section className="rounded-2xl bg-[#162627] p-6 text-white">
-                <p className="text-sm font-bold text-amber-300">O filme sem final</p>
                 <p><strong>Primeira cena:</strong> um personagem gentil e apaixonado.</p>
-                <p><strong>De repente:</strong> ele começa a mentir, desaparecer e tratar suas inseguranças como exagero.</p>
+                <p><strong>De repente:</strong> começa a mentir, desaparecer e tratar suas inseguranças como exagero.</p>
                 <p><strong>Última cena:</strong> ninguém explica a mudança. O filme acaba.</p>
                 <p className="text-2xl font-extrabold leading-snug text-amber-200 mb-0">Sua mente começa a reprisar o filme sem parar.</p>
               </section>
 
               <section>
-                <Tag>O caso da Ana</Tag>
                 <p>Ana abre uma conversa antiga (mensagens ilustrativas):</p>
-                <p className="w-4/5 rounded-2xl rounded-bl-none bg-green-100 p-4 mb-0">Chegou bem? Como foi seu dia? &lt;3</p>
+                <p className="w-4/5 rounded-2xl rounded-bl-none bg-red-100 text-red-900 p-4 mb-0">Chegou bem? Como foi seu dia? ❤️</p>
                 <p className="my-5 flex items-center gap-3 text-sm font-bold text-foreground/60 before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">alguns meses depois</p>
-                <p className="w-4/5 ml-auto rounded-2xl rounded-br-none bg-primary/10 p-4 mb-2"><small className="block font-bold">Ana</small>Precisamos conversar, você tá diferente.</p>
-                <p className="w-4/5 rounded-2xl rounded-bl-none bg-red-100 p-4 text-red-900"><small className="block font-bold">A outra pessoa</small>Você está exagerando.</p>
+                <p className="w-4/5 ml-auto rounded-2xl rounded-br-none bg-green-100 text-green-900 p-4 mb-2"><small className="block font-bold">Ana</small>Precisamos conversar, você tá diferente.</p>
+                <p className="w-4/5 rounded-2xl rounded-bl-none bg-red-100 p-4 text-red-900">Você está exagerando.</p>
                 <p className="mb-0">Ana não quer necessariamente voltar. Ela tenta entender <Mark>como as duas versões cabem na mesma história</Mark>.</p>
               </section>
 
@@ -309,12 +306,51 @@ export default function SalesLetter() {
           </div>
         </article>
 
+        <Section title="Sentir saudade ou estar preso?">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border-t-4 border-green-600 bg-green-50 p-5">
+              <h3 style={head} className="text-xl font-extrabold text-green-900 mb-3">Saudade</h3>
+              <ul className="list-disc pl-5 space-y-2 mb-0">
+                <li>A lembrança vem, aperta e você volta para o seu dia.</li>
+                <li>Você sente falta sem precisar obedecer a essa falta.</li>
+                <li>Dá para lembrar do bom sem apagar o ruim.</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border-t-4 border-red-600 bg-red-50 p-5">
+              <h3 style={head} className="text-xl font-extrabold text-red-900 mb-3">Estar preso</h3>
+              <ul className="list-disc pl-5 space-y-2 mb-0">
+                <li>A mesma pergunta volta e nada novo aparece.</li>
+                <li>Você passa horas interpretando uma mensagem.</li>
+                <li>Parece que só o outro pode encerrar a história.</li>
+              </ul>
+            </div>
+          </div>
+          <p className="mt-4 mb-0 text-sm text-foreground/70">Não é um teste nem um diagnóstico. As duas coisas podem se misturar.</p>
+        </Section>
+
+        <Section id="caminho" title="O jeito não é apagar. É organizar." tone="bg-[#162627] [&_h2]:!text-white text-white">
+          <ol className="list-none pl-0 space-y-3 mb-0">
+            {[
+              ["1", "Entender", "O que a sua cabeça está tentando resolver quando aperta o replay."],
+              ["2", "Separar", "O que é saudade, o que é culpa, o que é alívio e o que é controle com roupa de cuidado."],
+              ["3", "Retomar", "O que depende de você hoje, mesmo que o pedido de desculpas nunca chegue."],
+            ].map(([n, title, text]) => (
+              <li key={n} className="flex gap-4 rounded-2xl bg-white p-5 text-foreground">
+                <span style={head} className="text-4xl font-extrabold text-accent">{n}</span>
+                <p className="mb-0"><strong className="block text-xl text-primary">{title}</strong>{text}</p>
+              </li>
+            ))}
+          </ol>
+          <a href="#oferta" className="mt-7 flex justify-center rounded-lg bg-white px-5 py-4 font-semibold text-[#162627]">Quero seguir esse caminho</a>
+        </Section>
+
         <Section title="Fim da primeira aula. A história continua." tone="bg-[#F4F3EF]">
           <div className="space-y-3 text-lg font-bold text-primary">
             <p className="rounded-xl bg-white p-4 mb-0">“Era só para combinar o horário.” Três horas depois, vocês ainda estão discutindo 2023.</p>
             <p className="rounded-xl bg-white p-4 mb-0">“Ele me chamou para jantar.” Era amor ou alívio depois de uma semana de gelo?</p>
             <p className="rounded-xl bg-white p-4 mb-0">“Só preciso de um pedido de desculpas.” E se ele nunca vier?</p>
           </div>
+          <div className="mt-7"><a href="#oferta" className={button}>Quero o curso completo</a></div>
         </Section>
 
         <Section id="curso" title="Os próximos capítulos">
@@ -331,6 +367,7 @@ export default function SalesLetter() {
               </details>
             ))}
           </div>
+          <div className="mt-7"><a href="#oferta" className={button}>Quero ler os próximos capítulos</a></div>
         </Section>
 
         <Section id="profissional" title="Quem está por trás do roteiro" tone="bg-[#F4F3EF]">
@@ -343,12 +380,16 @@ export default function SalesLetter() {
                 No consultório, essa reprise costuma começar assim: <strong>“eu sei que me fez mal, mas não consigo parar de pensar nisso”</strong>. Reuni neste curso o que mais ajuda nessa hora.
               </p>
               <ul className="list-disc pl-5 space-y-1 text-sm mb-0">
-                <li>Formado em Psicologia pela UEL</li>
                 <li>Estudos em Personalidade, Neuropsicologia e Existencialismo</li>
-                <li>Mais de 3.000 horas de atendimento clínico</li>
               </ul>
             </div>
           </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3 text-center">
+            {[["+3.000", "horas de atendimento clínico"], ["UEL", "formação em Psicologia"], ["CRP", "08/31462"]].map(([big, small]) => (
+              <p key={big} className="rounded-xl bg-white p-4 mb-0"><strong style={head} className="block text-3xl font-extrabold text-primary">{big}</strong><span className="text-sm">{small}</span></p>
+            ))}
+          </div>
+          <div className="mt-7"><a href="#oferta" className={button}>Quero aprender com o Jorge</a></div>
         </Section>
 
         <Section id="oferta" title="Que tal trocar a reprise por uma leitura?" tone="bg-white">
@@ -359,8 +400,9 @@ export default function SalesLetter() {
               <li>Pix e cartão liberam na hora</li>
               <li>7 dias de garantia pela Eduzz</li>
             </ul>
-            <p style={head} className="text-4xl font-extrabold text-primary mb-1">R$ 130</p>
-            <p className="text-sm text-foreground/70 mb-5">Opções de parcelamento no checkout.</p>
+            <p className="text-base font-semibold text-foreground/70 mb-0">12x de</p>
+            <p style={head} className="text-5xl sm:text-6xl font-extrabold text-primary mb-1">R$ 10,83</p>
+            <p className="text-lg text-foreground/70 mb-5">ou R$ 130 à vista</p>
             <Buy where="offer" />
           </div>
         </Section>
@@ -381,6 +423,7 @@ export default function SalesLetter() {
               </details>
             ))}
           </div>
+          <div className="mt-8"><Buy where="final" label="Quero parar de reprisar sozinho" /></div>
         </Section>
 
         <section className="bg-secondary/20 border-t border-border/30 py-6">
