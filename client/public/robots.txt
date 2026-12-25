@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /superar-uma-relacao
 Disallow: /*.json$ 
 Sitemap: https://www.psicologojorgedias.online/sitemap.xml
