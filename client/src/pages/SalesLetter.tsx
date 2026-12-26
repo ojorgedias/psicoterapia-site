@@ -94,8 +94,9 @@ function usePageSetup() {
       if (document.getElementById(id)) return;
       document.head.appendChild(Object.assign(document.createElement(tag), { id, ...props }));
     };
-    if (!document.querySelector('link[rel="canonical"]'))
-      add("link", "sales-canonical", { rel: "canonical", href: SITE_URL });
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", SITE_URL);
+    else add("link", "sales-canonical", { rel: "canonical", href: SITE_URL });
     add("link", "sales-fonts", {
       rel: "stylesheet",
       href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap",
@@ -153,6 +154,7 @@ export default function SalesLetter() {
   usePageSetup();
   const [menu, setMenu] = useState(false);
   const [picked, setPicked] = useState<Record<number, string>>({});
+  const step = Object.keys(picked).length;
 
   return (
     <div style={sans} className="bg-background text-foreground">
@@ -236,8 +238,7 @@ export default function SalesLetter() {
                   ))}
                 </div>
                 <p>Ou porque ainda tenta entender como uma pessoa carinhosa <Mark>se tornou distante</Mark>.</p>
-                <p className="mt-8 rounded-2xl border-4 border-accent bg-amber-50 p-6 text-center text-2xl sm:text-3xl font-extrabold leading-snug text-primary mb-0">A mente não revisita apenas o que deseja. Também revisita o que <Mark>não conseguiu organizar</Mark>.</p>
-                <div className="mt-6"><Buy where="lesson_middle" label="Quero o curso completo" /></div>
+                <p className="mt-10 mb-0 text-center text-2xl sm:text-3xl font-extrabold leading-snug text-primary">A mente não revisita apenas o que deseja. Também revisita o que <Mark>não conseguiu organizar</Mark>.</p>
               </section>
 
               <section className="rounded-2xl bg-[#162627] p-6 text-white">
@@ -249,10 +250,10 @@ export default function SalesLetter() {
 
               <section>
                 <p>Ana abre uma conversa antiga (mensagens ilustrativas):</p>
-                <p className="w-4/5 rounded-2xl rounded-bl-none bg-red-100 text-red-900 p-4 mb-0">Chegou bem? Como foi seu dia? ❤️</p>
+                <p className="w-4/5 rounded-2xl rounded-bl-none bg-gray-100 p-4 mb-0">Chegou bem? Como foi seu dia? ❤️</p>
                 <p className="my-5 flex items-center gap-3 text-sm font-bold text-foreground/60 before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">alguns meses depois</p>
                 <p className="w-4/5 ml-auto rounded-2xl rounded-br-none bg-green-100 text-green-900 p-4 mb-2"><small className="block font-bold">Ana</small>Precisamos conversar, você tá diferente.</p>
-                <p className="w-4/5 rounded-2xl rounded-bl-none bg-red-100 p-4 text-red-900">Você está exagerando.</p>
+                <p className="w-4/5 rounded-2xl rounded-bl-none bg-gray-100 p-4">Você está exagerando.</p>
                 <p className="mb-0">Ana não quer necessariamente voltar. Ela tenta entender <Mark>como as duas versões cabem na mesma história</Mark>.</p>
               </section>
 
@@ -270,56 +271,75 @@ export default function SalesLetter() {
                   <li>a dúvida?</li>
                   <li>ou a história que você queria ter vivido?</li>
                 </ul>
-                <p className="rounded-xl bg-amber-200 p-5 font-semibold text-[#162627] mb-0"><strong>Pensar não é voltar.</strong> Você pode procurar respostas sobre o que aconteceu sem procurar quem fez acontecer.</p>
+                <p className="border-l-4 border-primary pl-4 font-semibold mb-0"><strong>Pensar não é voltar.</strong> Você pode procurar respostas sobre o que aconteceu sem procurar quem fez acontecer.</p>
               </section>
 
               <section className="rounded-2xl bg-[#F4F3EF] p-5 sm:p-7">
-                <Tag>Sua vez · {Object.keys(picked).length} de {exercise.length}</Tag>
+                <Tag>Sua vez · {Math.min(step + 1, exercise.length)} de {exercise.length}</Tag>
                 <h3 style={head} className="text-2xl font-extrabold text-primary mb-1">Por que essa lembrança voltou?</h3>
                 <p className="text-base">Pense na última vez que essa pessoa apareceu na sua cabeça e responda cinco perguntas. Suas escolhas não são salvas nem enviadas.</p>
-                {exercise.map(([question, options], i) => (
-                  <fieldset key={question} className="mb-6">
-                    <legend className="font-bold text-primary mb-2">{question}</legend>
-                    <div className="flex flex-wrap gap-2">
-                      {[...options, "Outra coisa"].map((o) => (
-                        <button key={o} type="button" aria-pressed={picked[i] === o} className={`rounded-full border-2 px-4 py-2 text-base ${picked[i] === o ? "border-primary bg-primary text-primary-foreground" : "border-primary/20 bg-white"}`}
-                          onClick={() => {
-                            const next = { ...picked, [i]: o };
-                            // registra só a conclusão, nunca as respostas
-                            if (Object.keys(picked).length < exercise.length && Object.keys(next).length === exercise.length) track("lesson_exercise_complete");
-                            setPicked(next);
-                          }}>
-                          {o}
-                        </button>
-                      ))}
-                    </div>
-                  </fieldset>
-                ))}
+                <div className="h-2 rounded-full bg-white mb-5">
+                  <div className="h-2 rounded-full bg-primary transition-all" style={{ width: `${(step / exercise.length) * 100}%` }} />
+                </div>
                 <div aria-live="polite">
-                  {Object.keys(picked).length === exercise.length && (
-                    <p className="rounded-xl border-2 border-accent bg-white p-5 text-xl font-bold text-primary mb-0">
-                      {picked[4] === "Outra coisa" ? "Talvez você esteja tentando algo que ainda não tem nome. Tudo bem não saber." : `Talvez você não queira voltar. Talvez esteja tentando ${picked[4]}.`}
-                    </p>
+                  {step < exercise.length ? (
+                    <fieldset key={step}>
+                      <legend className="font-bold text-primary mb-3">{exercise[step][0]}</legend>
+                      <div className="grid gap-2">
+                        {[...exercise[step][1], "Outra coisa"].map((o) => (
+                          <button key={o} type="button" className="rounded-lg border-2 border-primary/20 bg-white px-4 py-2 text-left text-base hover:border-primary"
+                            onClick={() => {
+                              // registra só a conclusão, nunca as respostas
+                              if (step === exercise.length - 1) track("lesson_exercise_complete");
+                              setPicked({ ...picked, [step]: o });
+                            }}>
+                            {o}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+                  ) : (
+                    <>
+                      <p className="rounded-xl border-2 border-accent bg-white p-5 text-xl font-bold text-primary mb-5">
+                        {picked[4] === "Outra coisa" ? "Talvez você esteja tentando algo que ainda não tem nome. Tudo bem não saber." : `Talvez você não queira voltar. Talvez esteja tentando ${picked[4]}.`}
+                      </p>
+                      <Buy where="lesson_quiz" label="Quero o curso completo" />
+                    </>
                   )}
                 </div>
-                <div className="mt-6"><Buy where="lesson_quiz" label="Quero o curso completo" /></div>
+                {step > 0 && (
+                  <button type="button" className="mt-4 text-sm font-semibold text-primary underline" onClick={() => setPicked(Object.fromEntries(Object.entries(picked).slice(0, -1)))}>
+                    Voltar uma pergunta
+                  </button>
+                )}
               </section>
             </div>
           </div>
         </article>
 
-        <Section title="Sentir saudade ou estar preso?">
+        <Section title="Do que exatamente você sente falta?">
+          <p className="text-lg leading-relaxed mb-4">Carlos acorda num sábado e sente falta da ex. Depois percebe que também sente falta de alguém para dividir planos e decidir até o que fazer no domingo.</p>
+          <p className="rounded-2xl bg-[#162627] p-5 text-2xl font-extrabold leading-snug text-white mb-6">O silêncio colocou o rosto dela em todos os cômodos.</p>
+          <p className="text-lg font-bold text-primary mb-2">“Estou com saudade” pode querer dizer saudade:</p>
+          <ul className="list-disc pl-6 space-y-1 text-lg mb-6">
+            <li>da pessoa;</li>
+            <li>da rotina e da companhia;</li>
+            <li>de quem você era naquele período;</li>
+            <li>do futuro que só existia na imaginação.</li>
+          </ul>
+          <p className="border-l-4 border-primary pl-4 text-lg font-semibold mb-10">Complete em silêncio: “Eu sinto falta de ______. Isso não significa necessariamente que eu sinta falta de ______”.</p>
+          <h3 style={head} className="text-xl font-extrabold text-primary mb-4">Sentir saudade ou estar preso?</h3>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border-t-4 border-green-600 bg-green-50 p-5">
-              <h3 style={head} className="text-xl font-extrabold text-green-900 mb-3">Saudade</h3>
+            <div className="rounded-2xl border-t-4 border-primary bg-[#F4F3EF] p-5">
+              <h3 style={head} className="text-xl font-extrabold text-primary mb-3">Saudade</h3>
               <ul className="list-disc pl-5 space-y-2 mb-0">
                 <li>A lembrança vem, aperta e você volta para o seu dia.</li>
                 <li>Você sente falta sem precisar obedecer a essa falta.</li>
                 <li>Dá para lembrar do bom sem apagar o ruim.</li>
               </ul>
             </div>
-            <div className="rounded-2xl border-t-4 border-red-600 bg-red-50 p-5">
-              <h3 style={head} className="text-xl font-extrabold text-red-900 mb-3">Estar preso</h3>
+            <div className="rounded-2xl border-t-4 border-accent bg-[#F4F3EF] p-5">
+              <h3 style={head} className="text-xl font-extrabold text-primary mb-3">Estar preso</h3>
               <ul className="list-disc pl-5 space-y-2 mb-0">
                 <li>A mesma pergunta volta e nada novo aparece.</li>
                 <li>Você passa horas interpretando uma mensagem.</li>
@@ -331,19 +351,18 @@ export default function SalesLetter() {
         </Section>
 
         <Section id="caminho" title="O jeito não é apagar. É organizar." tone="bg-[#162627] [&_h2]:!text-white text-white">
-          <ol className="list-none pl-0 space-y-3 mb-0">
+          <ol className="list-none pl-0 ml-4 border-l-2 border-white/30 space-y-6 mb-0">
             {[
               ["1", "Entender", "O que a sua cabeça está tentando resolver quando aperta o replay."],
               ["2", "Separar", "O que é saudade, o que é culpa, o que é alívio e o que é controle com roupa de cuidado."],
               ["3", "Retomar", "O que depende de você hoje, mesmo que o pedido de desculpas nunca chegue."],
             ].map(([n, title, text]) => (
-              <li key={n} className="flex gap-4 rounded-2xl bg-white p-5 text-foreground">
-                <span style={head} className="text-4xl font-extrabold text-accent">{n}</span>
-                <p className="mb-0"><strong className="block text-xl text-primary">{title}</strong>{text}</p>
+              <li key={n} className="relative pl-8">
+                <span style={head} className="absolute -left-[1.05rem] flex h-8 w-8 items-center justify-center rounded-full bg-white font-extrabold text-primary">{n}</span>
+                <p className="mb-0"><strong className="block text-xl text-white">{title}</strong>{text}</p>
               </li>
             ))}
           </ol>
-          <div className="mt-7"><Buy where="path" label="Quero seguir esse caminho" className="flex justify-center rounded-lg bg-white px-5 py-4 font-semibold text-[#162627]" /></div>
         </Section>
 
         <Section id="curso" title="Os próximos capítulos">
@@ -373,23 +392,23 @@ export default function SalesLetter() {
             <img src={asset("jorge-hero-clinic.webp")} alt="Jorge Dias no consultório" loading="lazy" className="w-full aspect-[4/3] rounded-xl object-cover object-[50%_18%]" />
             <div>
               <h3 style={head} className="text-xl font-extrabold text-primary mb-1">Jorge Dias</h3>
-              <p className="text-sm text-foreground/70 mb-3">Psicólogo, CRP 08/31462</p>
+              <p className="text-sm text-foreground/70 mb-3">Psicólogo</p>
               <p className="mb-3">
                 No consultório, essa reprise costuma começar assim: <strong>“eu sei que me fez mal, mas não consigo parar de pensar nisso”</strong>. Reuni neste curso o que mais ajuda nessa hora.
               </p>
               <p className="rounded-xl border-l-4 border-accent bg-white p-4 text-lg font-bold text-primary mb-0">Pós-graduação em Personalidade, Neuropsicologia e Existencialismo</p>
             </div>
           </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3 text-center">
+          <div className="mt-6 grid grid-cols-3 gap-2 text-center">
             {[["+3.000", "horas de atendimento clínico"], ["UEL", "formação em Psicologia"], ["CRP", "08/31462"]].map(([big, small]) => (
-              <p key={big} className="rounded-xl bg-white p-4 mb-0"><strong style={head} className="block text-3xl font-extrabold text-primary">{big}</strong><span className="text-sm">{small}</span></p>
+              <p key={big} className="rounded-xl bg-white p-2 mb-0"><strong style={head} className="block text-xl sm:text-3xl font-extrabold text-primary">{big}</strong><span className="text-xs sm:text-sm">{small}</span></p>
             ))}
           </div>
-          <div className="mt-7"><Buy where="professional" label="Quero aprender com o Jorge" /></div>
         </Section>
 
         <Section id="oferta" title="Que tal trocar a reprise por uma leitura?" tone="bg-white">
-          <div className="rounded-2xl border-2 border-primary/20 p-6 sm:p-8">
+          <div className="rounded-2xl border-2 border-primary p-6 sm:p-8 shadow-xl">
+            <p style={head} className="-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 rounded-t-xl bg-primary p-5 text-center text-xl font-extrabold text-primary-foreground">Afinal, o que significa superar uma relação?</p>
             <ul className="list-disc pl-5 space-y-1 mb-5">
               <li>27 aulas em texto e 25 exercícios</li>
               <li>Leitura no celular ou no computador</li>
@@ -401,19 +420,6 @@ export default function SalesLetter() {
             <p className="text-lg text-foreground/70 mb-5">no cartão, com juros (total de R$ 161,28), ou R$ 130 à vista</p>
             <Buy where="offer" />
           </div>
-        </Section>
-
-        <Section title="Do que exatamente você sente falta?" tone="bg-[#ECEEEF]">
-          <p className="text-lg leading-relaxed mb-4">Carlos acorda num sábado e sente falta da ex. Depois percebe que também sente falta de alguém para dividir planos e decidir até o que fazer no domingo.</p>
-          <p className="rounded-2xl bg-[#162627] p-5 text-2xl font-extrabold leading-snug text-white mb-6">O silêncio colocou o rosto dela em todos os cômodos.</p>
-          <p className="text-lg font-bold text-primary mb-2">“Estou com saudade” pode querer dizer saudade:</p>
-          <ul className="list-disc pl-6 space-y-1 text-lg mb-6">
-            <li>da pessoa;</li>
-            <li>da rotina e da companhia;</li>
-            <li>de quem você era naquele período;</li>
-            <li>do futuro que só existia na imaginação.</li>
-          </ul>
-          <p className="rounded-xl bg-amber-200 p-5 text-lg font-semibold text-[#162627] mb-0">Complete em silêncio: “Eu sinto falta de ______. Isso não significa necessariamente que eu sinta falta de ______”.</p>
         </Section>
 
         <Section title="Antes do próximo capítulo">
