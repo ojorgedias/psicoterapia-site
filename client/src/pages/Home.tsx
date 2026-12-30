@@ -11,22 +11,19 @@ const navLinks = [
 
 const areas = [
   {
-    tag: "Amor",
     title: "Relacionamento amoroso",
-    phrase: "“Sei que me faz mal, mas não consigo sair.”",
-    items: ["Dependência emocional", "Relacionamento tóxico ou abusivo", "Ciúmes, controle e medo de abandono", "Término que continua na cabeça"],
+    phrase: "“Eu sei que essa relação me faz mal, mas não consigo sair dela.”",
+    items: ["**Dependência emocional** em relação à outra pessoa", "Relacionamentos com **controle, desrespeito ou abuso**", "Ciúmes frequentes e **medo de ser abandonado**", "Um término que **não sai dos seus pensamentos**"],
   },
   {
-    tag: "Família",
     title: "Relações familiares",
-    phrase: "“Digo não e me sinto a pior pessoa do mundo.”",
-    items: ["Culpa e cobrança", "Controle disfarçado de cuidado", "Conflitos com pais e irmãos", "Dificuldade de ter a própria vida"],
+    phrase: "“Quando digo não à minha família, sinto que sou uma pessoa ruim.”",
+    items: ["**Culpa e cobranças** que se repetem", "Controle que se apresenta como **preocupação ou cuidado**", "Conflitos frequentes com **pais e irmãos**", "Dificuldade de **tomar decisões sobre a própria vida**"],
   },
   {
-    tag: "Trabalho e outros vínculos",
     title: "Trabalho e amizades",
-    phrase: "“Saio da conversa duvidando do que eu mesmo vi.”",
-    items: ["Chefia ou ambiente abusivo", "Manipulação e desvalorização", "Dificuldade de impor limites", "Amizades que só pesam"],
+    phrase: "“Depois das conversas, começo a duvidar do que eu mesmo percebi.”",
+    items: ["Um chefe ou um ambiente de trabalho **que desrespeita**", "Situações de **manipulação e desvalorização**", "Dificuldade de **dizer até onde o outro pode ir**", "Amizades em que você **se doa muito e recebe pouco**"],
   },
 ];
 
@@ -38,26 +35,27 @@ const testimonials = [
 ];
 
 const faqs = [
-  ["Preciso ter certeza de que a relação é abusiva?", "Não. A dúvida e a confusão já podem ser levadas para a terapia. O objetivo é compreender o que acontece, sem pressa de dar um nome."],
-  ["Você vai me dizer para terminar ou me afastar?", "Não. A decisão é sua. A psicoterapia amplia as possibilidades de escolha. Quando há risco, a segurança é tratada como prioridade."],
-  ["Você diagnostica narcisismo?", "Não diagnostico terceiros. O foco é a sua experiência e os efeitos que essa relação tem sobre você."],
-  ["Qual é a abordagem?", "A escuta é baseada na psicanálise e considera a história, os conflitos e os padrões de cada pessoa."],
-  ["Como são as sessões?", "Têm 50 minutos e acontecem online, via Google Meet. A frequência é combinada conforme a demanda."],
-  ["As sessões são sigilosas?", "Sim. O conteúdo é protegido pelo sigilo profissional, inclusive no atendimento online."],
-  ["Você atende situações urgentes?", "Atendimentos pontuais dependem da disponibilidade. Em risco imediato, procure a emergência da sua região. Ligue 190, 180 (violência contra a mulher) ou 188 (CVV)."],
+  ["Preciso ter certeza de que a relação é abusiva?", "**Não.** Você pode procurar terapia mesmo com dúvidas. Vamos buscar compreender o que acontece, sem pressa de dar um nome à situação."],
+  ["Você vai me dizer para terminar ou me afastar?", "**Não. Essa decisão é sua.** A terapia ajuda você a enxergar melhor as possibilidades. Quando existe risco, a sua segurança vem em primeiro lugar."],
+  ["Você diz se a outra pessoa é narcisista?", "Não faço diagnóstico de quem não está em atendimento. O cuidado se volta para **o que você vive** e para como essa relação afeta você."],
+  ["Qual é a abordagem?", "O atendimento tem base na **psicanálise**. Olhamos para a sua história, os seus conflitos e as situações que se repetem."],
+  ["Como são as sessões?", "Duram **50 minutos** e acontecem pela internet, no Google Meet. Combinamos a frequência de acordo com a sua necessidade."],
+  ["O que eu falar fica em segredo?", "**Sim.** O atendimento é protegido pelo sigilo profissional, também quando é feito pela internet."],
+  ["Você atende situações urgentes?", "Atendimentos pontuais dependem de horários disponíveis. **Se houver risco imediato, procure um serviço de emergência.** Ligue 190, 180 (violência contra a mulher) ou 188 (apoio emocional, CVV)."],
 ];
+
+function rich(text: string) {
+  return text.split("**").map((part, i) => (i % 2 ? <strong key={i} className="font-bold text-primary">{part}</strong> : part));
+}
 
 const cta = "inline-flex items-center justify-center rounded-md bg-accent px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white transition-opacity hover:opacity-90";
 
-function Section({ id, label, title, tone = "bg-white", children }: { id?: string; label: string; title: string; tone?: string; children: ReactNode }) {
+function Section({ id, title, tone = "bg-white", children }: { id?: string; title: string; tone?: string; children: ReactNode }) {
   return (
-    <section id={id} className={`scroll-mt-16 py-12 md:py-16 ${tone}`}>
+    <section id={id} className={`scroll-mt-16 py-10 md:py-14 ${tone}`}>
       <div className="container">
         <div className="mx-auto max-w-4xl">
-          <div className="mb-8 text-center">
-            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-accent">{label}</span>
-            <h2 className="text-2xl md:text-3xl">{title}</h2>
-          </div>
+          <h2 className="mb-6 text-center text-[1.7rem] leading-tight text-balance md:text-4xl">{title}</h2>
           {children}
         </div>
       </div>
@@ -122,7 +120,6 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-primary/20" />
           <div className="container relative pb-14 pt-28 lg:pb-20 lg:pt-36">
             <div className="max-w-xl">
-              <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.16em] text-secondary">Psicoterapia individual online</span>
               <h1 className="mb-3 text-[1.9rem] leading-[1.18] text-primary-foreground sm:text-5xl">
                 Muitas vezes nos sentimos presos em relações confusas
               </h1>
@@ -136,43 +133,42 @@ export default function Home() {
           </div>
         </section>
 
-        <Section id="vivencia" label="O que se vive" title="Quando a relação estreita o seu mundo">
-          <div className="mx-auto max-w-xl space-y-4 text-left text-base leading-relaxed text-foreground/80 md:text-lg">
-            <p>Ninguém existe sozinho. É convivendo com os outros que a gente descobre quem é e quem pode ser.</p>
-            <p>Por isso, quando uma relação faz mal, <strong className="text-primary">não dói só a relação</strong>. Muda o jeito de estar no mundo.</p>
-            <p>O sono, o trabalho e as amizades começam a girar em torno de um mesmo assunto.</p>
-            <p>O corpo fica em alerta antes de uma mensagem. Um silêncio vira uma investigação.</p>
-            <p>Aos poucos, o que você sente passa a precisar da confirmação do outro para parecer real.</p>
-            <p>E o futuro, que tinha vários caminhos, parece ter sobrado com um só.</p>
+        <Section id="vivencia" title="Quando a relação estreita o seu mundo">
+          <div className="mx-auto max-w-xl space-y-4 text-left text-lg leading-relaxed text-foreground/85 md:text-xl">
+            <p>{rich("Ninguém existe sozinho. É a partir da convivência com outras pessoas que **descobrimos quem somos e quem poderemos ser**.")}</p>
+            <p>{rich("Por isso, quando uma relação faz mal, **o sofrimento não fica apenas nela**. Ele também muda a maneira como vivemos o restante da vida.")}</p>
+            <p>{rich("Fica difícil dormir, trabalhar ou aproveitar um momento com os amigos, porque **o mesmo assunto volta à cabeça**.")}</p>
+            <p>{rich("A chegada de uma mensagem pode causar tensão. Quando a resposta não vem, você começa a **procurar explicações para o silêncio**.")}</p>
+            <p>{rich("Com o tempo, pode surgir a sensação de que o que você sente **só é válido quando a outra pessoa concorda**.")}</p>
+            <p>{rich("E um futuro que antes tinha várias possibilidades **parece se resumir a um único caminho**.")}</p>
           </div>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
-              ["Angústia", "É um aperto difícil de explicar. Ficar machuca, mas sair assusta. Mesmo nos dias calmos, fica a sensação de que algo está para acontecer."],
-              ["Escolhas", "Você sabe que pode escolher, mas toda decisão parece custar caro: o amor, a paz em casa, o emprego ou o lugar no grupo. Então vai adiando."],
-              ["Você mesmo", "De tanto se adaptar para evitar conflitos, fica difícil saber o que é vontade sua e o que é medo de decepcionar."],
-              ["Sentido", "Você revê conversas e lembranças tentando entender. A pergunta “por que isso aconteceu comigo?” volta, e a história não se fecha."],
+              ["Angústia", "É uma **inquietação difícil de explicar**. Permanecer na situação machuca, mas pensar em sair também dá medo. Mesmo em dias tranquilos, parece que **algo ruim vai acontecer**."],
+              ["Medo de escolher", "Você percebe que existem escolhas, mas teme perder **o afeto, a paz em casa, o emprego ou a companhia**. Por isso, acaba adiando decisões importantes."],
+              ["Perda de si", "Para evitar brigas, você se adapta cada vez mais. Depois, já não sabe se está fazendo **o que deseja** ou apenas **o que esperam de você**."],
+              ["Busca por sentido", "Você relembra conversas para entender o que houve. A pergunta **“por que isso aconteceu comigo?”** continua voltando."],
             ].map(([t, d]) => (
               <div key={t} className="rounded-xl border border-border/50 border-l-4 border-l-accent bg-background px-4 py-4">
-                <p className="mb-0 text-left text-[15px] leading-relaxed text-foreground/75"><strong className="mb-1 block text-base text-primary">{t}</strong>{d}</p>
+                <p className="mb-0 text-left text-base leading-relaxed text-foreground/75"><strong className="mb-1 block text-lg text-primary">{t}</strong>{rich(d)}</p>
               </div>
             ))}
           </div>
-          <div className="mx-auto mt-8 max-w-xl space-y-4 text-left text-base leading-relaxed text-foreground/80 md:text-lg">
-            <p>Na terapia, a gente começa pelo que você vive, do jeito que isso aparece para você.</p>
-            <p>Sem encaixar sua história em um rótulo antes de escutar. E sem decidir no seu lugar se é hora de ficar ou de ir.</p>
-            <p>O trabalho é olhar para o que se repete, o que você tem aceitado e o que ainda é possível escolher.</p>
+          <div className="mx-auto mt-8 max-w-xl space-y-4 text-left text-lg leading-relaxed text-foreground/85 md:text-xl">
+            <p>{rich("Na terapia, começamos ouvindo **como você vive essa situação** e o que ela significa para você.")}</p>
+            <p>{rich("Não é preciso dar um nome ao problema antes de começar. Também **não decido se você deve continuar ou ir embora**.")}</p>
+            <p>{rich("Juntos, vamos observar o que se repete, o que você tem aceitado e **quais escolhas são possíveis para você**.")}</p>
           </div>
         </Section>
 
-        <Section id="situacoes" label="O que trabalho" title="Onde a confusão está acontecendo?" tone="bg-background">
+        <Section id="situacoes" title="Onde a confusão está acontecendo?" tone="bg-background">
           <div className="grid gap-5 md:grid-cols-3">
             {areas.map((a) => (
-              <article key={a.tag} className="rounded-2xl border border-border/50 bg-white p-5 shadow-sm">
-                <span className="mb-2 inline-block rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">{a.tag}</span>
-                <h3 className="mb-2 font-display text-lg font-semibold text-primary">{a.title}</h3>
-                <p className="mb-3 border-l-4 border-accent pl-3 text-sm font-medium">{a.phrase}</p>
-                <ul className="list-disc space-y-1.5 pl-5 text-sm text-foreground/75">
-                  {a.items.map((i) => <li key={i}>{i}</li>)}
+              <article key={a.title} className="rounded-2xl border border-border/50 bg-white p-5 shadow-sm">
+                <h3 className="mb-3 text-xl text-primary">{a.title}</h3>
+                <p className="mb-3 border-l-4 border-accent pl-3 text-base font-medium">{a.phrase}</p>
+                <ul className="list-disc space-y-2 pl-5 text-base text-foreground/80">
+                  {a.items.map((i) => <li key={i}>{rich(i)}</li>)}
                 </ul>
               </article>
             ))}
@@ -182,22 +178,22 @@ export default function Home() {
           </blockquote>
         </Section>
 
-        <Section id="como-funciona" label="Como funciona" title="Escuta clínica, sem protocolo rígido">
+        <Section id="como-funciona" title="Como funciona a terapia">
           <div className="grid gap-4 md:grid-cols-3">
             {[
-              ["1. Primeiro contato", "Você conta brevemente o que procura e vemos horários. Sem obrigação de continuar."],
-              ["2. Sessões online", "Encontros individuais de 50 minutos pelo Google Meet, com sigilo profissional."],
-              ["3. O processo", "Investigamos o que se repete, o que sustenta o sofrimento e que escolhas são possíveis, no seu tempo."],
+              ["1. Primeiro contato", "Você explica, em poucas palavras, o que está procurando e **vemos os horários disponíveis**. O contato não obriga você a continuar."],
+              ["2. Sessões pela internet", "Os encontros são **individuais**, duram 50 minutos e acontecem pelo Google Meet, **com sigilo profissional**."],
+              ["3. Acompanhamento", "Vamos compreender o que se repete, o que mantém o sofrimento e **o que pode mudar**, respeitando o seu tempo."],
             ].map(([t, d]) => (
               <div key={t} className="rounded-xl border border-border/50 bg-secondary/15 p-5">
-                <h3 className="mb-1 font-display text-base font-semibold text-primary">{t}</h3>
-                <p className="text-sm leading-relaxed text-foreground/70">{d}</p>
+                <h3 className="mb-2 text-lg text-primary">{t}</h3>
+                <p className="text-base leading-relaxed text-foreground/80">{rich(d)}</p>
               </div>
             ))}
           </div>
         </Section>
 
-        <Section id="profissional" label="Sobre o profissional" title="Jorge Dias" tone="bg-background">
+        <Section id="profissional" title="Jorge Dias" tone="bg-background">
           <div className="grid items-center gap-7 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-12">
             <img src="jorge-hero-clinic-circle.webp" alt="Jorge Dias, psicólogo clínico" loading="lazy" className="mx-auto h-44 w-44 rounded-full object-cover md:col-span-4 md:h-56 md:w-56" />
             <div className="md:col-span-8">
@@ -222,26 +218,26 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section label="Depoimentos" title="O que diz quem já passou por aqui">
+        <Section title="O que dizem as pessoas atendidas">
           <div className="grid gap-4 md:grid-cols-2">
             {testimonials.map(([name, text]) => (
               <article key={name} className="rounded-2xl border border-border/40 bg-secondary/10 p-5">
                 <div className="mb-2 flex gap-0.5 text-accent">
                   {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={13} fill="currentColor" />)}
                 </div>
-                <p className="mb-3 text-sm leading-relaxed">“{text}”</p>
+                <p className="mb-3 text-base leading-relaxed">“{text}”</p>
                 <p className="text-xs font-semibold text-primary">{name}</p>
               </article>
             ))}
           </div>
         </Section>
 
-        <Section label="Perguntas frequentes" title="Antes de agendar" tone="bg-background">
+        <Section title="Dúvidas antes de agendar" tone="bg-background">
           <div className="space-y-3">
             {faqs.map(([q, a]) => (
               <details key={q} className="rounded-xl border border-border/40 bg-white p-5">
-                <summary className="cursor-pointer font-display font-semibold text-primary">{q}</summary>
-                <p className="mb-0 mt-3 text-sm leading-relaxed text-foreground/75">{a}</p>
+                <summary className="cursor-pointer text-lg font-semibold text-primary">{q}</summary>
+                <p className="mb-0 mt-3 text-base leading-relaxed text-foreground/80">{rich(a)}</p>
               </details>
             ))}
           </div>
@@ -251,10 +247,10 @@ export default function Home() {
           <div className="container">
             <div className="mx-auto max-w-md rounded-2xl bg-white p-7 text-center text-foreground shadow-xl">
               <h2 className="mb-2 text-2xl text-primary">Vamos conversar?</h2>
-              <p className="mb-4 text-sm text-foreground/70">
-                Você não precisa chegar com a história organizada. O primeiro contato serve para entender o que você procura.
+              <p className="mb-4 text-base text-foreground/80">
+                Você não precisa saber explicar tudo. No primeiro contato, vamos entender o que você procura.
               </p>
-              <p className="mb-5 text-sm">Sessão individual de 50 minutos: <strong>R$ 130</strong></p>
+              <p className="mb-5 text-base">Sessão individual de 50 minutos: <strong>R$ 130</strong></p>
               <button type="button" onClick={() => setLocation("/obrigado")} className="w-full rounded-md bg-primary px-5 py-4 text-sm font-semibold uppercase tracking-wider text-primary-foreground hover:bg-accent hover:text-primary">
                 Agendar sessão online
               </button>
