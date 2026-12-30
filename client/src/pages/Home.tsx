@@ -47,7 +47,7 @@ const faqs = [
   ["Você atende situações urgentes?", "Atendimentos pontuais dependem da disponibilidade. Em risco imediato, procure a emergência da sua região. Ligue 190, 180 (violência contra a mulher) ou 188 (CVV)."],
 ];
 
-const cta = "inline-flex items-center justify-center rounded-md bg-accent px-6 py-4 text-sm font-semibold uppercase tracking-wider text-primary transition-colors hover:bg-secondary";
+const cta = "inline-flex items-center justify-center rounded-md bg-accent px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white transition-opacity hover:opacity-90";
 
 function Section({ id, label, title, tone = "bg-white", children }: { id?: string; label: string; title: string; tone?: string; children: ReactNode }) {
   return (
@@ -88,7 +88,8 @@ export default function Home() {
   const solid = scrolled || menu;
 
   return (
-    <div className="selection:bg-accent/30 selection:text-primary">
+    <div className="home selection:bg-accent/30 selection:text-primary">
+      <style>{`.home h1,.home h2,.home h3,.home .font-display{font-family:"DM Sans",Inter,system-ui,sans-serif!important;letter-spacing:-0.01em;font-weight:700}`}</style>
       <header className={`fixed inset-x-0 top-0 z-50 transition-colors ${solid ? "bg-background/95 shadow-sm backdrop-blur-md" : "bg-transparent"}`}>
         <nav className="container flex h-16 items-center justify-between gap-2">
           <Link href="/" className={`font-display text-base font-bold md:text-xl ${solid ? "text-primary" : "text-white"}`}>
@@ -122,18 +123,13 @@ export default function Home() {
           <div className="container relative pb-14 pt-28 lg:pb-20 lg:pt-36">
             <div className="max-w-xl">
               <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.16em] text-secondary">Psicoterapia individual online</span>
-              <h1 className="mb-4 font-display text-[1.9rem] leading-[1.15] text-primary-foreground sm:text-4xl lg:text-[2.6rem]">
-                Tem relação que deixa você sem saber se o problema é o outro ou você.
+              <h1 className="mb-3 text-[2rem] leading-[1.15] text-primary-foreground sm:text-5xl">
+                Essa relação está te confundindo?
               </h1>
-              <p className="mb-7 text-base leading-relaxed text-primary-foreground/85 md:text-lg">
-                Psicólogo para relações problemáticas e confusas, no amor, na família ou no trabalho. Um espaço para entender o que acontece e o que você quer fazer com isso.
+              <p className="mb-7 text-lg leading-relaxed text-primary-foreground/90">
+                Terapia online para relações difíceis no amor, na família e no trabalho.
               </p>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <button type="button" onClick={() => goTo("clinica")} className={cta}>Consultar disponibilidade</button>
-                <button type="button" onClick={() => goTo("situacoes")} className="rounded-md border border-white/30 px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white">
-                  Ver se é o meu caso
-                </button>
-              </div>
+              <button type="button" onClick={() => goTo("clinica")} className={`${cta} w-full sm:w-auto`}>Agendar sessão online</button>
               <p className="mt-6 text-sm text-primary-foreground/60">Jorge Dias, CRP 08/31462</p>
             </div>
           </div>
@@ -153,7 +149,7 @@ export default function Home() {
             ))}
           </div>
           <p className="mx-auto mt-8 max-w-2xl rounded-xl bg-primary px-5 py-4 text-center font-display text-lg font-semibold text-primary-foreground">
-            Compreender não é justificar. É reconhecer o que acontece.
+            Se você precisa pisar em ovos o tempo todo, isso merece ser olhado.
           </p>
         </Section>
 
@@ -220,7 +216,7 @@ export default function Home() {
               </p>
               <p className="mb-5 text-sm">Sessão individual de 50 minutos: <strong>R$ 130</strong></p>
               <button type="button" onClick={() => setLocation("/obrigado")} className="w-full rounded-md bg-primary px-5 py-4 text-sm font-semibold uppercase tracking-wider text-primary-foreground hover:bg-accent hover:text-primary">
-                Consultar disponibilidade
+                Agendar sessão online
               </button>
             </div>
           </div>
@@ -237,7 +233,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <button type="button" onClick={() => goTo("clinica")} aria-label="Consultar disponibilidade" className="fixed bottom-5 right-5 z-40 rounded-full bg-primary p-4 text-primary-foreground shadow-2xl ring-2 ring-white/40">
+      <button type="button" onClick={() => goTo("clinica")} aria-label="Agendar sessão online" className="fixed bottom-5 right-5 z-40 rounded-full bg-primary p-4 text-primary-foreground shadow-2xl ring-2 ring-white/40">
         <MessageCircle size={24} fill="currentColor" />
       </button>
     </div>
