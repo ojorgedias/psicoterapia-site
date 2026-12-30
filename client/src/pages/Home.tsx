@@ -137,27 +137,31 @@ export default function Home() {
         </section>
 
         <Section id="vivencia" label="O que se vive" title="Quando a relação estreita o seu mundo">
-          <div className="mx-auto max-w-xl space-y-4 text-center text-base leading-relaxed text-foreground/80 md:text-lg">
-            <p>A gente se descobre nas relações.</p>
-            <p>Por isso, quando uma delas faz mal, <strong className="text-primary">não dói só a relação</strong>. O resto da vida também muda.</p>
-            <p>Uma mensagem já deixa o corpo em alerta.</p>
-            <p>E você começa a duvidar do que sente até o outro confirmar.</p>
+          <div className="mx-auto max-w-xl space-y-4 text-left text-base leading-relaxed text-foreground/80 md:text-lg">
+            <p>Ninguém existe sozinho. É convivendo com os outros que a gente descobre quem é e quem pode ser.</p>
+            <p>Por isso, quando uma relação faz mal, <strong className="text-primary">não dói só a relação</strong>. Muda o jeito de estar no mundo.</p>
+            <p>O sono, o trabalho e as amizades começam a girar em torno de um mesmo assunto.</p>
+            <p>O corpo fica em alerta antes de uma mensagem. Um silêncio vira uma investigação.</p>
+            <p>Aos poucos, o que você sente passa a precisar da confirmação do outro para parecer real.</p>
+            <p>E o futuro, que tinha vários caminhos, parece ter sobrado com um só.</p>
           </div>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
-              ["Angústia", "Ficar dói. Sair dá medo."],
-              ["Escolhas", "Parece que qualquer decisão vai custar caro."],
-              ["Você mesmo", "Já não sabe se quer aquilo ou só quer agradar."],
-              ["Sentido", "A pergunta “por que isso aconteceu?” não vai embora."],
+              ["Angústia", "É um aperto difícil de explicar. Ficar machuca, mas sair assusta. Mesmo nos dias calmos, fica a sensação de que algo está para acontecer."],
+              ["Escolhas", "Você sabe que pode escolher, mas toda decisão parece custar caro: o amor, a paz em casa, o emprego ou o lugar no grupo. Então vai adiando."],
+              ["Você mesmo", "De tanto se adaptar para evitar conflitos, fica difícil saber o que é vontade sua e o que é medo de decepcionar."],
+              ["Sentido", "Você revê conversas e lembranças tentando entender. A pergunta “por que isso aconteceu comigo?” volta, e a história não se fecha."],
             ].map(([t, d]) => (
-              <div key={t} className="rounded-xl border border-border/50 border-l-4 border-l-accent bg-background px-4 py-3">
-                <p className="mb-0 text-sm leading-relaxed text-foreground/75"><strong className="block text-base text-primary">{t}</strong>{d}</p>
+              <div key={t} className="rounded-xl border border-border/50 border-l-4 border-l-accent bg-background px-4 py-4">
+                <p className="mb-0 text-left text-[15px] leading-relaxed text-foreground/75"><strong className="mb-1 block text-base text-primary">{t}</strong>{d}</p>
               </div>
             ))}
           </div>
-          <p className="mx-auto mt-8 max-w-xl text-center text-base leading-relaxed text-foreground/80 md:text-lg">
-            Na terapia, a gente começa pelo que você vive. Sem rótulos antes da escuta.
-          </p>
+          <div className="mx-auto mt-8 max-w-xl space-y-4 text-left text-base leading-relaxed text-foreground/80 md:text-lg">
+            <p>Na terapia, a gente começa pelo que você vive, do jeito que isso aparece para você.</p>
+            <p>Sem encaixar sua história em um rótulo antes de escutar. E sem decidir no seu lugar se é hora de ficar ou de ir.</p>
+            <p>O trabalho é olhar para o que se repete, o que você tem aceitado e o que ainda é possível escolher.</p>
+          </div>
         </Section>
 
         <Section id="situacoes" label="O que trabalho" title="Onde a confusão está acontecendo?" tone="bg-background">
