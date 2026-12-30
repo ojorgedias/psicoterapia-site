@@ -137,25 +137,26 @@ export default function Home() {
         </section>
 
         <Section id="vivencia" label="O que se vive" title="Quando a relação estreita o seu mundo">
-          <div className="mx-auto max-w-2xl space-y-4 text-base leading-relaxed text-foreground/80 md:text-lg">
-            <p>Ninguém existe sozinho. Somos sempre com os outros, e é nas relações que também descobrimos quem podemos ser. Por isso, quando um vínculo adoece, não é só ele que dói: a forma de estar no mundo muda junto.</p>
-            <p>Aos poucos, o futuro parece ter um único caminho. O corpo fica em alerta antes de uma mensagem. Aquilo que você sente passa a precisar da confirmação do outro para parecer real.</p>
+          <div className="mx-auto max-w-xl space-y-4 text-center text-base leading-relaxed text-foreground/80 md:text-lg">
+            <p>A gente se descobre nas relações.</p>
+            <p>Por isso, quando uma delas faz mal, <strong className="text-primary">não dói só a relação</strong>. O resto da vida também muda.</p>
+            <p>Uma mensagem já deixa o corpo em alerta.</p>
+            <p>E você começa a duvidar do que sente até o outro confirmar.</p>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {[
-              ["Angústia", "Um aperto sem objeto claro, que aparece quando ficar dói e sair assusta."],
-              ["Liberdade", "Você pode escolher, mas cada escolha parece custar o amor, a paz ou o pertencimento."],
-              ["Autenticidade", "De tanto se adaptar, fica difícil distinguir o que você quer do que esperam de você."],
-              ["Sentido", "A história não fecha, e a pergunta “o que foi tudo isso?” continua pedindo resposta."],
+              ["Angústia", "Ficar dói. Sair dá medo."],
+              ["Escolhas", "Parece que qualquer decisão vai custar caro."],
+              ["Você mesmo", "Já não sabe se quer aquilo ou só quer agradar."],
+              ["Sentido", "A pergunta “por que isso aconteceu?” não vai embora."],
             ].map(([t, d]) => (
-              <div key={t} className="rounded-2xl border border-border/50 border-l-4 border-l-accent bg-background p-5">
-                <h3 className="mb-1 text-lg text-primary">{t}</h3>
-                <p className="mb-0 text-sm leading-relaxed text-foreground/75">{d}</p>
+              <div key={t} className="rounded-xl border border-border/50 border-l-4 border-l-accent bg-background px-4 py-3">
+                <p className="mb-0 text-sm leading-relaxed text-foreground/75"><strong className="block text-base text-primary">{t}</strong>{d}</p>
               </div>
             ))}
           </div>
-          <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-foreground/80 md:text-lg">
-            Na terapia, partimos da sua vivência, do jeito como as coisas aparecem para você, sem encaixar a sua história em um rótulo antes de escutá-la.
+          <p className="mx-auto mt-8 max-w-xl text-center text-base leading-relaxed text-foreground/80 md:text-lg">
+            Na terapia, a gente começa pelo que você vive. Sem rótulos antes da escuta.
           </p>
         </Section>
 
@@ -173,7 +174,7 @@ export default function Home() {
             ))}
           </div>
           <blockquote className="mx-auto mt-8 max-w-2xl rounded-2xl bg-primary px-6 py-7 text-center text-xl italic leading-snug text-primary-foreground md:text-2xl" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>
-            Compreender os limites de uma relação é também reencontrar os seus.
+            Compreender os limites de uma relação começa em entender seus próprios limites.
           </blockquote>
         </Section>
 
@@ -204,12 +205,10 @@ export default function Home() {
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
                   ["Graduação", "Psicologia pela UEL"],
-                  ["Pós-graduação", "Transtornos da Personalidade"],
-                  ["Pós-graduação", "Neuropsicologia"],
-                  ["Pós-graduação", "Existencialismo"],
+                  ["Pós-graduações", "Transtornos da Personalidade, Neuropsicologia e Existencialismo"],
                   ["Experiência", "Mais de 3.000 horas de atendimento clínico"],
                 ].map(([k, v]) => (
-                  <div key={v} className="rounded-xl border border-border/50 bg-secondary/15 p-4 last:sm:col-span-2">
+                  <div key={k} className="rounded-xl border border-border/50 bg-secondary/15 p-4 last:sm:col-span-2">
                     <span className="mb-2 inline-block rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-accent">{k}</span>
                     <p className="mb-0 text-sm font-semibold text-primary">{v}</p>
                   </div>
