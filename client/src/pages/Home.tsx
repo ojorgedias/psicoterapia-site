@@ -123,17 +123,41 @@ export default function Home() {
           <div className="container relative pb-14 pt-28 lg:pb-20 lg:pt-36">
             <div className="max-w-xl">
               <span className="mb-4 block text-xs font-semibold uppercase tracking-[0.16em] text-secondary">Psicoterapia individual online</span>
-              <h1 className="mb-3 text-[2rem] leading-[1.15] text-primary-foreground sm:text-5xl">
-                Essa relação está te confundindo?
+              <h1 className="mb-3 text-[1.9rem] leading-[1.18] text-primary-foreground sm:text-5xl">
+                Muitas vezes nos sentimos presos em relações confusas
               </h1>
               <p className="mb-7 text-lg leading-relaxed text-primary-foreground/90">
-                Terapia online para relações difíceis no amor, na família e no trabalho.
+                Terapia online com foco em relações difíceis no amor, na família e no trabalho.
               </p>
               <button type="button" onClick={() => goTo("clinica")} className={`${cta} w-full sm:w-auto`}>Agendar sessão online</button>
+              <button type="button" onClick={() => goTo("vivencia")} className="mt-3 block w-full rounded-md border border-white/40 px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white sm:ml-3 sm:mt-0 sm:inline-block sm:w-auto">Saber mais</button>
               <p className="mt-6 text-sm text-primary-foreground/60">Jorge Dias, CRP 08/31462</p>
             </div>
           </div>
         </section>
+
+        <Section id="vivencia" label="O que se vive" title="Quando a relação estreita o seu mundo">
+          <div className="mx-auto max-w-2xl space-y-4 text-base leading-relaxed text-foreground/80 md:text-lg">
+            <p>Ninguém existe sozinho. Somos sempre com os outros, e é nas relações que também descobrimos quem podemos ser. Por isso, quando um vínculo adoece, não é só ele que dói: a forma de estar no mundo muda junto.</p>
+            <p>Aos poucos, o futuro parece ter um único caminho. O corpo fica em alerta antes de uma mensagem. Aquilo que você sente passa a precisar da confirmação do outro para parecer real.</p>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {[
+              ["Angústia", "Um aperto sem objeto claro, que aparece quando ficar dói e sair assusta."],
+              ["Liberdade", "Você pode escolher, mas cada escolha parece custar o amor, a paz ou o pertencimento."],
+              ["Autenticidade", "De tanto se adaptar, fica difícil distinguir o que você quer do que esperam de você."],
+              ["Sentido", "A história não fecha, e a pergunta “o que foi tudo isso?” continua pedindo resposta."],
+            ].map(([t, d]) => (
+              <div key={t} className="rounded-2xl border border-border/50 border-l-4 border-l-accent bg-background p-5">
+                <h3 className="mb-1 text-lg text-primary">{t}</h3>
+                <p className="mb-0 text-sm leading-relaxed text-foreground/75">{d}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-foreground/80 md:text-lg">
+            Na terapia, partimos da sua vivência, do jeito como as coisas aparecem para você, sem encaixar a sua história em um rótulo antes de escutá-la.
+          </p>
+        </Section>
 
         <Section id="situacoes" label="O que trabalho" title="Onde a confusão está acontecendo?" tone="bg-background">
           <div className="grid gap-5 md:grid-cols-3">
@@ -148,9 +172,9 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className="mx-auto mt-8 max-w-2xl rounded-xl bg-primary px-5 py-4 text-center font-display text-lg font-semibold text-primary-foreground">
-            Se você precisa pisar em ovos o tempo todo, isso merece ser olhado.
-          </p>
+          <blockquote className="mx-auto mt-8 max-w-2xl rounded-2xl bg-primary px-6 py-7 text-center text-xl italic leading-snug text-primary-foreground md:text-2xl" style={{ fontFamily: "Georgia, 'Times New Roman', serif" }}>
+            Compreender os limites de uma relação é também reencontrar os seus.
+          </blockquote>
         </Section>
 
         <Section id="como-funciona" label="Como funciona" title="Escuta clínica, sem protocolo rígido">
@@ -172,12 +196,25 @@ export default function Home() {
           <div className="grid items-center gap-7 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-12">
             <img src="jorge-hero-clinic-circle.webp" alt="Jorge Dias, psicólogo clínico" loading="lazy" className="mx-auto h-44 w-44 rounded-full object-cover md:col-span-4 md:h-56 md:w-56" />
             <div className="md:col-span-8">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-accent">Psicólogo, CRP 08/31462</p>
-              <ul className="list-disc space-y-1.5 pl-5">
-                <li>Graduação em Psicologia pela UEL</li>
-                <li>Pós-graduações em Transtornos da Personalidade, Neuropsicologia e Existencialismo</li>
-                <li>Mais de 3.000 horas de atendimento clínico</li>
-              </ul>
+              <div className="mb-4 flex flex-wrap justify-center gap-2 md:justify-start">
+                {["CRP 08/31462", "Atendimento online", "Sigilo profissional"].map((b) => (
+                  <span key={b} className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">{b}</span>
+                ))}
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {[
+                  ["Graduação", "Psicologia pela UEL"],
+                  ["Pós-graduação", "Transtornos da Personalidade"],
+                  ["Pós-graduação", "Neuropsicologia"],
+                  ["Pós-graduação", "Existencialismo"],
+                  ["Experiência", "Mais de 3.000 horas de atendimento clínico"],
+                ].map(([k, v]) => (
+                  <div key={v} className="rounded-xl border border-border/50 bg-secondary/15 p-4 last:sm:col-span-2">
+                    <span className="mb-2 inline-block rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-accent">{k}</span>
+                    <p className="mb-0 text-sm font-semibold text-primary">{v}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </Section>
