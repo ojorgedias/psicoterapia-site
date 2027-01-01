@@ -10,7 +10,7 @@ const sans = { fontFamily: "Inter, system-ui, sans-serif" };
 const head = { fontFamily: '"Plus Jakarta Sans", Inter, system-ui, sans-serif' };
 
 const navLinks = [
-  ["Aula aberta", "#aula"],
+  ["Primeira aula", "#aula"],
   ["Aulas", "#curso"],
   ["Profissional", "#profissional"],
 ];
@@ -111,7 +111,7 @@ function usePageSetup() {
         inLanguage: "pt-BR",
         url: SITE_URL,
         provider: { "@type": "Person", name: "Jorge Dias" },
-        offers: { "@type": "Offer", price: "130", priceCurrency: "BRL" },
+        offers: { "@type": "Offer", price: "47", priceCurrency: "BRL" },
       }),
     });
     track("view_landing_page");
@@ -126,8 +126,8 @@ function Buy({ where, label = "Quero acessar o curso", className = button }: { w
       href={checkoutHref()}
       className={className}
       onClick={() => {
-        track("cta_click", { where, value: 130, currency: "BRL" });
-        track("begin_checkout", { placement: where, value: 130, currency: "BRL" });
+        track("cta_click", { where, value: 47, currency: "BRL" });
+        track("begin_checkout", { placement: where, value: 47, currency: "BRL" });
       }}
     >
       {label}
@@ -214,7 +214,7 @@ export default function SalesLetter() {
           <div className="container">
             <div className="max-w-[38rem] mx-auto text-lg leading-[1.7] space-y-12">
               <header>
-                <Tag>Aula aberta · Módulo 1, aula 1</Tag>
+                <Tag>Abri a primeira aula pra você · Módulo 1, aula 1</Tag>
                 <h2 style={head} className="text-3xl sm:text-4xl font-extrabold leading-tight text-primary text-balance mb-4">Pensar na relação <Mark>não significa querer voltar</Mark></h2>
                 <p className="mb-0">Se você sabe que uma relação <strong>fazia mal</strong>, pode parecer contraditório continuar pensando nela.</p>
               </header>
@@ -255,6 +255,7 @@ export default function SalesLetter() {
                 <p className="w-4/5 ml-auto rounded-2xl rounded-br-none bg-green-100 text-green-900 p-4 mb-2"><small className="block font-bold">Ana</small>Precisamos conversar, você tá diferente.</p>
                 <p className="w-4/5 rounded-2xl rounded-bl-none bg-gray-100 p-4">Você está exagerando.</p>
                 <p className="mb-0">Ana não quer necessariamente voltar. Ela tenta entender <Mark>como as duas versões cabem na mesma história</Mark>.</p>
+                <div className="mt-6"><Buy where="lesson_middle" label="Quero o curso por R$ 47" /></div>
               </section>
 
               <section>
@@ -317,18 +318,7 @@ export default function SalesLetter() {
           </div>
         </article>
 
-        <Section title="Do que exatamente você sente falta?">
-          <p className="text-lg leading-relaxed mb-4">Carlos acorda num sábado e sente falta da ex. Depois percebe que também sente falta de alguém para dividir planos e decidir até o que fazer no domingo.</p>
-          <p className="rounded-2xl bg-[#162627] p-5 text-2xl font-extrabold leading-snug text-white mb-6">O silêncio colocou o rosto dela em todos os cômodos.</p>
-          <p className="text-lg font-bold text-primary mb-2">“Estou com saudade” pode querer dizer saudade:</p>
-          <ul className="list-disc pl-6 space-y-1 text-lg mb-6">
-            <li>da pessoa;</li>
-            <li>da rotina e da companhia;</li>
-            <li>de quem você era naquele período;</li>
-            <li>do futuro que só existia na imaginação.</li>
-          </ul>
-          <p className="border-l-4 border-primary pl-4 text-lg font-semibold mb-10">Complete em silêncio: “Eu sinto falta de ______. Isso não significa necessariamente que eu sinta falta de ______”.</p>
-          <h3 style={head} className="text-xl font-extrabold text-primary mb-4">Sentir saudade ou estar preso?</h3>
+        <Section title="Sentir saudade ou estar preso?">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border-t-4 border-primary bg-[#F4F3EF] p-5">
               <h3 style={head} className="text-xl font-extrabold text-primary mb-3">Saudade</h3>
@@ -415,9 +405,8 @@ export default function SalesLetter() {
               <li>Pix e cartão liberam na hora</li>
               <li>7 dias de garantia pela Eduzz</li>
             </ul>
-            <p className="text-base font-semibold text-foreground/70 mb-0">12x de</p>
-            <p style={head} className="text-5xl sm:text-6xl font-extrabold text-primary mb-1">R$ 13,44</p>
-            <p className="text-lg text-foreground/70 mb-5">no cartão, com juros (total de R$ 161,28), ou R$ 130 à vista</p>
+            <p style={head} className="text-5xl sm:text-6xl font-extrabold text-primary mb-1">R$ 47</p>
+            <p className="text-lg text-foreground/70 mb-5">pagamento único</p>
             <Buy where="offer" />
           </div>
         </Section>
@@ -432,6 +421,11 @@ export default function SalesLetter() {
             ))}
           </div>
           <div className="mt-8"><Buy where="final" label="Quero parar de reprisar sozinho" /></div>
+        </Section>
+
+        <Section title="Prefere conversar sobre a sua história?" tone="bg-[#F4F3EF]">
+          <p className="text-lg leading-relaxed mb-5">O curso ajuda a entender. Na terapia individual, a gente olha para o que acontece especificamente com você.</p>
+          <a href="/#clinica" className="flex justify-center rounded-lg border-2 border-primary px-5 py-4 font-semibold text-primary" onClick={() => track("therapy_click")}>Agendar sessão online</a>
         </Section>
 
         <section className="bg-secondary/20 border-t border-border/30 py-6">
