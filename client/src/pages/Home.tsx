@@ -41,7 +41,7 @@ const faqs = [
   ["Você diz se a outra pessoa é narcisista?", "Não faço diagnóstico de quem não está em atendimento. O cuidado se volta para **o que você vive** e para como essa relação afeta você."],
   ["Qual é a abordagem?", "O atendimento tem base na **psicanálise**. Olhamos para a sua história, os seus conflitos e as situações que se repetem."],
   ["Como são as sessões?", "Duram **50 minutos** e acontecem pela internet, no Google Meet. Combinamos a frequência de acordo com a sua necessidade."],
-  ["Como é a terapia de casal?", "Na **primeira sessão**, converso 20 minutos com cada pessoa e, nos 10 minutos finais, com os três juntos. **As demais são sempre em conjunto.** Cada sessão dura 50 minutos e custa R$ 160."],
+  ["Como é a terapia de casal?", "Na **primeira sessão**, converso 20 minutos com cada pessoa e, nos 10 minutos finais, com os três juntos. **As demais são sempre em conjunto.** Cada sessão dura 50 minutos e custa R$ 180."],
   ["A terapia de casal é indicada em qualquer situação?", "**Não.** Quando há violência, ameaça ou medo do parceiro, a prioridade é a segurança, e o atendimento conjunto não é indicado."],
   ["O que eu falar fica em segredo?", "**Sim.** O atendimento é protegido pelo sigilo profissional, também quando é feito pela internet."],
   ["Você atende situações urgentes?", "Atendimentos pontuais dependem de horários disponíveis. **Se houver risco imediato, procure um serviço de emergência.** Ligue 190, 180 (violência contra a mulher) ou 188 (apoio emocional, CVV)."],
@@ -66,9 +66,18 @@ function Section({ id, title, tone = "bg-white", children }: { id?: string; titl
   );
 }
 
-function Couple({ onBook }: { onBook: () => void }) {
+function Couple({ open, onToggle, onBook }: { open: boolean; onToggle: () => void; onBook: () => void }) {
   return (
-    <Section id="casal" title="Terapia de casal online" tone="bg-background">
+    <section id="casal" className="scroll-mt-16 bg-background py-6">
+      <div className="container">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-xl md:text-2xl">
+            <button type="button" onClick={onToggle} aria-expanded={open} aria-controls="casal-conteudo" className="flex w-full items-center justify-between gap-4 rounded-xl border border-border/60 bg-white px-5 py-4 text-left text-primary">
+              Terapia de casal online
+              <span aria-hidden className="text-2xl font-light text-accent">{open ? "−" : "+"}</span>
+            </button>
+          </h2>
+          <div id="casal-conteudo" hidden={!open} className="pt-6">
       <div className="mx-auto max-w-xl space-y-4 text-lg leading-relaxed text-foreground/85">
         <p>Às vezes o assunto muda, mas <strong className="text-primary">a briga é sempre a mesma</strong>. Um cobra, o outro se fecha, e os dois saem se sentindo sozinhos.</p>
         <p>Na terapia, o casal tem um espaço para <strong className="text-primary">falar e também escutar</strong>, sem que a conversa vire um julgamento sobre quem está certo.</p>
@@ -84,7 +93,10 @@ function Couple({ onBook }: { onBook: () => void }) {
         <p className="mb-4 text-base leading-relaxed">Converso <strong>20 minutos com cada pessoa</strong> e, nos 10 minutos finais, <strong>com os três juntos</strong>. As sessões seguintes são sempre em conjunto.</p>
         <button type="button" onClick={onBook} className={`${cta} w-full`}>Agendar sessão de casal</button>
       </div>
-    </Section>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -94,6 +106,11 @@ export default function Home() {
   const [, setLocation] = useLocation();
   // anúncios de casal usam /?para=casal
   const isCouple = new URLSearchParams(window.location.search).get("para") === "casal";
+  const [coupleOpen, setCoupleOpen] = useState(isCouple);
+  const openCouple = () => {
+    setCoupleOpen(true);
+    window.setTimeout(() => goTo("casal"), 50);
+  };
   const book = (type: "individual" | "casal") => {
     ((window as any).dataLayer ||= []).push({ event: "booking_click", service: type });
     setLocation(`/obrigado?tipo=${type}`);
@@ -126,7 +143,7 @@ export default function Home() {
           </Link>
           <div className="hidden items-center gap-7 md:flex">
             {navLinks.map(([name, href]) => (
-              <a key={href} href={href} className={solid ? "nav-link" : "text-sm text-white/85"}>{name}</a>
+              <a key={href} href={href} onClick={() => href === "#casal" && openCouple()} className={solid ? "nav-link" : "text-sm text-white/85"}>{name}</a>
             ))}
           </div>
           <button type="button" className={`md:hidden ${solid ? "text-primary" : "text-white"}`} onClick={() => setMenu(!menu)} aria-label={menu ? "Fechar menu" : "Abrir menu"}>
@@ -136,7 +153,7 @@ export default function Home() {
         {menu && (
           <div className="container flex flex-col pb-4 md:hidden">
             {navLinks.map(([name, href]) => (
-              <a key={href} href={href} onClick={() => setMenu(false)} className="py-3 font-display text-lg font-semibold text-primary">{name}</a>
+              <a key={href} href={href} onClick={() => { setMenu(false); if (href === "#casal") openCouple(); }} className="py-3 font-display text-lg font-semibold text-primary">{name}</a>
             ))}
           </div>
         )}
@@ -155,18 +172,18 @@ export default function Home() {
                 {isCouple ? "Quando o casal já não consegue conversar sem se machucar" : "Muitas vezes nos sentimos presos em relações confusas"}
               </h1>
               <p className="mb-7 text-lg leading-relaxed text-primary-foreground/90">
-                {isCouple ? "Terapia de casal online para olhar juntos para os conflitos que se repetem." : "Terapia online com foco em relações difíceis no amor, na família e no trabalho."}
+                {isCouple ? "Terapia de casal online para olhar juntos para os conflitos que se repetem." : "Terapia online, individual ou de casal, para relações difíceis no amor, na família e no trabalho."}
               </p>
               <div className={`flex gap-3 ${isCouple ? "flex-col-reverse sm:flex-row-reverse sm:justify-end" : "flex-col sm:flex-row"}`}>
                 <button type="button" onClick={() => goTo("vivencia")} className={isCouple ? "rounded-md border border-white/40 px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white" : cta}>Terapia individual</button>
-                <button type="button" onClick={() => goTo("casal")} className={isCouple ? cta : "rounded-md border border-white/40 px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white"}>Terapia de casal</button>
+                <button type="button" onClick={openCouple} className={isCouple ? cta : "rounded-md border border-white/40 px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white"}>Terapia de casal</button>
               </div>
               <p className="mt-6 text-sm text-primary-foreground/60">Jorge Dias, CRP 08/31462</p>
             </div>
           </div>
         </section>
 
-        {isCouple && <Couple onBook={() => book("casal")} />}
+        {isCouple && <Couple open={coupleOpen} onToggle={() => setCoupleOpen(!coupleOpen)} onBook={() => book("casal")} />}
 
         <Section id="vivencia" title="Quando a relação estreita o seu mundo">
           <div className="mx-auto max-w-xl space-y-4 text-left text-lg leading-relaxed text-foreground/85 md:text-xl">
@@ -196,6 +213,12 @@ export default function Home() {
           </div>
         </Section>
 
+        <div className="bg-white px-5 pb-10 text-center">
+          <button type="button" onClick={() => book("individual")} className={`${cta} w-full sm:w-auto`}>Agendar sessão individual</button>
+          <button type="button" onClick={openCouple} className="mx-auto mt-3 block py-2 text-base text-primary underline underline-offset-4">Busco terapia para casais</button>
+        </div>
+        {!isCouple && <Couple open={coupleOpen} onToggle={() => setCoupleOpen(!coupleOpen)} onBook={() => book("casal")} />}
+
         <Section id="situacoes" title="Onde a confusão está acontecendo?" tone="bg-background">
           <div className="grid gap-5 md:grid-cols-3">
             {areas.map((a) => (
@@ -212,8 +235,6 @@ export default function Home() {
             Compreender os limites de uma relação começa em entender seus próprios limites.
           </blockquote>
         </Section>
-
-        {!isCouple && <Couple onBook={() => book("casal")} />}
 
         <Section id="como-funciona" title="Como funciona a terapia">
           <div className="grid gap-4 md:grid-cols-3">
@@ -287,14 +308,13 @@ export default function Home() {
               <p className="mb-4 text-base text-foreground/80">
                 Você não precisa saber explicar tudo. No primeiro contato, vamos entender o que você procura.
               </p>
-              <div className="space-y-3">
-                {([["individual", "Agendar sessão individual", "R$ 130"], ["casal", "Agendar sessão de casal", "R$ 160"]] as const).map(([type, label, price]) => (
-                  <button key={type} type="button" onClick={() => book(type)} className="w-full rounded-md bg-primary px-5 py-4 font-semibold text-primary-foreground hover:bg-accent">
-                    {label}
-                    <span className="block text-sm font-normal opacity-80">50 minutos, {price}</span>
-                  </button>
-                ))}
-              </div>
+              <button type="button" onClick={() => book(isCouple ? "casal" : "individual")} className="w-full rounded-md bg-primary px-5 py-4 font-semibold text-primary-foreground hover:bg-accent">
+                {isCouple ? "Agendar sessão de casal" : "Agendar sessão individual"}
+                <span className="block text-sm font-normal opacity-80">50 minutos, {isCouple ? "R$ 180" : "R$ 130"}</span>
+              </button>
+              {!isCouple && (
+                <button type="button" onClick={openCouple} className="mt-3 py-2 text-sm text-primary underline underline-offset-4">Busco terapia para casais</button>
+              )}
             </div>
           </div>
         </section>
