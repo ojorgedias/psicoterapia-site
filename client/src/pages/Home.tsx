@@ -3,7 +3,8 @@ import { Link, useLocation } from "wouter";
 import { Menu, X, MessageCircle, Star } from "lucide-react";
 
 const navLinks = [
-  ["O que trabalho", "#situacoes"],
+  ["Individual", "#vivencia"],
+  ["Casal", "#casal"],
   ["Como funciona", "#como-funciona"],
   ["Sobre mim", "#profissional"],
   ["Atendimento", "#clinica"],
@@ -40,6 +41,8 @@ const faqs = [
   ["Você diz se a outra pessoa é narcisista?", "Não faço diagnóstico de quem não está em atendimento. O cuidado se volta para **o que você vive** e para como essa relação afeta você."],
   ["Qual é a abordagem?", "O atendimento tem base na **psicanálise**. Olhamos para a sua história, os seus conflitos e as situações que se repetem."],
   ["Como são as sessões?", "Duram **50 minutos** e acontecem pela internet, no Google Meet. Combinamos a frequência de acordo com a sua necessidade."],
+  ["Como é a terapia de casal?", "Na **primeira sessão**, converso 20 minutos com cada pessoa e, nos 10 minutos finais, com os três juntos. **As demais são sempre em conjunto.** Cada sessão dura 50 minutos e custa R$ 160."],
+  ["A terapia de casal é indicada em qualquer situação?", "**Não.** Quando há violência, ameaça ou medo do parceiro, a prioridade é a segurança, e o atendimento conjunto não é indicado."],
   ["O que eu falar fica em segredo?", "**Sim.** O atendimento é protegido pelo sigilo profissional, também quando é feito pela internet."],
   ["Você atende situações urgentes?", "Atendimentos pontuais dependem de horários disponíveis. **Se houver risco imediato, procure um serviço de emergência.** Ligue 190, 180 (violência contra a mulher) ou 188 (apoio emocional, CVV)."],
 ];
@@ -63,10 +66,38 @@ function Section({ id, title, tone = "bg-white", children }: { id?: string; titl
   );
 }
 
+function Couple({ onBook }: { onBook: () => void }) {
+  return (
+    <Section id="casal" title="Terapia de casal online" tone="bg-background">
+      <div className="mx-auto max-w-xl space-y-4 text-lg leading-relaxed text-foreground/85">
+        <p>Às vezes o assunto muda, mas <strong className="text-primary">a briga é sempre a mesma</strong>. Um cobra, o outro se fecha, e os dois saem se sentindo sozinhos.</p>
+        <p>Na terapia, o casal tem um espaço para <strong className="text-primary">falar e também escutar</strong>, sem que a conversa vire um julgamento sobre quem está certo.</p>
+      </div>
+      <ul className="mx-auto mt-6 max-w-xl list-disc space-y-2 pl-6 text-lg">
+        <li>Conflitos que se repetem sem solução</li>
+        <li>Dificuldade de conversar</li>
+        <li>Ciúmes, insegurança e distanciamento</li>
+        <li>Dúvidas sobre continuar ou se separar</li>
+      </ul>
+      <div className="mx-auto mt-6 max-w-xl rounded-2xl bg-white p-5 shadow-sm">
+        <h3 className="mb-2 text-xl text-primary">Como é a primeira sessão</h3>
+        <p className="mb-4 text-base leading-relaxed">Converso <strong>20 minutos com cada pessoa</strong> e, nos 10 minutos finais, <strong>com os três juntos</strong>. As sessões seguintes são sempre em conjunto.</p>
+        <button type="button" onClick={onBook} className={`${cta} w-full`}>Agendar sessão de casal</button>
+      </div>
+    </Section>
+  );
+}
+
 export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(false);
   const [, setLocation] = useLocation();
+  // anúncios de casal usam /?para=casal
+  const isCouple = new URLSearchParams(window.location.search).get("para") === "casal";
+  const book = (type: "individual" | "casal") => {
+    ((window as any).dataLayer ||= []).push({ event: "booking_click", service: type });
+    setLocation(`/obrigado?tipo=${type}`);
+  };
 
   useEffect(() => {
     document.title = "Psicólogo online para relacionamentos e dependência emocional | Jorge Dias";
@@ -76,7 +107,7 @@ export default function Home() {
       meta.setAttribute("name", "description");
       document.head.appendChild(meta);
     }
-    meta.setAttribute("content", "Psicoterapia online individual para relações problemáticas e confusas: amorosas, familiares e de trabalho. Dependência emocional e limites. Jorge Dias, CRP 08/31462.");
+    meta.setAttribute("content", "Psicoterapia online individual e de casal para relações problemáticas e confusas: amorosas, familiares e de trabalho. Dependência emocional e limites. Jorge Dias, CRP 08/31462.");
     const onScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
@@ -121,17 +152,21 @@ export default function Home() {
           <div className="container relative pb-14 pt-28 lg:pb-20 lg:pt-36">
             <div className="max-w-xl">
               <h1 className="mb-3 text-[1.9rem] leading-[1.18] text-primary-foreground sm:text-5xl">
-                Muitas vezes nos sentimos presos em relações confusas
+                {isCouple ? "Quando o casal já não consegue conversar sem se machucar" : "Muitas vezes nos sentimos presos em relações confusas"}
               </h1>
               <p className="mb-7 text-lg leading-relaxed text-primary-foreground/90">
-                Terapia online com foco em relações difíceis no amor, na família e no trabalho.
+                {isCouple ? "Terapia de casal online para olhar juntos para os conflitos que se repetem." : "Terapia online com foco em relações difíceis no amor, na família e no trabalho."}
               </p>
-              <button type="button" onClick={() => goTo("clinica")} className={`${cta} w-full sm:w-auto`}>Agendar sessão online</button>
-              <button type="button" onClick={() => goTo("vivencia")} className="mt-3 block w-full rounded-md border border-white/40 px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white sm:ml-3 sm:mt-0 sm:inline-block sm:w-auto">Saber mais</button>
+              <div className={`flex gap-3 ${isCouple ? "flex-col-reverse sm:flex-row-reverse sm:justify-end" : "flex-col sm:flex-row"}`}>
+                <button type="button" onClick={() => goTo("vivencia")} className={isCouple ? "rounded-md border border-white/40 px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white" : cta}>Terapia individual</button>
+                <button type="button" onClick={() => goTo("casal")} className={isCouple ? cta : "rounded-md border border-white/40 px-6 py-4 text-sm font-semibold uppercase tracking-wider text-white"}>Terapia de casal</button>
+              </div>
               <p className="mt-6 text-sm text-primary-foreground/60">Jorge Dias, CRP 08/31462</p>
             </div>
           </div>
         </section>
+
+        {isCouple && <Couple onBook={() => book("casal")} />}
 
         <Section id="vivencia" title="Quando a relação estreita o seu mundo">
           <div className="mx-auto max-w-xl space-y-4 text-left text-lg leading-relaxed text-foreground/85 md:text-xl">
@@ -178,11 +213,13 @@ export default function Home() {
           </blockquote>
         </Section>
 
+        {!isCouple && <Couple onBook={() => book("casal")} />}
+
         <Section id="como-funciona" title="Como funciona a terapia">
           <div className="grid gap-4 md:grid-cols-3">
             {[
               ["1. Primeiro contato", "Você explica, em poucas palavras, o que está procurando e **vemos os horários disponíveis**. O contato não obriga você a continuar."],
-              ["2. Sessões pela internet", "Os encontros são **individuais**, duram 50 minutos e acontecem pelo Google Meet, **com sigilo profissional**."],
+              ["2. Sessões pela internet", "Os encontros **individuais ou de casal** duram 50 minutos e acontecem pelo Google Meet, **com sigilo profissional**."],
               ["3. Acompanhamento", "Vamos compreender o que se repete, o que mantém o sofrimento e **o que pode mudar**, respeitando o seu tempo."],
             ].map(([t, d]) => (
               <div key={t} className="rounded-xl border border-border/50 bg-secondary/15 p-5">
@@ -250,10 +287,14 @@ export default function Home() {
               <p className="mb-4 text-base text-foreground/80">
                 Você não precisa saber explicar tudo. No primeiro contato, vamos entender o que você procura.
               </p>
-              <p className="mb-5 text-base">Sessão individual de 50 minutos: <strong>R$ 130</strong></p>
-              <button type="button" onClick={() => setLocation("/obrigado")} className="w-full rounded-md bg-primary px-5 py-4 text-sm font-semibold uppercase tracking-wider text-primary-foreground hover:bg-accent hover:text-primary">
-                Agendar sessão online
-              </button>
+              <div className="space-y-3">
+                {([["individual", "Agendar sessão individual", "R$ 130"], ["casal", "Agendar sessão de casal", "R$ 160"]] as const).map(([type, label, price]) => (
+                  <button key={type} type="button" onClick={() => book(type)} className="w-full rounded-md bg-primary px-5 py-4 font-semibold text-primary-foreground hover:bg-accent">
+                    {label}
+                    <span className="block text-sm font-normal opacity-80">50 minutos, {price}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
