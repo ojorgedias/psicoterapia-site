@@ -120,8 +120,11 @@ function usePageSetup() {
 
 const button = "flex w-full items-center justify-center rounded-lg bg-primary px-5 py-4 text-base font-semibold text-primary-foreground transition-colors hover:bg-accent hover:text-primary";
 
-function Buy({ where, label = "Quero acessar o curso", className = button }: { where: string; label?: string; className?: string }) {
+const buyButton = "flex w-full items-center justify-center rounded-lg bg-amber-400 px-5 py-4 text-lg font-extrabold text-[#162627] shadow-md transition-colors hover:bg-amber-300";
+
+function Buy({ where, label = "Quero acessar o curso", className = buyButton }: { where: string; label?: string; className?: string }) {
   return (
+    <div className="text-center">
     <a
       href={checkoutHref()}
       className={className}
@@ -132,6 +135,8 @@ function Buy({ where, label = "Quero acessar o curso", className = button }: { w
     >
       {label}
     </a>
+      <p className="mt-2 mb-0 text-sm font-medium text-foreground/70">R$ 47, pagamento único · 7 dias de garantia</p>
+    </div>
   );
 }
 
@@ -153,11 +158,23 @@ function Section({ id, title, tone = "bg-white", children }: { id?: string; titl
 export default function SalesLetter() {
   usePageSetup();
   const [menu, setMenu] = useState(false);
+  const [showBar, setShowBar] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const quiz = document.getElementById("quiz")?.closest("section")?.getBoundingClientRect();
+      const offer = document.getElementById("oferta")?.getBoundingClientRect();
+      const offerVisible = !!offer && offer.top < window.innerHeight && offer.bottom > 0;
+      setShowBar(!!quiz && quiz.bottom < 0 && !offerVisible);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [picked, setPicked] = useState<Record<number, string>>({});
   const step = Object.keys(picked).length;
 
   return (
-    <div style={sans} className="bg-background text-foreground">
+    <div style={sans} className="bg-background text-foreground pb-24 md:pb-0">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-border/30 bg-background/95 backdrop-blur-md">
         <nav className="container flex h-14 items-center justify-between">
           <Link href="/" style={head} className="text-base font-bold text-primary">
@@ -255,7 +272,7 @@ export default function SalesLetter() {
                 <p className="w-4/5 ml-auto rounded-2xl rounded-br-none bg-green-100 text-green-900 p-4 mb-2"><small className="block font-bold">Ana</small>Precisamos conversar, você tá diferente.</p>
                 <p className="w-4/5 rounded-2xl rounded-bl-none bg-gray-100 p-4">Você está exagerando.</p>
                 <p className="mb-0">Ana não quer necessariamente voltar. Ela tenta entender <Mark>como as duas versões cabem na mesma história</Mark>.</p>
-                <div className="mt-6"><Buy where="lesson_middle" label="Quero o curso por R$ 47" /></div>
+                <div className="mt-6"><Buy where="lesson_middle" label="Quero sair dessa conversa" /></div>
               </section>
 
               <section>
@@ -276,6 +293,7 @@ export default function SalesLetter() {
               </section>
 
               <section className="rounded-2xl bg-[#F4F3EF] p-5 sm:p-7">
+                <span id="quiz" />
                 <Tag>Sua vez · {Math.min(step + 1, exercise.length)} de {exercise.length}</Tag>
                 <h3 style={head} className="text-2xl font-extrabold text-primary mb-1">Por que essa lembrança voltou?</h3>
                 <p className="text-base">Pense na última vez que essa pessoa apareceu na sua cabeça e responda cinco perguntas. Suas escolhas não são salvas nem enviadas.</p>
@@ -304,7 +322,8 @@ export default function SalesLetter() {
                       <p className="rounded-xl border-2 border-accent bg-white p-5 text-xl font-bold text-primary mb-5">
                         {picked[4] === "Outra coisa" ? "Talvez você esteja tentando algo que ainda não tem nome. Tudo bem não saber." : `Talvez você não queira voltar. Talvez esteja tentando ${picked[4]}.`}
                       </p>
-                      <Buy where="lesson_quiz" label="Quero o curso completo" />
+                      <p className="text-center font-bold text-primary mb-3">O curso continua daqui.</p>
+                      <Buy where="lesson_quiz" label="Entender por que isso volta" />
                     </>
                   )}
                 </div>
@@ -374,7 +393,7 @@ export default function SalesLetter() {
               </details>
             ))}
           </div>
-          <div className="mt-7"><Buy where="modules" label="Quero o curso completo" /></div>
+          <div className="mt-7"><Buy where="modules" label="Ver os próximos capítulos" /></div>
         </Section>
 
         <Section id="profissional" title="Quem está por trás do roteiro" tone="bg-[#F4F3EF]">
@@ -407,7 +426,7 @@ export default function SalesLetter() {
             </ul>
             <p style={head} className="text-5xl sm:text-6xl font-extrabold text-primary mb-1">R$ 47</p>
             <p className="text-lg text-foreground/70 mb-5">pagamento único</p>
-            <Buy where="offer" />
+            <Buy where="offer" label="Começar a ler hoje" />
           </div>
         </Section>
 
@@ -420,7 +439,7 @@ export default function SalesLetter() {
               </details>
             ))}
           </div>
-          <div className="mt-8"><Buy where="final" label="Quero parar de reprisar sozinho" /></div>
+          <div className="mt-8"><Buy where="final" label="Começar a ler hoje" /></div>
         </Section>
 
         <Section title="Prefere conversar sobre a sua história?" tone="bg-[#F4F3EF]">
@@ -450,6 +469,13 @@ export default function SalesLetter() {
         </div>
       </footer>
 
+      {showBar && (
+        <div className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+          <a href={checkoutHref()} className={buyButton} onClick={() => track("begin_checkout", { placement: "sticky_bar", value: 47, currency: "BRL" })}>
+            Começar a ler · R$ 47
+          </a>
+        </div>
+      )}
     </div>
   );
 }
