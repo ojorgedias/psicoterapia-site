@@ -35,7 +35,7 @@ const SERVICOS = {
     horarios: "Olá Jorge! Gostaria de verificar os horários para uma sessão individual.",
   },
   casal: {
-    selo: "Sessão de casal: R$ 160",
+    selo: "Sessão de casal: R$ 180",
     agendar: (data: string, hora: string) => `Olá Jorge, gostaríamos de agendar uma sessão de terapia de casal no dia ${data} às ${hora}.`,
     imediato: "Olá Jorge! Gostaríamos de um atendimento de casal imediato. Podemos conversar agora?",
     duvidas: "Olá Jorge! Tenho dúvidas sobre a terapia de casal e gostaria de conversar antes de agendar.",
