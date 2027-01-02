@@ -68,7 +68,7 @@ function Section({ id, title, tone = "bg-white", children }: { id?: string; titl
 
 function Couple({ open, onToggle, onBook }: { open: boolean; onToggle: () => void; onBook: () => void }) {
   return (
-    <section id="casal" className="scroll-mt-16 bg-background py-6">
+    <section id="casal" hidden={!open} className="scroll-mt-16 bg-background py-6">
       <div className="container">
         <div className="mx-auto max-w-4xl">
           <h2 className="text-xl md:text-2xl">
